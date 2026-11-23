@@ -238,6 +238,20 @@ def check_lesson(lesson, results):
         if g.get('sign'):
             known(g['sign'], f'glossary "{wid}"')
 
+    # Picture quiz (24 Nov 2026): one right answer per question, English and Kannada text, and a
+    # key word from the glossary (the avatar signs only that one ISLRTC sign, never a sentence).
+    for n, q in enumerate(lesson.get('quiz', []), 1):
+        opts = q.get('options', [])
+        if sum(1 for o in opts if o.get('correct')) != 1:
+            errors.append(f'quiz question {n}: needs exactly one correct answer')
+        if not q.get('q') or not q.get('kn'):
+            errors.append(f'quiz question {n}: question text in English and Kannada is required')
+        if q.get('word') and q['word'] not in glossary:
+            errors.append(f'quiz question {n}: word "{q["word"]}" is not in the glossary')
+        for o in opts:
+            if not (o.get('icon') and o.get('en') and o.get('kn')):
+                errors.append(f'quiz question {n}: every answer needs a picture, English and Kannada')
+
     for s in sections:
         where = f'section "{s.get("id")}"'
         for i, b in enumerate(s.get('beats') or [], 1):

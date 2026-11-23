@@ -71,7 +71,7 @@ You need Python 3.10+. Blender 4.5 is needed only to build the avatar or add sig
 ```bash
 cd isl_avatar
 python3 tools/check_registry.py      # refresh player/registry.json and check the lesson
-python3 -m http.server 8811          # serve the page
+python3 tools/serve.py               # serve the page (always fresh; keep this window open)
 ```
 
 Open **<http://localhost:8811/player/>** and press **▶ Play**.
@@ -318,6 +318,12 @@ signer's own face); the voice is off by default and offered only for hearing tea
 **word cards**: picture, word and meaning in English and Kannada, and a ✋ ISL sign for the 13 words with
 a checked ISLRTC sign (28 more words are picture cards until an interpreter adds their signs). ▶ Play
 signs each step's main word on its own.
+
+**Lesson · Signs · Quiz (24 Nov 2026):** each step shows the picture first ("Watch the picture"), then
+the avatar signs the step's word with the word shown under her ("Watch the signs"). The *Signs* tab is a
+sign wall (each sign shown twice, to copy); the *Quiz* tab has 7 picture questions. The page remembers
+the chapter, speed and finished chapters. Includes the *Experiment: light or dark* chapter and the
+chemical equation.
 
 **Student view vs team view:** the page shows students only the lesson (avatar, picture, captions,
 word cards, controls). Team details (sign status, reasons a sign is missing, translation status,

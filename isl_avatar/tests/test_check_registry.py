@@ -295,3 +295,26 @@ class GlossaryTest(unittest.TestCase):
         lesson = self.lesson()
         lesson['glossary']['leaf']['sign'] = 'made_up_sign'
         self.assertTrue(any('not in the registry' in e for e in cr.check_lesson(lesson, self.results)))
+
+
+class QuizTest(GlossaryTest):
+    """Picture quiz: exactly one right answer, bilingual text, key word from the glossary."""
+
+    def quiz(self):
+        return [{'q': 'Where?', 'kn': 'ಎಲ್ಲಿ?', 'word': 'leaf',
+                 'options': [{'icon': 'mango_leaf', 'en': 'Leaf', 'kn': 'ಎಲೆ', 'correct': True},
+                             {'icon': 'root_piece', 'en': 'Root', 'kn': 'ಬೇರು'}]}]
+
+    def test_valid_quiz(self):
+        lesson = self.lesson()
+        lesson['quiz'] = self.quiz()
+        self.assertEqual(cr.check_lesson(lesson, self.results), [])
+
+    def test_quiz_needs_one_right_answer_and_known_word(self):
+        lesson = self.lesson()
+        lesson['quiz'] = self.quiz()
+        lesson['quiz'][0]['options'][1]['correct'] = True
+        lesson['quiz'][0]['word'] = 'stomata'
+        errors = cr.check_lesson(lesson, self.results)
+        self.assertTrue(any('exactly one correct' in e for e in errors))
+        self.assertTrue(any('"stomata" is not in the glossary' in e for e in errors))

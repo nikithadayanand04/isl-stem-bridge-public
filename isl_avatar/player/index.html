@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photosynthesis in ISL</title>
-  <link rel="stylesheet" href="player.css?v=16">
-  <link rel="stylesheet" href="scenes.css?v=6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="player.css?v=19">
+  <link rel="stylesheet" href="scenes.css?v=7">
   <script type="importmap">
     {
       "imports": {
@@ -24,29 +27,56 @@
     <h1 id="lesson-title">Photosynthesis: how plants make their own food</h1>
     <span id="draft-note" class="draft-badge" hidden
           title="The avatar copies real ISLRTC Indian Sign Language recordings. An ISL interpreter has not yet checked the avatar's signing.">Draft</span>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#lesson" data-v="lesson">Lesson</a>
+      <a href="#signs" data-v="signs">Signs</a>
+      <a href="#quiz" data-v="quiz">Quiz</a>
+    </nav>
   </header>
 
   <nav id="section-nav" class="chapters" aria-label="Chapters"></nav>
 
   <main class="lesson-page">
     <div class="stage-row">
-      <div class="stage">
+      <div class="stage frame" id="sign-frame">
+        <div class="cue">Watch the signs · ಸಂಜ್ಞೆ ನೋಡಿ</div>
         <canvas id="avatar" aria-label="ISL signing avatar"></canvas>
+        <div class="gloss" aria-live="polite"><span id="gloss"></span></div>
         <div id="no-model" class="overlay" hidden>
           <strong>No avatar model loaded.</strong>
           Add a realistic, rigged model at <code>avatar/avatar.glb</code>.
         </div>
       </div>
 
-      <div class="picture">
+      <div class="picture frame" id="picture-frame">
         <div id="concept" class="concept" hidden>
           <span id="concept-term" class="concept-term"></span>
           <span id="concept-kn" class="concept-kn" lang="kn"></span>
           <button id="concept-sign" type="button" class="concept-sign">✋ Sign</button>
           <small id="concept-why" class="concept-why"></small>
         </div>
-        <svg id="diagram" class="diagram" viewBox="0 0 600 360" role="img" aria-labelledby="lesson-caption"></svg>
+        <div class="board">
+          <div class="cue">Watch the picture · ಚಿತ್ರ ನೋಡಿ</div>
+          <svg id="diagram" class="diagram" viewBox="0 0 600 360" role="img" aria-labelledby="lesson-caption"></svg>
+          <button id="bigplay" class="bigplay" type="button" aria-label="Play this chapter" hidden>▶</button>
+        </div>
       </div>
+
+      <section id="view-signs" class="sheet" hidden>
+        <h2>Sign wall · ಸಂಜ್ಞೆಗಳ ಗೋಡೆ</h2>
+        <p class="lead">Tap a word. The avatar shows the ISLRTC sign two times. Copy it with your own hands.</p>
+        <div id="sign-wall" class="key-terms-list all"></div>
+      </section>
+
+      <section id="view-quiz" class="sheet" hidden>
+        <div id="qdots" class="qdots"></div>
+        <p id="qtext" class="qtext"></p>
+        <p id="qtext-kn" class="qtext-kn" lang="kn"></p>
+        <button id="qsign" type="button" class="concept-sign" hidden>✋ Sign the key word</button>
+        <div id="qopts" class="qopts"></div>
+        <p id="qmsg" class="qmsg" aria-live="polite"></p>
+        <button id="qnext" type="button" class="qnext" hidden>Next question</button>
+      </section>
     </div>
 
     <div class="controls-bar">
@@ -57,13 +87,17 @@
         <button id="replay" type="button" class="secondary" disabled>↻ Sign again</button>
       </div>
       <div class="options">
-        <label class="opt">Speed
-          <select id="speed">
-            <option value="0.5">0.5×</option>
-            <option value="0.75">0.75×</option>
-            <option value="1" selected>1×</option>
-          </select>
-        </label>
+        <span class="opt">Speed</span>
+        <div class="seg" id="speed-seg" role="group" aria-label="Signing speed">
+          <button type="button" data-s="0.5" aria-pressed="false">Slow</button>
+          <button type="button" data-s="0.75" aria-pressed="false">Medium</button>
+          <button type="button" data-s="1" aria-pressed="true">Normal</button>
+        </div>
+        <select id="speed" hidden aria-hidden="true">
+          <option value="0.5">0.5×</option>
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1×</option>
+        </select>
         <label class="opt"><input id="captions" type="checkbox" checked> Captions</label>
         <label class="opt"><input id="closeup" type="checkbox"> Hands close-up</label>
         <details class="more">
@@ -101,6 +135,6 @@
     </figure>
   </main>
 
-  <script type="module" src="player.js?v=22"></script>
+  <script type="module" src="player.js?v=23"></script>
 </body>
 </html>

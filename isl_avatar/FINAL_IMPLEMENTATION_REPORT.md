@@ -98,5 +98,5 @@ blender -b avatar/avatar_source.blend --python tools/rig_validator.py -- \
 blender -b avatar/avatar_source.blend --python tools/facial_validator.py -- --out reports/face --renders
 python3 tools/validation_summary.py
 python3 tools/check_registry.py
-python3 -m http.server 8811          # then open http://localhost:8811/player/
+python3 tools/serve.py               # then open http://localhost:8811/player/
 ```

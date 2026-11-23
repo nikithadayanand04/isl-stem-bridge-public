@@ -265,3 +265,17 @@
 .word-card.now { border-color: #ffb300; box-shadow: 0 0 0 4px #ffd54f88; }
 /* "Key words" chapter: all cards in a grid */
 .key-terms-list.all { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); overflow: visible; }
+
+/* ---- experiment: light or dark ---- */
+.diagram .room { fill: #f6eedd; } .diagram .floor { fill: #c9a77c; }
+.diagram .window rect { fill: #bde3fa; stroke: #fff; stroke-width: 8; } .diagram .window path { stroke: #fff; stroke-width: 6; }
+.diagram .stem.pale { stroke: #c0ca33; } .diagram .leaf.pale { fill: #e6ee9c; stroke: #afb42b; }
+.diagram .darkbox rect { fill: #24242e; stroke: #111; stroke-width: 4; }
+.diagram .day rect { fill: #fff; stroke: #c9d6c4; } .diagram .day text { font-size: 14px; font-weight: 800; text-anchor: middle; fill: #546e7a; }
+.diagram .chem-eq text.sub { font-size: 14px; font-weight: 600; fill: #5d4037; }
+@media (prefers-reduced-motion: no-preference) {
+  .diagram .day { animation: day-on 3.5s steps(1) infinite; }
+  .diagram .day.d1 { animation-delay: .5s; } .diagram .day.d2 { animation-delay: 1s; } .diagram .day.d3 { animation-delay: 1.5s; }
+  .diagram .day.d4 { animation-delay: 2s; } .diagram .day.d5 { animation-delay: 2.5s; } .diagram .day.d6 { animation-delay: 3s; }
+}
+@keyframes day-on { 0% { opacity: .35; } 15%, 100% { opacity: 1; } }

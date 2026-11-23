@@ -16,7 +16,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { showScene, setBeat, showGallery } from './scenes.js?v=5';
+import { showScene, setBeat, showGallery } from './scenes.js?v=6';
 import { ICONS } from './icons.js?v=3';
 
 const ROOT = '../';                       // registry paths are relative to the project root
@@ -292,6 +292,26 @@ let index = 0;                  // current section
 let beat = 1;                   // current step in the section (1-based)
 let run = 0;                    // bumping it cancels whatever is playing
 let lastSign = null;            // for "Replay sign"
+let view = 'lesson';            // lesson | signs | quiz (tabs)
+let playing = false;
+const done = new Set();         // chapters finished (shown in the chapter list)
+
+// Remember where the student stopped, their speed and finished chapters (this browser only).
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('isl-' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('isl-' + k, JSON.stringify(v)); } catch { /* private mode */ } },
+};
+
+// Where to look: a Deaf student cannot watch the picture and the signer at the same time, so the
+// lesson shows the picture first ("Watch the picture"), then the avatar signs ("Watch the signs").
+// (Idea from the ISL-STEM-Bridge2 version, 24 Nov 2026.)
+function cue(where) {
+  $('picture-frame').classList.toggle('on', where === 'picture');
+  $('sign-frame').classList.toggle('on', where === 'signs');
+}
+// The word being signed, under the avatar.
+const glossFor = (sign) => Object.values(lesson?.glossary || {}).find((g) => g.sign === sign)?.en || termName(sign);
+function setGloss(text) { $('gloss').textContent = text ? text.toUpperCase() : ''; }
 
 const speed = () => Number($('speed').value) || 1;
 const wait = (ms, token) => new Promise((done) => setTimeout(() => done(token === run), ms));
@@ -321,10 +341,13 @@ function renderNav() {
   nav.replaceChildren(...lesson.sections.map((s, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = s.heading;
+    const num = document.createElement('i');
+    num.textContent = done.has(s.id) && i !== index ? '✓' : i + 1;
+    b.append(num, s.heading);
     if (s.kn_heading) b.title = s.kn_heading;
     if (i === index) b.setAttribute('aria-current', 'step');
-    b.addEventListener('click', () => { stop(); index = i; beat = 1; render(); });
+    if (done.has(s.id)) b.classList.add('done');
+    b.addEventListener('click', () => { stop(); setView('lesson'); index = i; beat = 1; render(); });
     return b;
   }));
 }
@@ -377,41 +400,42 @@ function islStatus(s) {
 const wordsOf = (s) => s.beats?.[beat - 1]?.words || s.words || [];
 const mainWord = (s) => wordsOf(s).find((w) => canPlay(lesson.glossary?.[w]?.sign));
 
+function wordCard(id, activeSign, onSign) {
+  const g = lesson.glossary[id];
+  const signed = canPlay(g.sign);
+  const card = document.createElement('div');
+  card.className = 'word-card' + (signed ? ' signed' : '') + (signed && g.sign === activeSign ? ' now' : '');
+  card.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[g.icon] || ''}</svg>`;
+  const text = document.createElement('div');
+  text.className = 'word-text';
+  for (const [cls, t, lang] of [['w-en', g.en], ['w-kn', g.kn, 'kn'], ['w-mean', g.meaning], ['w-mean-kn', g.meaning_kn, 'kn']]) {
+    const el = document.createElement('span');
+    el.className = cls;
+    el.textContent = t;
+    if (lang) el.lang = lang;
+    text.append(el);
+  }
+  card.append(text);
+  if (signed) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = '✋ Sign';
+    b.setAttribute('aria-label', `Watch the ISL sign for ${g.en}`);
+    b.addEventListener('click', () => onSign(g.sign));
+    card.append(b);
+  } else if (REVIEW) {
+    const tag = document.createElement('small');
+    tag.className = 'w-nosign';
+    tag.textContent = 'no ISL sign yet';
+    card.append(tag);
+  }
+  return card;
+}
+
 function renderWords(s, activeSign) {
   const list = $('key-terms-list');
-  list.replaceChildren();
   const words = wordsOf(s).filter((w) => lesson.glossary?.[w]);
-  for (const id of words) {
-    const g = lesson.glossary[id];
-    const signed = canPlay(g.sign);
-    const card = document.createElement('div');
-    card.className = 'word-card' + (signed ? ' signed' : '') + (signed && g.sign === activeSign ? ' now' : '');
-    card.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[g.icon] || ''}</svg>`;
-    const text = document.createElement('div');
-    text.className = 'word-text';
-    for (const [cls, t, lang] of [['w-en', g.en], ['w-kn', g.kn, 'kn'], ['w-mean', g.meaning], ['w-mean-kn', g.meaning_kn, 'kn']]) {
-      const el = document.createElement('span');
-      el.className = cls;
-      el.textContent = t;
-      if (lang) el.lang = lang;
-      text.append(el);
-    }
-    card.append(text);
-    if (signed) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = '✋ Sign';
-      b.setAttribute('aria-label', `Watch the ISL sign for ${g.en}`);
-      b.addEventListener('click', () => playOne(g.sign));
-      card.append(b);
-    } else {
-      const tag = document.createElement('small');
-      tag.className = 'w-nosign';
-      tag.textContent = 'no ISL sign yet';
-      if (REVIEW) card.append(tag);
-    }
-    list.append(card);
-  }
+  list.replaceChildren(...words.map((id) => wordCard(id, activeSign, (sign) => playOne(sign))));
   list.classList.toggle('all', s.kind === 'key_terms');
   $('key-terms').hidden = !words.length;
   $('key-terms-label').textContent = s.kind === 'key_terms'
@@ -460,29 +484,42 @@ function render(activeSign = null) {
   islStatus(s);
   renderWords(s, activeSign);
   $('lesson-prev').disabled = index === 0 && beat === 1;
-  $('lesson-next').disabled = index === lesson.sections.length - 1 && beat >= beatsOf(s);
+  const last = index === lesson.sections.length - 1;
+  $('lesson-next').disabled = last && beat >= beatsOf(s);
+  // At the end of a chapter the Next button pulses; before a chapter starts, a big ▶ sits on the picture.
+  $('lesson-next').classList.toggle('pulse', !playing && !last && beat >= beatsOf(s));
+  $('bigplay').hidden = playing || beat !== 1 || view !== 'lesson';
   $('replay').disabled = !lastSign;
+  store.set('chapter', index);
 }
 
 async function performSign(id, token) {
   if (!canPlay(id)) return 0;               // no quality-checked ISLRTC motion: skip, never fake
   lastSign = id;
-  render(id);
+  if (view === 'lesson') render(id);
   showReference(id);
+  cue('signs');
+  setGloss(glossFor(id));
   play(id, { once: true });
   const ms = ((signSeconds(id) + SIGN_FADE) * 1000) / speed() + 200;
-  if (!(await wait(ms, token))) return null;
-  render();
+  const ok = await wait(ms, token);
+  setGloss('');
+  cue(null);
+  if (!ok) return null;
+  if (view === 'lesson') render();
   playIdle();
   return ms;
 }
 
 // One vocabulary sign, on request.
-async function playOne(id) {
+async function playOne(id, times = 1) {
   const token = ++run;
   setPlaying(false);
   stopNarration();
-  await performSign(id, token);
+  for (let i = 0; i < times; i++) {
+    if ((await performSign(id, token)) === null) return;
+    if (i < times - 1 && !(await wait(500, token))) return;
+  }
 }
 
 // Reading time for a caption: about 3.5 words a second at 1x, at least 4 seconds.
@@ -516,39 +553,50 @@ async function playSection(s, token, fromBeat) {
     let signed = 0;
     const w = mainWord(s);
     const sign = w && lesson.glossary[w].sign;
+    cue('picture');                                           // 1. watch the picture (and caption)
     if (sign && !(beat === 1 && sign === s.concept?.sign)) {
-      if (!(await wait(600, token))) return false;           // first the picture and caption
-      signed = await performSign(sign, token);
+      const look = 2200 / speed();
+      if (!(await wait(look, token))) return false;
+      signed = await performSign(sign, token);                // 2. watch the sign
       if (signed === null) return false;
-      signed += 600;
+      signed += look;
+      cue('picture');
     }
     if (!(await wait(Math.max(readingMs(s.beats[beat - 1].text) - signed, spoken + 700 - signed, 1500), token))) return false;
   }
   beat = s.beats.length;
+  cue(null);
+  done.add(s.id);
+  store.set('done', [...done]);
   return true;
 }
 
-async function playFrom(start, fromBeat = 1) {
+// Plays from this chapter to the end of the lesson; stops after the chapter when `once`.
+async function playFrom(start, fromBeat = 1, once = false) {
   const token = ++run;
   setPlaying(true);
   for (index = start; index < lesson.sections.length; index++) {
     if (!(await playSection(section(), token, index === start ? fromBeat : 1))) return;
+    if (once) break;
     if (index < lesson.sections.length - 1) beat = 1;
   }
-  index = lesson.sections.length - 1;
-  render();
+  index = Math.min(index, lesson.sections.length - 1);
   setPlaying(false);
 }
 
 function setPlaying(on) {
+  playing = on;
   $('lesson-play').textContent = on ? '■ Stop' : '▶ Play';
   $('lesson-play').dataset.playing = on ? '1' : '';
+  if (lesson && view === 'lesson') render();
 }
 
 function stop() {
   run++;
   setPlaying(false);
   stopNarration();
+  setGloss('');
+  cue(null);
   playIdle();
 }
 
@@ -578,8 +626,105 @@ $('captions').addEventListener('change', () => {
 });
 $('narration').addEventListener('change', stopNarration);
 $('closeup').addEventListener('change', frameView);
+$('bigplay').addEventListener('click', () => playFrom(index, 1));
+
+// Speed: Slow / Medium / Normal (remembered).
+function setSpeed(v) {
+  $('speed').value = String(v);
+  for (const b of $('speed-seg').children) b.setAttribute('aria-pressed', String(Number(b.dataset.s) === Number(v)));
+  store.set('speed', Number(v));
+}
+$('speed-seg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setSpeed(b.dataset.s); });
+
+// ---------- tabs: Lesson / Signs / Quiz ----------
+function setView(v) {
+  if (!['lesson', 'signs', 'quiz'].includes(v)) v = 'lesson';
+  if (v !== view) stop();
+  view = v;
+  document.body.dataset.view = v;
+  $('picture-frame').hidden = v !== 'lesson';
+  $('view-signs').hidden = v !== 'signs';
+  $('view-quiz').hidden = v !== 'quiz';
+  for (const a of document.querySelectorAll('.tabs a')) {
+    if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  }
+  if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v);
+  if (v === 'signs') renderSignWall();
+  if (v === 'quiz') showQuestion();
+  if (v === 'lesson' && lesson) render();
+}
+window.addEventListener('hashchange', () => setView(location.hash.slice(1)));
+
+// Sign wall: every word with a checked ISLRTC sign; the avatar signs it twice, to copy.
+function renderSignWall() {
+  const ids = Object.keys(lesson.glossary).filter((id) => canPlay(lesson.glossary[id].sign));
+  $('sign-wall').replaceChildren(...ids.map((id) => {
+    const card = wordCard(id, null, (sign) => { markNow(card); playOne(sign, 2).then(() => card.classList.remove('now')); });
+    return card;
+  }));
+  function markNow(card) { for (const c of $('sign-wall').children) c.classList.toggle('now', c === card); }
+}
+
+// Picture quiz: answers are pictures; the avatar signs the question's key word (one ISLRTC sign).
+let qi = 0, qRight = 0, qTried = false;
+function showQuestion() {
+  const quiz = lesson.quiz || [];
+  $('qdots').replaceChildren(...quiz.map((_, i) => Object.assign(document.createElement('i'), { className: i < qi ? 'ok' : i === qi ? 'cur' : '' })));
+  $('qmsg').textContent = '';
+  $('qmsg').className = 'qmsg';
+  if (qi >= quiz.length) {
+    $('qtext').textContent = `Quiz finished: ${qRight} of ${quiz.length} right first time.`;
+    $('qtext-kn').textContent = `ರಸಪ್ರಶ್ನೆ ಮುಗಿಯಿತು: ${quiz.length}ರಲ್ಲಿ ${qRight} ಮೊದಲ ಪ್ರಯತ್ನದಲ್ಲೇ ಸರಿ.`;
+    $('qopts').replaceChildren();
+    $('qsign').hidden = true;
+    $('qnext').hidden = false;
+    $('qnext').textContent = 'Start the quiz again';
+    $('qnext').onclick = () => { qi = 0; qRight = 0; showQuestion(); };
+    return;
+  }
+  const q = quiz[qi];
+  qTried = false;
+  $('qtext').textContent = q.q;
+  $('qtext-kn').textContent = q.kn;
+  const g = lesson.glossary[q.word];
+  const sign = g && canPlay(g.sign) ? g.sign : null;
+  $('qsign').hidden = !sign;
+  $('qsign').textContent = sign ? `✋ Sign: ${g.en}` : '';
+  $('qsign').onclick = () => sign && playOne(sign);
+  $('qnext').hidden = true;
+  $('qopts').replaceChildren(...q.options.map((o) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[o.icon] || ''}</svg>`;
+    const en = Object.assign(document.createElement('span'), { className: 'o-en', textContent: o.en });
+    const kn = Object.assign(document.createElement('span'), { className: 'o-kn', textContent: o.kn, lang: 'kn' });
+    b.append(en, kn);
+    b.addEventListener('click', () => answer(b, o));
+    return b;
+  }));
+  if (sign) playOne(sign);
+}
+function answer(btn, o) {
+  if (!$('qnext').hidden) return;
+  if (o.correct) {
+    if (!qTried) qRight++;
+    btn.classList.add('right');
+    $('qmsg').className = 'qmsg good';
+    $('qmsg').textContent = `✓ Yes! ${o.en} is right. · ಸರಿ!`;
+    $('qnext').hidden = false;
+    $('qnext').textContent = qi === lesson.quiz.length - 1 ? 'Finish' : 'Next question';
+    $('qnext').onclick = () => { qi++; showQuestion(); };
+  } else {
+    qTried = true;
+    btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
+    $('qmsg').className = 'qmsg bad';
+    $('qmsg').textContent = '✗ Not this one. Try again. · ಇದಲ್ಲ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+  }
+}
+
 window.addEventListener('keydown', (e) => {
   if (e.target.closest('input, select, textarea')) return;
+  if (view !== 'lesson') return;
   if (e.key === 'ArrowRight') $('lesson-next').click();
   else if (e.key === 'ArrowLeft') $('lesson-prev').click();
   else if (e.key === ' ') { e.preventDefault(); $('lesson-play').click(); }
@@ -607,8 +752,11 @@ async function main() {
     .filter(canPlay);
   $('draft-note').hidden = !used.some(isDraft);
   await loadNarrations();
-  index = 0;
+  for (const id of store.get('done', [])) done.add(id);
+  setSpeed(store.get('speed', 1));
+  index = Math.min(Math.max(0, Number(store.get('chapter', 0)) || 0), lesson.sections.length - 1);
   beat = 1;
+  setView(location.hash.slice(1) || 'lesson');
   render();
 }
 

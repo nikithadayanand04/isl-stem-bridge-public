@@ -29,7 +29,7 @@ On the project computer:
 ```bash
 cd isl_avatar
 python3 tools/check_registry.py
-python3 -m http.server 8811
+python3 tools/serve.py
 ```
 
 Then open **http://localhost:8811/player/?review=1**.

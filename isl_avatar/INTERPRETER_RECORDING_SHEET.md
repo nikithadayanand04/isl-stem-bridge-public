@@ -158,6 +158,7 @@ and run `python3 tools/check_registry.py`. A recording that fails a check is re-
 | 3 | The hydrogen joins with carbon dioxide to make a sugar called glucose. | ಜಲಜನಕವು ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್‌ನೊಂದಿಗೆ ಸೇರಿ ಗ್ಲೂಕೋಸ್ ಎಂಬ ಸಕ್ಕರೆ ಆಗುತ್ತದೆ. |
 | 4 | Sugar is the plant's food. The veins carry it to every part of the plant. | ಸಕ್ಕರೆಯೇ ಸಸ್ಯದ ಆಹಾರ. ನರಗಳು ಅದನ್ನು ಸಸ್ಯದ ಪ್ರತಿಯೊಂದು ಭಾಗಕ್ಕೂ ಒಯ್ಯುತ್ತವೆ. |
 | 5 | In short: light, water and carbon dioxide make sugar and oxygen. | ಸಂಕ್ಷಿಪ್ತವಾಗಿ: ಬೆಳಕು, ನೀರು ಮತ್ತು ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್‌ನಿಂದ ಸಕ್ಕರೆ ಮತ್ತು ಆಮ್ಲಜನಕ ತಯಾರಾಗುತ್ತವೆ. |
+| 6 | Scientists write it like this: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Six carbon dioxide and six water make one glucose and six oxygen. | ವಿಜ್ಞಾನಿಗಳು ಇದನ್ನು ಹೀಗೆ ಬರೆಯುತ್ತಾರೆ: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. ಆರು ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ ಮತ್ತು ಆರು ನೀರಿನ ಅಣುಗಳಿಂದ ಒಂದು ಗ್ಲೂಕೋಸ್ ಮತ್ತು ಆರು ಆಮ್ಲಜನಕ ಅಣುಗಳು ಆಗುತ್ತವೆ. |
 
 ### Oxygen · ಆಮ್ಲಜನಕ  (chapter id `oxygen`)
 
@@ -185,4 +186,16 @@ and run `python3 tools/check_registry.py`. A recording that fails a check is re-
 | 3 | Extra sugar is stored as starch, in potatoes, rice grains and bananas. | ಹೆಚ್ಚಾದ ಸಕ್ಕರೆ ಪಿಷ್ಟವಾಗಿ ಆಲೂಗಡ್ಡೆ, ಅಕ್ಕಿ ಕಾಳು ಮತ್ತು ಬಾಳೆಹಣ್ಣಿನಲ್ಲಿ ಸಂಗ್ರಹವಾಗುತ್ತದೆ. |
 | 4 | We eat food that plants have stored: potato, carrot, rice, sugarcane, mango and peanut. | ಸಸ್ಯಗಳು ಸಂಗ್ರಹಿಸಿದ ಆಹಾರವನ್ನು ನಾವು ತಿನ್ನುತ್ತೇವೆ: ಆಲೂಗಡ್ಡೆ, ಕ್ಯಾರೆಟ್, ಅಕ್ಕಿ, ಕಬ್ಬು, ಮಾವಿನಹಣ್ಣು ಮತ್ತು ಕಡಲೆಕಾಯಿ. |
 | 5 | When we eat plants, we get this stored food and energy. | ನಾವು ಸಸ್ಯಗಳನ್ನು ತಿಂದಾಗ ಈ ಸಂಗ್ರಹಿತ ಆಹಾರ ಮತ್ತು ಶಕ್ತಿ ನಮಗೆ ಸಿಗುತ್ತದೆ. |
+
+### Experiment: light or dark · ಪ್ರಯೋಗ: ಬೆಳಕು ಅಥವಾ ಕತ್ತಲು  (chapter id `dark_test`)
+
+- ISL sign for the idea: **missing**: The ISLRTC dictionary folders have 'Light (Electricity)' and 'Light (Less Weight)', not light as in sunlight. An interpreter must give the sign. Please give the sign in the recording.
+- ISL explanation now: none. **Please record.**
+
+| Step | Content (English) | ಕನ್ನಡ |
+| --- | --- | --- |
+| 1 | Try this experiment. Keep one plant in sunlight and one plant in a dark box. | ಈ ಪ್ರಯೋಗ ಮಾಡಿ ನೋಡಿ. ಒಂದು ಸಸ್ಯವನ್ನು ಬಿಸಿಲಿನಲ್ಲಿ, ಇನ್ನೊಂದನ್ನು ಕತ್ತಲೆಯ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಇಡಿ. |
+| 2 | Give both plants the same water. Wait for seven days. | ಎರಡೂ ಸಸ್ಯಗಳಿಗೆ ಒಂದೇ ಪ್ರಮಾಣದ ನೀರು ಹಾಕಿ. ಏಳು ದಿನ ಕಾಯಿರಿ. |
+| 3 | The plant in sunlight is green and strong. The plant in the dark is pale yellow and weak. | ಬಿಸಿಲಿನಲ್ಲಿದ್ದ ಸಸ್ಯ ಹಸಿರಾಗಿ ಗಟ್ಟಿಯಾಗಿದೆ. ಕತ್ತಲಲ್ಲಿದ್ದ ಸಸ್ಯ ಬಿಳಿಚಿದ ಹಳದಿ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಿ ದುರ್ಬಲವಾಗಿದೆ. |
+| 4 | No light means no food. A plant needs light to make its food. | ಬೆಳಕಿಲ್ಲದಿದ್ದರೆ ಆಹಾರವಿಲ್ಲ. ಆಹಾರ ತಯಾರಿಸಲು ಸಸ್ಯಕ್ಕೆ ಬೆಳಕು ಬೇಕು. |
 

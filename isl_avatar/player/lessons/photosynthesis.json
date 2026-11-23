@@ -1098,6 +1098,16 @@
             "water",
             "carbon_dioxide"
           ]
+        },
+        {
+          "text": "Scientists write it like this: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Six carbon dioxide and six water make one glucose and six oxygen.",
+          "kn": "ವಿಜ್ಞಾನಿಗಳು ಇದನ್ನು ಹೀಗೆ ಬರೆಯುತ್ತಾರೆ: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. ಆರು ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ ಮತ್ತು ಆರು ನೀರಿನ ಅಣುಗಳಿಂದ ಒಂದು ಗ್ಲೂಕೋಸ್ ಮತ್ತು ಆರು ಆಮ್ಲಜನಕ ಅಣುಗಳು ಆಗುತ್ತವೆ.",
+          "words": [
+            "carbon_dioxide",
+            "water",
+            "glucose",
+            "oxygen"
+          ]
         }
       ]
     },
@@ -1327,6 +1337,72 @@
           "words": [
             "food",
             "energy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dark_test",
+      "kind": "chapter",
+      "heading": "Experiment: light or dark",
+      "kn_heading": "ಪ್ರಯೋಗ: ಬೆಳಕು ಅಥವಾ ಕತ್ತಲು",
+      "scene": "darktest",
+      "concept": {
+        "term": "Light",
+        "kn": "ಬೆಳಕು",
+        "sign": null,
+        "why": "The ISLRTC dictionary folders have 'Light (Electricity)' and 'Light (Less Weight)', not light as in sunlight. An interpreter must give the sign."
+      },
+      "emphasis": [
+        "sunlight",
+        "dark",
+        "green",
+        "weak",
+        "light",
+        "food"
+      ],
+      "key_terms": [
+        "sun",
+        "water",
+        "food"
+      ],
+      "isl": {
+        "status": "awaiting_interpreter"
+      },
+      "beats": [
+        {
+          "text": "Try this experiment. Keep one plant in sunlight and one plant in a dark box.",
+          "kn": "ಈ ಪ್ರಯೋಗ ಮಾಡಿ ನೋಡಿ. ಒಂದು ಸಸ್ಯವನ್ನು ಬಿಸಿಲಿನಲ್ಲಿ, ಇನ್ನೊಂದನ್ನು ಕತ್ತಲೆಯ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಇಡಿ.",
+          "words": [
+            "sun",
+            "plant",
+            "light"
+          ]
+        },
+        {
+          "text": "Give both plants the same water. Wait for seven days.",
+          "kn": "ಎರಡೂ ಸಸ್ಯಗಳಿಗೆ ಒಂದೇ ಪ್ರಮಾಣದ ನೀರು ಹಾಕಿ. ಏಳು ದಿನ ಕಾಯಿರಿ.",
+          "words": [
+            "water",
+            "plant"
+          ]
+        },
+        {
+          "text": "The plant in sunlight is green and strong. The plant in the dark is pale yellow and weak.",
+          "kn": "ಬಿಸಿಲಿನಲ್ಲಿದ್ದ ಸಸ್ಯ ಹಸಿರಾಗಿ ಗಟ್ಟಿಯಾಗಿದೆ. ಕತ್ತಲಲ್ಲಿದ್ದ ಸಸ್ಯ ಬಿಳಿಚಿದ ಹಳದಿ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಿ ದುರ್ಬಲವಾಗಿದೆ.",
+          "words": [
+            "grow",
+            "plant",
+            "chlorophyll"
+          ]
+        },
+        {
+          "text": "No light means no food. A plant needs light to make its food.",
+          "kn": "ಬೆಳಕಿಲ್ಲದಿದ್ದರೆ ಆಹಾರವಿಲ್ಲ. ಆಹಾರ ತಯಾರಿಸಲು ಸಸ್ಯಕ್ಕೆ ಬೆಳಕು ಬೇಕು.",
+          "words": [
+            "food",
+            "light",
+            "make"
           ]
         }
       ]
@@ -1847,5 +1923,153 @@
       "sign": null,
       "icon": "algae"
     }
-  }
+  },
+  "quiz": [
+    {
+      "q": "Where does a plant make its food?",
+      "kn": "ಸಸ್ಯ ತನ್ನ ಆಹಾರವನ್ನು ಎಲ್ಲಿ ತಯಾರಿಸುತ್ತದೆ?",
+      "word": "food",
+      "options": [
+        {
+          "icon": "mango_leaf",
+          "en": "Leaf",
+          "kn": "ಎಲೆ",
+          "correct": true
+        },
+        {
+          "icon": "root_piece",
+          "en": "Root",
+          "kn": "ಬೇರು"
+        },
+        {
+          "icon": "stem_piece",
+          "en": "Stem",
+          "kn": "ಕಾಂಡ"
+        }
+      ]
+    },
+    {
+      "q": "What do the roots take from the soil?",
+      "kn": "ಬೇರುಗಳು ಮಣ್ಣಿನಿಂದ ಏನನ್ನು ಹೀರಿಕೊಳ್ಳುತ್ತವೆ?",
+      "word": "water",
+      "options": [
+        {
+          "icon": "sun",
+          "en": "Sunlight",
+          "kn": "ಸೂರ್ಯನ ಬೆಳಕು"
+        },
+        {
+          "icon": "water_drop",
+          "en": "Water",
+          "kn": "ನೀರು",
+          "correct": true
+        },
+        {
+          "icon": "o2",
+          "en": "Oxygen",
+          "kn": "ಆಮ್ಲಜನಕ"
+        }
+      ]
+    },
+    {
+      "q": "Which gas goes into the leaf?",
+      "kn": "ಯಾವ ಅನಿಲ ಎಲೆಯೊಳಗೆ ಹೋಗುತ್ತದೆ?",
+      "word": "carbon_dioxide",
+      "options": [
+        {
+          "icon": "o2",
+          "en": "Oxygen",
+          "kn": "ಆಮ್ಲಜನಕ"
+        },
+        {
+          "icon": "co2",
+          "en": "Carbon dioxide",
+          "kn": "ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "q": "What gives the energy to make food?",
+      "kn": "ಆಹಾರ ತಯಾರಿಸಲು ಶಕ್ತಿ ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ?",
+      "word": "energy",
+      "options": [
+        {
+          "icon": "red_soil",
+          "en": "Soil",
+          "kn": "ಮಣ್ಣು"
+        },
+        {
+          "icon": "air",
+          "en": "Air",
+          "kn": "ಗಾಳಿ"
+        },
+        {
+          "icon": "sun",
+          "en": "Sunlight",
+          "kn": "ಸೂರ್ಯನ ಬೆಳಕು",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "q": "Which gas does the plant give out?",
+      "kn": "ಸಸ್ಯ ಯಾವ ಅನಿಲವನ್ನು ಹೊರಗೆ ಬಿಡುತ್ತದೆ?",
+      "word": "oxygen",
+      "options": [
+        {
+          "icon": "o2",
+          "en": "Oxygen",
+          "kn": "ಆಮ್ಲಜನಕ",
+          "correct": true
+        },
+        {
+          "icon": "co2",
+          "en": "Carbon dioxide",
+          "kn": "ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್"
+        }
+      ]
+    },
+    {
+      "q": "What makes leaves green?",
+      "kn": "ಎಲೆಗಳು ಹಸಿರಾಗಿರಲು ಕಾರಣವೇನು?",
+      "word": "leaf",
+      "options": [
+        {
+          "icon": "chloro_green",
+          "en": "Chlorophyll",
+          "kn": "ಪತ್ರಹರಿತ್ತು",
+          "correct": true
+        },
+        {
+          "icon": "water_drop",
+          "en": "Water",
+          "kn": "ನೀರು"
+        },
+        {
+          "icon": "sugar_cubes",
+          "en": "Sugar",
+          "kn": "ಸಕ್ಕರೆ"
+        }
+      ]
+    },
+    {
+      "q": "A plant stays in a dark box for seven days. How does it look?",
+      "kn": "ಒಂದು ಸಸ್ಯ ಏಳು ದಿನ ಕತ್ತಲೆಯ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿದೆ. ಅದು ಹೇಗೆ ಕಾಣುತ್ತದೆ?",
+      "word": "grow",
+      "options": [
+        {
+          "icon": "plant_in_sun",
+          "en": "Green and strong",
+          "kn": "ಹಸಿರು, ಗಟ್ಟಿ"
+        },
+        {
+          "icon": "plant_in_dark",
+          "en": "Pale and weak",
+          "kn": "ಬಿಳಿಚು, ದುರ್ಬಲ",
+          "correct": true
+        }
+      ]
+    }
+  ]
 }

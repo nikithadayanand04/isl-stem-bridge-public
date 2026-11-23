@@ -5,7 +5,9 @@ Experiential Learning project, RV College of Engineering (Phase II) · Team 25, 
 
 A web lesson in which a realistic 3D avatar performs Indian Sign Language (ISL) signs copied from
 ISLRTC dictionary recordings, beside animated pictures, with captions and word cards in English and
-Kannada. The first lesson is **photosynthesis**: 11 chapters, 67 animated steps and 41 word cards.
+Kannada. The first lesson is **photosynthesis**: 12 chapters (including a light-or-dark experiment), 72 animated steps,
+41 word cards, a sign wall and a 7-question picture quiz. Each step shows the picture first, then the avatar
+signs the step's word with the word shown under her.
 
 The avatar only performs real ISL recorded by ISLRTC signers. It never invents a sign or strings
 dictionary signs together into sentences, and every sign is marked "Draft" until a qualified ISL
@@ -29,7 +31,7 @@ interpreter approves it.
 
 ```bash
 cd isl_avatar
-python3 -m http.server 8811
+python3 tools/serve.py
 ```
 
 Then open http://localhost:8811/player/

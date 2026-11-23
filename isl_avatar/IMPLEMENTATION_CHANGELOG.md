@@ -1,5 +1,30 @@
 # Implementation changelog
 
+## 24 November 2026: merged the useful parts of ISL-STEM-Bridge2
+
+`~/Downloads/ISL-STEM-Bridge2.zip` was a second, single-file version of the site built on the same
+avatar (`avatar_original.glb` is byte-identical to `avatar/avatar.glb`). Its signs are hand-made,
+procedural gestures strung into sentences ("not checked against the ISLRTC dictionary"), which the
+project rules forbid, so **no gesture or sign sequence was taken**. Taken:
+
+- **Where to look:** each step shows the picture first ("Watch the picture", the picture glows), then the
+  avatar signs ("Watch the signs", the avatar glows). Deaf students cannot watch both at once.
+- **The word being signed** shows under the avatar (e.g. FOOD).
+- **Tabs: Lesson / Signs / Quiz.** *Signs* = a sign wall of the 13 words with checked ISLRTC signs; each is
+  shown twice to copy. *Quiz* = 7 picture questions (English + Kannada), progress dots, ✓ / ✗ feedback
+  (visual only: no invented "good"/"no" signs); the avatar signs the question's key word.
+- **Progress:** numbered chapters with a ✓ when finished; the page remembers the chapter, the speed and
+  finished chapters (this browser only).
+- **Speed as Slow / Medium / Normal**, a big ▶ on the picture before a chapter starts, and **Next pulses**
+  at the end of a chapter.
+- **New content:** chapter *Experiment: light or dark* (plant in sunlight vs a dark box for 7 days; new
+  picture) and step 6 of *Making food*: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.
+- **Atkinson Hyperlegible** typeface.
+- Lesson checker: quiz questions need exactly one right answer, English and Kannada, a picture per
+  answer and a glossary key word; 2 new tests (110).
+- Not taken: the 3.5 MB `avatar_web.glb` (it has no animation clips, so it cannot play ISLRTC signs).
+  The voice option has no audio for the new steps yet.
+
 ## 13 November 2026: cleaner student page
 
 - New layout (`player/index.html`, `player/player.css` rewritten): title with a small **Draft** badge

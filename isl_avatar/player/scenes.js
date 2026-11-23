@@ -217,7 +217,36 @@ export const SCENES = {
       <path class="vein-out" d="M300 190 L560 190"/>${L(360, 160, 'food goes to every part', 'ಆಹಾರ ಎಲ್ಲಾ ಭಾಗಗಳಿಗೆ', 'light')}</g>
     <g data-b="5" class="equation"><rect x="20" y="20" width="560" height="80" rx="14"/>
       <text x="300" y="56">☀ light + water + CO₂  →  sugar + oxygen</text>
-      <text class="kn" x="300" y="84">ಬೆಳಕು + ನೀರು + ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ → ಸಕ್ಕರೆ + ಆಮ್ಲಜನಕ</text></g>`,
+      <text class="kn" x="300" y="84">ಬೆಳಕು + ನೀರು + ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ → ಸಕ್ಕರೆ + ಆಮ್ಲಜನಕ</text></g>
+    <g data-b="6" class="equation chem-eq"><rect x="20" y="40" width="560" height="150" rx="16"/>
+      <text x="300" y="96" style="font-size:30px">6CO₂ + 6H₂O  →  C₆H₁₂O₆ + 6O₂</text>
+      <text class="kn" x="300" y="130">6 ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ + 6 ನೀರು → 1 ಗ್ಲೂಕೋಸ್ + 6 ಆಮ್ಲಜನಕ</text>
+      <text class="sub" x="300" y="164">with sunlight and chlorophyll · ಸೂರ್ಯನ ಬೆಳಕು ಮತ್ತು ಪತ್ರಹರಿತ್ತಿನೊಂದಿಗೆ</text></g>`,
+
+  // ---------------------------------------------------------------- experiment: light or dark
+  darktest: `<rect class="room" width="600" height="360"/><rect class="floor" y="280" width="600" height="80"/>
+    <g class="window"><rect x="40" y="40" width="160" height="130" rx="6"/><path d="M120 40 V170 M40 105 H200"/></g>
+    ${SUN(160, 78, 18)}
+    <g class="rays"><path d="M150 100 L200 190"/><path d="M170 96 L215 180"/></g>
+    <rect class="pot" x="170" y="250" width="70" height="40" rx="4"/>
+    <g class="sun-plant"><path class="stem" d="M205 250 V160"/>
+      <path class="leaf" d="M205 215 C180 196 160 200 154 214 C174 226 192 224 205 215Z"/>
+      <path class="leaf" d="M205 190 C230 170 250 174 256 188 C236 200 218 200 205 190Z"/>
+      <path class="leaf" d="M205 168 C188 150 172 152 168 164 C184 174 196 174 205 168Z"/></g>
+    <rect class="pot" x="420" y="250" width="70" height="40" rx="4"/>
+    <g class="dark-plant"><path class="stem pale" d="M455 250 C455 225 462 206 478 196"/>
+      <path class="leaf pale" d="M458 224 C440 216 428 222 426 232 C440 238 452 236 458 224Z"/>
+      <path class="leaf pale" d="M470 202 C488 206 496 218 492 226 C480 222 472 214 470 202Z"/></g>
+    <g class="darkbox" data-b="1-2"><rect x="392" y="120" width="126" height="172" rx="8"/></g>
+    <g class="darkbox lifted" data-b="3+"><rect x="392" y="40" width="126" height="40" rx="8"/></g>
+    ${L(150, 330, 'in sunlight', 'ಬಿಸಿಲಿನಲ್ಲಿ', 'small', '1+')}
+    ${L(400, 330, 'in a dark box', 'ಕತ್ತಲೆಯ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ', 'small', '1+')}
+    <g data-b="2">${DROP(205, 236, 'into')}${DROP(455, 236, 'into d2')}
+      ${[0, 1, 2, 3, 4, 5, 6].map((i) => `<g class="day d${i}"><rect x="${266 + (i % 4) * 36}" y="${70 + Math.floor(i / 4) * 36}" width="30" height="28" rx="5"/><text x="${281 + (i % 4) * 36}" y="${89 + Math.floor(i / 4) * 36}">${i + 1}</text></g>`).join('')}
+      ${L(268, 160, '7 days', '7 ದಿನ', 'small')}</g>
+    <g data-b="3+">${L(120, 30, 'green, strong', 'ಹಸಿರು, ಗಟ್ಟಿ', '')}${L(400, 112, 'pale, weak', 'ಬಿಳಿಚು, ದುರ್ಬಲ', '')}</g>
+    <g data-b="4" class="equation small"><rect x="150" y="186" width="300" height="56" rx="12"/>
+      <text x="300" y="212">no light → no food</text><text class="kn" x="300" y="234">ಬೆಳಕಿಲ್ಲ → ಆಹಾರವಿಲ್ಲ</text></g>`,
 
   // ---------------------------------------------------------------- oxygen
   oxygen: `${SKY}${GROUND(290)}

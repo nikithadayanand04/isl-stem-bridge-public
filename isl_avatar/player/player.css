@@ -79,7 +79,9 @@ h1 { margin: 0; font-size: 24px; line-height: 1.25; }
   position: relative; background: var(--stage); border-radius: var(--radius); overflow: hidden;
   min-height: 300px;
 }
-#avatar { display: block; width: 100%; height: 100%; min-height: 300px; }
+/* The canvas fills the stage but never sizes it (its drawing size would otherwise grow the row
+   on every resize: a feedback loop, 20 Nov 2026). The row height comes from the picture. */
+#avatar { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .overlay {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 6px; padding: 24px; text-align: center; color: var(--quiet);
@@ -143,10 +145,84 @@ body.review .team-notes { display: block; }
 /* ---------- small screens ---------- */
 @media (max-width: 860px) {
   .stage-row { grid-template-columns: 1fr; }
-  .stage, #avatar { min-height: 300px; height: 46vh; }
+  .stage { min-height: 300px; height: 46vh; }
   .diagram { height: auto; aspect-ratio: 600 / 360; }
   h1 { font-size: 20px; }
   .lesson-caption { font-size: 21px; }
   .lesson-caption-kn { font-size: 18px; }
   .topbar, .chapters, .lesson-page { padding-left: 16px; padding-right: 16px; }
 }
+
+/* ---------- merged from ISL-STEM-Bridge2 (24 Nov 2026) ---------- */
+/* Atkinson Hyperlegible: a typeface designed for easy reading. */
+body { font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+/* Tabs: Lesson / Signs / Quiz */
+.topbar { flex-wrap: wrap; }
+.tabs { margin-left: auto; display: flex; gap: 4px; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; }
+.tabs a { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 16px; padding: 6px 18px; border-radius: 999px; }
+.tabs a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+
+/* Chapter list: number badge, tick when finished */
+.chapters button { display: inline-flex; align-items: center; gap: 8px; padding-left: 6px; }
+.chapters button i { font-style: normal; font-weight: 700; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--soft); color: var(--accent); font-size: 13px; }
+.chapters button.done i { background: var(--good); color: #fff; }
+.chapters button[aria-current="step"] i { background: var(--accent-ink); color: var(--accent); }
+
+/* Where to look: the picture, then the signer */
+.frame { position: relative; transition: box-shadow .25s; }
+.frame.on { box-shadow: 0 0 0 4px #f4b400; }
+.frame .cue { position: absolute; left: 10px; top: 10px; z-index: 3; padding: 2px 12px; border-radius: 999px;
+  background: #f4b400; color: #3a2a00; font-weight: 700; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.frame.on > .cue, .frame.on .board > .cue { opacity: 1; }
+.board { position: relative; }
+
+/* The word being signed, under the avatar */
+.gloss { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 3; text-align: center; pointer-events: none; }
+.gloss span { display: inline-block; padding: 2px 18px; border-radius: 999px; background: #16301f; color: #fff;
+  font-weight: 700; font-size: 20px; letter-spacing: .05em; }
+.gloss span:empty { visibility: hidden; }
+
+/* Big play on the picture before a chapter starts */
+.bigplay { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); font-size: 34px; padding-left: 6px; box-shadow: 0 6px 18px #0004; }
+.bigplay:hover { transform: scale(1.05); }
+
+/* Speed: Slow / Medium / Normal */
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: none; color: var(--ink); min-height: 40px; padding: 0 12px; font-weight: 700; font-size: 15px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+/* Next pulses at the end of a chapter */
+.transport button.pulse { background: #f4b400; color: #3a2a00; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(244, 180, 0, .35); } }
+@media (prefers-reduced-motion: reduce) { .transport button.pulse { animation: none; } }
+
+/* Signs and Quiz views take the picture's place; the lesson controls and captions hide */
+body[data-view="signs"] .controls-bar, body[data-view="signs"] .lesson,
+body[data-view="quiz"] .controls-bar, body[data-view="quiz"] .lesson { display: none; }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; overflow: auto; max-height: 78vh; }
+.sheet h2 { margin: 0 0 4px; font-size: 22px; }
+.sheet .lead { margin: 0 0 12px; color: var(--quiet); }
+
+/* Quiz */
+.qdots { display: flex; gap: 6px; margin-bottom: 12px; }
+.qdots i { width: 26px; height: 8px; border-radius: 4px; background: var(--line); }
+.qdots i.ok { background: var(--good); } .qdots i.cur { background: #f4b400; }
+.qtext { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.25; }
+.qtext-kn { margin: 2px 0 10px; font-size: 19px; color: var(--quiet); font-family: "Noto Sans Kannada", "Kannada Sangam MN", system-ui; }
+.qopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 12px; }
+.qopts button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; cursor: pointer;
+  border: 2.5px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--ink); }
+.qopts svg { width: 96px; height: 96px; border-radius: 10px; background: #f3f7fb; }
+.qopts .o-en { font-weight: 700; font-size: 17px; }
+.qopts .o-kn { font-size: 15px; color: var(--quiet); font-family: "Noto Sans Kannada", "Kannada Sangam MN", system-ui; }
+.qopts button.right { border-color: var(--good); background: var(--good-bg); }
+.qopts button.wrong { border-color: #cc3f2b; background: #fbe5e0; color: #1f1d2b; animation: shake .35s; }
+.qopts button.wrong .o-kn { color: #5b3a36; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.qmsg { min-height: 1.6em; margin: 12px 0 0; font-weight: 700; font-size: 18px; }
+.qmsg.good { color: var(--good); } .qmsg.bad { color: #cc3f2b; }
+.qnext { margin-top: 10px; font-weight: 700; font-size: 16px; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 10px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+#qsign { margin: 4px 0 0; }
