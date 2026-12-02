@@ -38,15 +38,16 @@ Then open http://localhost:8811/player/
 
 ## Left out of this public copy
 
-This is the public version of a private team repository. The following are not included:
+This repository is private (2 Dec 2026). The Blender source of the avatar is included:
+`isl_avatar/avatar/avatar_source.blend` (135 MB, stored with Git LFS; run `git lfs pull` after cloning).
+
+It began as the public version of the team repository. The following are not included:
 
 - **ISLRTC dictionary videos** and every image or video that shows frames from them (the comparison
   previews and side-by-side check videos). The project has permission to use these recordings, not to
   republish them. Get them from ISLRTC.
 - **School-visit photos**, the Phase-II presentation and the team walkthrough PDF, because they show
   students.
-- **The Blender source of the avatar** (`avatar_source.blend`, 135 MB). The exported avatar
-  (`avatar.glb`) is included and is what the lesson uses.
 
 Some links in the documentation point to these files and will not open here.
 
