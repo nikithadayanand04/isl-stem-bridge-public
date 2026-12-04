@@ -1,0 +1,117 @@
+# Motion pipeline plan (Step 0)
+
+Branch `motion-pipeline`, 5 Dec 2026. Everything below was measured on this machine (Apple M4, 16 GB,
+Blender 4.5.4) from `isl_avatar/avatar/avatar_source.blend` (18 baked signs, 4,872 frames per bone) and the
+project's own reports. Nothing in the repo was changed during Step 0 except this file.
+
+## 1. What exists now
+
+The brief assumes a raw "copy 2D points every frame" pipeline. The current pipeline is further along than that:
+
+| Brief asks for | Already in the repo | Where |
+| --- | --- | --- |
+| 3D input, not 2D | MediaPipe world (metric 3D) hand and body points; depth-flipped frames detected and interpolated | `tools/extract_landmarks.py`, `retarget_math.depth_flip_frames` |
+| Rotations, quaternions, slerp | Every bone is a full 3D rotation, stored as quaternions; neck uses SLERP | `retarget_math.py` |
+| Temporal smoothing | Zero-phase Butterworth (6 Hz) per stream on a working copy; replaced a One Euro filter after measurement (10 Nov) | `retarget_config.json: smoothing` |
+| Gap filling | Untracked frames left unkeyed; depth flips and image-only frames interpolated | `retarget_blender.py` |
+| Joint limits in the data | Each finger bone limited relative to its parent (105/115/90 deg, thumb 70/70/90) | `retarget_math.clamp_hand` |
+| IK arms | Two-bone IK to body-relative wrist targets, elbow hint, collarbone shrug | `retarget_math.two_bone_ik`, `arm_ik_targets` |
+| Easing | Rest-pose blends with smoothstep; output resampled to 60 fps on a Catmull-Rom curve | config `rest_pose`, `output_fps` |
+| DIP = 0.67 x PIP | Exists as `finger_fit`, switched off: measured no better on the visual check (10 better, 12 worse of 22 hands) | config `hands.finger_fit` |
+| Export to the website | One NLA track per sign, exported as one GLB; the player plays clips by sign id | `retarget_blender.py --export`, `player/player.js` |
+| Glove | ESP32, 5 sensors per hand, Wi-Fi UDP to CSV | `glove_capture/` |
+
+Rig (inspected headless): armature object `InterpreterRig`, 52 bones, Mixamo names `mixamorig:{Left,Right}Hand{Thumb,Index,Middle,Ring,Pinky}{1,2,3}`,
+`mixamorig:{Left,Right}{Arm,ForeArm,Hand}`. No bone constraints exist. Full map: `isl_avatar/tools/bone_maps/mixamo.json`.
+
+## 2. What is actually wrong (measured)
+
+**a. Fingers bend backwards: the limits have no direction.** `clamp_hand` limits only the *size* of each joint's
+rotation, so a finger bent 60 deg backwards passes a 115 deg limit. The rig check has the same blind spot (its
+joint measure is unsigned). Counting frames where a finger's middle or end joint bends more than 10 deg the wrong way:
+
+| Sign | Backward-bend joint-frames | Sign | Backward-bend joint-frames |
+| --- | --- | --- | --- |
+| photosynthesis | 3,046 | soil | 429 |
+| photosynthesis_process | 3,023 | make | 424 |
+| computer | 484 | magnet | 331 |
+| magnet_sign_2 | 326 | grow_plants | 237 |
+| breathe | 210 | energy | 205 |
+| water | 203 | electricity | 182 |
+| carbon_dioxide_sign_2 | 82 | sun | 82 |
+| food | 54 | oxygen_sign_2 | 39 |
+| leaf | 22 | sugar | 13 |
+
+Worst cases reach -50 to -88 deg at the PIP.
+
+**b. The finger hinge is not a clean local axis.** The principal rotation axis of each finger bone over all
+frames is tilted from the bone's local Z toward X: right index PIP (-0.70, 0.00, 0.71), left index PIP
+(-0.66, -0.06, -0.75), pinky PIPs (-0.18..-0.30, 0, 0.96..0.98). A Blender LIMIT_ROTATION on local Z alone
+would block real bending and let wrong bending through. **Flex direction was verified by render**: +60 deg
+about the measured hinge closes both hands into fists; -40 deg folds the fingers backwards (the reported bug).
+Left and right hands are mirrored (opposite sign on the shared axis). The thumb's hinge is not resolved by this
+method (+60 deg does not close it); it needs its own definition from the rig geometry.
+
+**c. The retargeting adds jitter.** The project's smoothness report (`reports/smoothness/SUMMARY.md`) shows
+the avatar has more speed spikes than the tracked source in 18 of 20 hands (e.g. photosynthesis right 507 -> 704).
+Mean frame-to-frame rotation at 60 fps, current bake:
+
+| Sign | Arm mean / p99 (deg/frame) | Wrist | Fingers |
+| --- | --- | --- | --- |
+| computer | 3.25 / 27.9 | 4.66 / 37.4 | 5.10 / 43.2 |
+| magnet_sign_2 | 1.36 / 5.7 | 1.82 / 9.2 | 4.78 / 44.7 |
+| photosynthesis | 1.33 / 9.2 | 2.99 / 18.6 | 3.66 / 32.9 |
+| leaf | 1.00 / 12.2 | 2.12 / 15.1 | 1.45 / 14.7 |
+| food | 1.21 / 18.3 | 0.72 / 8.1 | 0.51 / 7.5 |
+
+A p99 of 30-45 deg in one 1/60 s frame is a flip, not motion. Likely causes, to confirm in Phase 2: the
+magnitude clamp jumping between two solutions, quaternion hemisphere flips before resampling, Catmull-Rom
+overshoot after a clamped frame, and per-frame corrections (thumb collision, contact) that are not smoothed.
+
+**d. Handshapes are often wrong because the source is blurred.** Already measured (AUDIT_REPORT.md): ISLRTC hands
+are motion-blurred in 59-98% of frames; 11 of 17 signs fail the 2D visual check on handshape. No filter fixes
+missing information; a hand model with priors (Phase 3), the glove (Phase 6) or interpreter recordings can.
+
+## 3. What will change
+
+Order is by measured impact. Each phase is run on real signs (magnet_sign_2, computer, photosynthesis, plus
+leaf as a control) and reported with: backward-bend frames, frame-to-frame jitter (mean, p99), spike count,
+and the existing visual loop check (avatar vs video, 2D). The last one is the honest quality measure; the
+limit count reaches 0 by construction once limits are signed.
+
+| Phase | Change | Files (new unless marked) |
+| --- | --- | --- |
+| 1 | **Signed** anatomical limits in the data pipeline, swing-twist about each bone's hinge axis: curl -10..95 deg, MCP spread +-15, no twist or side bend at PIP/DIP, thumb own ranges, wrist flexion +-70, deviation -20/+30. Hinge axes stored per bone in a config (measured + geometric, thumb from geometry). Blender script adds LIMIT_ROTATION + DIP coupling on a **copy** of the avatar, with finger bones re-rolled so local Z is the hinge (otherwise local limits are wrong, see 2b). Idempotent. | `blender/apply_joint_limits.py`, `pipeline/joint_limits.py`, `pipeline/config/hinge_axes.json`; rig check made signed (`isl_avatar/tools/rig_validator.py`, modified) |
+| 2 | Find and remove the jitter the retargeting adds (2c): hemisphere-continuous quaternions, smoothing **after** limits and corrections (One Euro on quaternions, renormalised, fps-aware; kept switchable against the current Butterworth so they can be compared), confidence-gated gap filling, keyframe reduction. | `pipeline/filters.py`, `pipeline/gaps.py` |
+| 3 | `--extractor mediapipe|wilor`. **WiLoR** (via WiLoR-mini, PyTorch on Apple MPS): HaMeR and SMPLer-X need CUDA + detectron2/mmcv, which this Mac does not have; WiLoR-mini installs with pip and runs on MPS, and an MLX port exists. Body stays on MediaPipe (SMPLer-X will not run well in 16 GB without CUDA). MANO -> rig retarget with an explicit bone map and rest-pose offsets. | `pipeline/extract_wilor.py`, `pipeline/config/mano_to_mixamo.json`, `docs/SETUP_EXTRACTION.md` |
+| 4 | Handshape library and classifier, **off by default** (`--fingers raw` default; see open question 1). | `handshapes/*.json`, `pipeline/handshapes.py` |
+| 5 | Arms: IK already exists. Only add an elbow pole from the tracked elbow and bake check; no rewrite. | small change in `pipeline/` |
+| 6 | Glove loader; time-align by `laptop_time`; per-finger MAE camera vs glove + plot. | `pipeline/glove.py` |
+| End | `pipeline/process_sign.py` end to end; new GLB **alongside** (`isl_avatar/avatar/avatar_v3.glb`); player loads it only with `?avatar=v3`, default unchanged until reviewed. | `pipeline/process_sign.py`, `isl_avatar/player/player.js` (small, modified), `docs/MOTION_PIPELINE.md` |
+
+Never changed: `avatar_source.blend`, `avatar.glb`, existing motion files, the existing `tools/` pipeline
+(stays runnable). No model weights, MANO files, Wi-Fi passwords or glove CSVs are committed. Before/after
+renders show the avatar only; anything showing ISLRTC frames stays local (project rule 6).
+
+## 4. Assumptions and limits
+
+- Compute: no NVIDIA GPU here (Apple M4). WiLoR speed on MPS for 60 fps clips is unmeasured until installed.
+- MANO model files require registration at mano.is.tue.mpg.de and acceptance of its licence: the user must
+  download them. WiLoR weights are CC BY-NC-ND (academic use fine; check before any commercial use).
+- New Python packages (torch, WiLoR-mini) go in a separate venv (`isl_avatar/.venv-wilor`): the current venv
+  pins numpy<2 for MediaPipe 0.10.14.
+- Signed limits will turn some tracked frames into a straight finger where the tracker said "bent backwards".
+  That is an anatomical correction, not new signing, but each limited frame is logged and counted as today.
+
+## 5. Open questions (need a decision before the phase that depends on it)
+
+1. **Handshape snapping vs. project rule 1.** In ISL the handshape carries meaning. Snapping replaces the
+   recorded fingers with one of a few authored shapes chosen by a nearest-neighbour classifier; a wrong pick
+   shows a different handshape, i.e. a different or wrong sign, on signs that are already only "Draft". Proposal:
+   build it but keep `--fingers raw` as the default, use snapping only where an interpreter has labelled the
+   sign's handshape(s), and report it with the visual check.
+2. **Folder layout.** The brief puts `blender/`, `pipeline/`, `handshapes/`, `docs/` at the repo root; the
+   project keeps avatar code under `isl_avatar/`. Proposal: `isl_avatar/pipeline/`, `isl_avatar/blender/`,
+   `isl_avatar/handshapes/`, docs in `docs/` (as asked).
+3. **Installing packages** (torch, WiLoR-mini and their model weights from GitHub / Hugging Face) into a new venv,
+   and the user downloading MANO. Needed for Phase 3 only.
