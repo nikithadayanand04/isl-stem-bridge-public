@@ -17,9 +17,11 @@ interpreter approves it.
 
 | Folder or file | Contents |
 | --- | --- |
-| `ISL_STEM_Bridge_Survey.gs`, `Lets_Learn_Together_Survey.gs` | Google Forms surveys (Apps Script) |
-| `School_Visit_Script.pdf` | Plan for the school visit |
-| `isl_avatar/README.md` | Full project documentation; start here |
+| `CLAUDE.md` | Project context and rules (read automatically by Claude Code) |
+| `research/` | Google Forms surveys (Apps Script), school-visit script, form header |
+| `glove_capture/` | Phase 3: flex-sensor gloves + camera capture (wiring, test sketch, plan) |
+| `isl_avatar/README.md` | Full Phase II documentation; start here |
+| `isl_avatar/avatar/avatar_source.blend` | Blender source of the avatar (Git LFS) |
 | `isl_avatar/player/` | The lesson page (open with a local web server) |
 | `isl_avatar/avatar/avatar.glb` | The avatar with all its signs |
 | `isl_avatar/tools/` | Tracking, quality checks, retargeting and report scripts |
@@ -36,7 +38,7 @@ python3 tools/serve.py
 
 Then open http://localhost:8811/player/
 
-## Left out of this public copy
+## Kept off GitHub (local only)
 
 This repository is private (2 Dec 2026). The Blender source of the avatar is included:
 `isl_avatar/avatar/avatar_source.blend` (135 MB, stored with Git LFS; run `git lfs pull` after cloning).

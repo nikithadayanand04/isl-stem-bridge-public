@@ -8,3 +8,18 @@ isl_avatar/avatar/archive_v1/
 # System and app files
 .DS_Store
 .claude/
+
+# ---- Local only: kept on this Mac, never pushed (Dec 2026) ----
+# ISLRTC / INCLUDE source videos: permission to use, not to republish
+isl_avatar/references/*.mp4
+isl_avatar/references/*.mov
+# Images and videos that show frames of those recordings
+isl_avatar/previews/
+isl_avatar/docs_*.jpg
+isl_avatar/reports/**/side_by_side.mp4
+# Presentations and walkthroughs (show students)
+local_only/
+# Glove capture recordings (people), and local secrets
+glove_capture/sessions/
+glove_capture/**/secrets.h
+glove_capture/**/config.local.*
