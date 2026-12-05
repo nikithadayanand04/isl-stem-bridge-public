@@ -9,6 +9,7 @@
               unless --qc-exception gives the documented reason)
 3. bake       tools/retarget_blender.py onto a COPY (--out, never avatar_source.blend), with
               ISL_RELATIVE_BEND, ISL_FINGER_FIT, ISL_SIGNED_LIMITS, ISL_ELBOW_LIMIT (unless --no-elbow-limit), ISL_ISOLATE_BAKE
+              (ISL_FINGER_LIMIT_FIT with --finger-limit-fit)
               (and ISL_ARM_HYSTERESIS if --arm-hysteresis)
 4. limits     blender/limit_signs.py (signed swing-twist clamp) for this sign
 5. smooth     blender/smooth_signs.py (zero-phase quaternion One Euro, then clamp again) for this sign
@@ -61,6 +62,8 @@ def main():
     ap.add_argument('--qc-exception', metavar='REASON')
     ap.add_argument('--arm-hysteresis', action='store_true', help='ISL_ARM_HYSTERESIS=1 (see tools/retarget_math.py)')
     ap.add_argument('--no-elbow-limit', action='store_true', help='ISL_ELBOW_LIMIT=0: let the elbow fold past 145 deg')
+    ap.add_argument('--finger-limit-fit', action='store_true',
+                    help='ISL_FINGER_LIMIT_FIT=1: fit fingers inside the limits instead of clamping (see pipeline/finger_fit.py)')
     ap.add_argument('--min-cutoff', type=float, default=1.5)
     ap.add_argument('--beta', type=float, default=0.5)
     ap.add_argument('--no-rig', action='store_true', help='skip re-roll/constraints/export (batch: run them once at the end)')
@@ -116,14 +119,15 @@ def main():
         print('copied avatar_source.blend ->', out.name)
     env = {'ISL_RELATIVE_BEND': '1', 'ISL_FINGER_FIT': '1', 'ISL_SIGNED_LIMITS': '1',
            'ISL_ARM_HYSTERESIS': '1' if args.arm_hysteresis else '0',
-           'ISL_ELBOW_LIMIT': '0' if args.no_elbow_limit else '1', 'ISL_ISOLATE_BAKE': '1'}
+           'ISL_ELBOW_LIMIT': '0' if args.no_elbow_limit else '1', 'ISL_ISOLATE_BAKE': '1',
+           'ISL_FINGER_LIMIT_FIT': '1' if args.finger_limit_fit else '0'}
     if args.extractor == 'wilor':
         env['ISL_HAND_IMAGE_ANCHOR'] = '0'
     cmd = [BLENDER, '-b', out, '--python', 'tools/retarget_blender.py', '--', '--motion', motion,
            '--bone-map', 'tools/bone_maps/mixamo.json', '--save']
     if args.qc_exception:
         cmd += ['--qc-exception', args.qc_exception]
-    run(cmd, env, show=('Signed joint', 'Baked', 'hysteresis', 'Error', 'refus'))
+    run(cmd, env, show=('Signed joint', 'Finger limit fit', 'Baked', 'hysteresis', 'Error', 'refus'))
     # 4-8
     run([BLENDER, '-b', out, '-P', 'blender/limit_signs.py', '--', out, sign], show=(sign, 'saved', 'Error'))
     run([BLENDER, '-b', out, '-P', 'blender/smooth_signs.py', '--', '--min-cutoff', args.min_cutoff,

@@ -1,0 +1,437 @@
+{
+ "file": "avatar_v3h.blend",
+ "signs": {
+  "magnet": {
+   "jitter": {
+    "arm": {
+     "mean": 1.582,
+     "p99": 11.03
+    },
+    "wrist": {
+     "mean": 1.583,
+     "p99": 7.64
+    },
+    "fingers": {
+     "mean": 0.813,
+     "p99": 5.3
+    }
+   },
+   "spikes": 28,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 299
+  },
+  "magnet_sign_2": {
+   "jitter": {
+    "arm": {
+     "mean": 0.997,
+     "p99": 4.66
+    },
+    "wrist": {
+     "mean": 0.66,
+     "p99": 2.29
+    },
+    "fingers": {
+     "mean": 0.894,
+     "p99": 4.13
+    }
+   },
+   "spikes": 0,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 165
+  },
+  "electricity": {
+   "jitter": {
+    "arm": {
+     "mean": 0.835,
+     "p99": 16.36
+    },
+    "wrist": {
+     "mean": 0.97,
+     "p99": 11.65
+    },
+    "fingers": {
+     "mean": 0.63,
+     "p99": 7.94
+    }
+   },
+   "spikes": 38,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 196
+  },
+  "computer": {
+   "jitter": {
+    "arm": {
+     "mean": 2.155,
+     "p99": 16.71
+    },
+    "wrist": {
+     "mean": 2.413,
+     "p99": 13.52
+    },
+    "fingers": {
+     "mean": 1.265,
+     "p99": 8.36
+    }
+   },
+   "spikes": 83,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 222
+  },
+  "photosynthesis": {
+   "jitter": {
+    "arm": {
+     "mean": 1.03,
+     "p99": 8.07
+    },
+    "wrist": {
+     "mean": 1.631,
+     "p99": 10.0
+    },
+    "fingers": {
+     "mean": 0.671,
+     "p99": 5.81
+    }
+   },
+   "spikes": 70,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 814
+  },
+  "leaf": {
+   "jitter": {
+    "arm": {
+     "mean": 0.788,
+     "p99": 11.89
+    },
+    "wrist": {
+     "mean": 1.061,
+     "p99": 6.81
+    },
+    "fingers": {
+     "mean": 0.428,
+     "p99": 4.32
+    }
+   },
+   "spikes": 11,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 208
+  },
+  "food": {
+   "jitter": {
+    "arm": {
+     "mean": 0.762,
+     "p99": 12.99
+    },
+    "wrist": {
+     "mean": 0.617,
+     "p99": 6.08
+    },
+    "fingers": {
+     "mean": 0.274,
+     "p99": 3.54
+    }
+   },
+   "spikes": 14,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 193
+  },
+  "make": {
+   "jitter": {
+    "arm": {
+     "mean": 0.848,
+     "p99": 8.54
+    },
+    "wrist": {
+     "mean": 1.856,
+     "p99": 9.21
+    },
+    "fingers": {
+     "mean": 0.639,
+     "p99": 5.01
+    }
+   },
+   "spikes": 13,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 232
+  },
+  "sun": {
+   "jitter": {
+    "arm": {
+     "mean": 1.108,
+     "p99": 14.61
+    },
+    "wrist": {
+     "mean": 1.161,
+     "p99": 11.36
+    },
+    "fingers": {
+     "mean": 0.462,
+     "p99": 5.69
+    }
+   },
+   "spikes": 32,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 169
+  },
+  "water": {
+   "jitter": {
+    "arm": {
+     "mean": 0.931,
+     "p99": 14.49
+    },
+    "wrist": {
+     "mean": 0.721,
+     "p99": 7.27
+    },
+    "fingers": {
+     "mean": 0.375,
+     "p99": 4.8
+    }
+   },
+   "spikes": 13,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 193
+  },
+  "sugar": {
+   "jitter": {
+    "arm": {
+     "mean": 0.642,
+     "p99": 11.14
+    },
+    "wrist": {
+     "mean": 0.704,
+     "p99": 6.73
+    },
+    "fingers": {
+     "mean": 0.382,
+     "p99": 4.34
+    }
+   },
+   "spikes": 19,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 227
+  },
+  "carbon_dioxide_sign_2": {
+   "jitter": {
+    "arm": {
+     "mean": 1.176,
+     "p99": 6.72
+    },
+    "wrist": {
+     "mean": 1.679,
+     "p99": 9.82
+    },
+    "fingers": {
+     "mean": 0.989,
+     "p99": 5.57
+    }
+   },
+   "spikes": 7,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 136
+  },
+  "oxygen_sign_2": {
+   "jitter": {
+    "arm": {
+     "mean": 1.144,
+     "p99": 8.64
+    },
+    "wrist": {
+     "mean": 1.007,
+     "p99": 5.82
+    },
+    "fingers": {
+     "mean": 0.533,
+     "p99": 3.27
+    }
+   },
+   "spikes": 2,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 100
+  },
+  "soil": {
+   "jitter": {
+    "arm": {
+     "mean": 1.012,
+     "p99": 9.43
+    },
+    "wrist": {
+     "mean": 1.102,
+     "p99": 9.63
+    },
+    "fingers": {
+     "mean": 0.616,
+     "p99": 5.87
+    }
+   },
+   "spikes": 19,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 318
+  },
+  "energy": {
+   "jitter": {
+    "arm": {
+     "mean": 1.321,
+     "p99": 14.7
+    },
+    "wrist": {
+     "mean": 1.856,
+     "p99": 12.68
+    },
+    "fingers": {
+     "mean": 0.698,
+     "p99": 5.08
+    }
+   },
+   "spikes": 44,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 201
+  },
+  "grow_plants": {
+   "jitter": {
+    "arm": {
+     "mean": 1.015,
+     "p99": 9.06
+    },
+    "wrist": {
+     "mean": 0.986,
+     "p99": 5.0
+    },
+    "fingers": {
+     "mean": 0.659,
+     "p99": 4.87
+    }
+   },
+   "spikes": 13,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 237
+  },
+  "breathe": {
+   "jitter": {
+    "arm": {
+     "mean": 1.096,
+     "p99": 10.76
+    },
+    "wrist": {
+     "mean": 1.381,
+     "p99": 8.95
+    },
+    "fingers": {
+     "mean": 0.391,
+     "p99": 4.77
+    }
+   },
+   "spikes": 24,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 251
+  },
+  "photosynthesis_process": {
+   "jitter": {
+    "arm": {
+     "mean": 1.204,
+     "p99": 8.49
+    },
+    "wrist": {
+     "mean": 1.865,
+     "p99": 10.04
+    },
+    "fingers": {
+     "mean": 0.782,
+     "p99": 5.73
+    }
+   },
+   "spikes": 75,
+   "violations": {
+    "flex": 0,
+    "spread": 0,
+    "twist": 0
+   },
+   "backward_bends": 0,
+   "frames": 711
+  }
+ }
+}

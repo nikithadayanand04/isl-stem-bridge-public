@@ -204,3 +204,52 @@ renders show the avatar only; anything showing ISLRTC frames stays local (projec
   | photosynthesis | 0.58 / 0.23 | 0.58 / 0.23 |
 
   Render: `isl_avatar/reports/motion/renders/computer_elbow_before_after.png`.
+
+## 9. computer's handshape (5 Dec 2026)
+
+- **Where the error is.** Frames 13-26 (hands raised, index up) match the video well (0.15-0.3). Frames 32-62 are
+  bad: the signer holds open hands with the fingers up and the palms out, while the avatar's palms face down.
+  A best 2D rotation explains only a small part (0.82 -> 0.73), so this is 3D, not in-plane.
+- **Ruled out:**
+  - the wrist twist limit: measured against the elbow hinge, the forearm sits at about +65-73 deg pronation
+    in the original, in raw WiLoR and in v3 alike; WiLoR's raw twist reaches only 101 deg
+  - WiLoR handedness: its 3D x/y matches its own 2D at 0.02; mirrored would be 1.49
+  - WiLoR depth sign: WiLoR and MediaPipe agree on which way the palm faces in 56 of 58 confident frames
+  - retargeting of the palm: the avatar's palm is within 2-6 deg of WiLoR's
+- **The cause is the joint-limit clamp on the fingers.** On the same WiLoR bake of computer, handshape error
+  (left / right):
+
+  | Clamp | Left | Right |
+  | --- | --- | --- |
+  | none | 0.42 | 0.42 |
+  | brief limits | 0.80 | 0.61 |
+  | MCP extension allowed to -45 deg (experiment only, not adopted) | 0.61 | 0.49 |
+  | flex limits only, twist and side bend free (experiment only) | 0.67 | 0.56 |
+
+  So two parts of the clamp cost picture accuracy:
+  - **MCP extension.** The limit is -10 deg (from the brief). The open hands bend the knuckles back by
+    12-28 deg. Normal active MCP extension is about 20-30 deg, and passive up to about 45 deg. This limit is
+    the user's decision and was not changed.
+  - **PIP/DIP twist and side bend.** These are zeroed. That is anatomically right: the unlimited pose is
+    impossible.
+- **Finger fit (`pipeline/finger_fit.py`, `ISL_FINGER_LIMIT_FIT`).** Instead of clamping joint by joint, each
+  finger is fitted inside the limits: a bounded least-squares fit to the joint positions of the unlimited pose,
+  started from the clamp, never worse than the clamp. A continuity term (`ISL_FINGER_FIT_PRIOR`, 3e-7) keeps it
+  from switching between equal solutions frame to frame.
+  - computer, before smoothing: clamp 0.80/0.61 -> fit 0.59/0.53.
+  - Without the continuity term, finger jitter over 18 signs rose (p99 5.47 -> 6.53, turns 567 -> 794). With
+    it (all 18 signs, `isl_avatar/reports/motion/after_fingerfit.json`):
+    - finger jitter p99: 5.47 -> 5.24 deg/frame
+    - one-frame turns over 10 deg: 567 -> 505
+    - violations and backward bends: still 0
+  - Visual check (`isl_avatar/reports/motion/visual_v3_fingerfit`):
+
+    | Sign | v3 | With fit |
+    | --- | --- | --- |
+    | computer | 0.82 / 0.67 | 0.63 / 0.60 |
+    | photosynthesis | 0.58 / 0.23 | 0.57 / 0.22 |
+    | magnet_sign_2 | 0.30 / 0.26 | 0.28 / 0.28 (pass) |
+    | **leaf** | **0.284 (pass)** | **0.307 (fail, limit 0.30)** |
+
+  - Because leaf would go from pass to fail, the fit is **off by default** and avatar_v3 is unchanged until the
+    user decides.

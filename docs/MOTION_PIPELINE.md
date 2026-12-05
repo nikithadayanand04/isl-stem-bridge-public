@@ -80,6 +80,7 @@ Switches in `tools/retarget_blender.py` (all off unless set; `bake_v3.sh` sets t
 - `ISL_HAND_IMAGE_ANCHOR=0` (fingers from the 3D hand only; used with WiLoR)
 - `ISL_ELBOW_LIMIT` (elbow flexion at most 145°)
 - `ISL_ISOLATE_BAKE` (other signs muted during a bake)
+- `ISL_FINGER_LIMIT_FIT` (off: fingers fitted inside the limits instead of clamped; `ISL_FINGER_FIT_PRIOR` sets its continuity weight)
 
 `ISL_WILOR_REUSE=1 sh pipeline/bake_v3.sh` reuses the WiLoR hands already extracted to `pipeline/work/motion/`.
 
@@ -116,7 +117,11 @@ Renders are in `isl_avatar/reports/motion/renders/`:
 
 ## What still looks wrong
 
-- **computer:** the 2D handshape error got worse: 0.31/0.34 originally, 0.82/0.67 now. This is mostly the
+- **computer:** the 2D handshape error got worse: 0.31/0.34 originally, 0.82/0.67 now. The cause is the
+  finger clamp (unclamped 0.42/0.42). Two options are measured in `MOTION_PIPELINE_PLAN.md` section 9 and
+  waiting for a decision:
+  - the finger fit (`ISL_FINGER_LIMIT_FIT=1`): computer 0.63/0.60, less jitter, but leaf 0.284 -> 0.307 (fail)
+  - the brief's MCP extension limit of -10 deg, which cuts open hands that bend the knuckles back This is mostly the
   left hand. The original's backward-bent claw happened to match the blurred video from the front. The source
   video is motion-blurred, so a better recording (or the glove) is the real fix.
 - **computer's wrist flip** (−79° to +92° in about 8 frames) is in the tracker data. Smoothing spreads it out

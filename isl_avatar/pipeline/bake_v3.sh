@@ -19,6 +19,9 @@
 #                        (tools/retarget_math.py). Measured 5 Dec 2026: computer's left elbow swing gone
 #   ISL_ISOLATE_BAKE=1   other signs' NLA tracks muted while a sign is solved, so a bake no longer depends on
 #                        which sign was baked before it (measured 5 Dec 2026: magnet_sign_2 92 keys differed)
+#   ISL_FINGER_LIMIT_FIT=1  each finger fitted inside the limits (closest joint positions, pipeline/finger_fit.py)
+#                        instead of clamped joint by joint. OFF until decided: all 18 signs finger jitter p99
+#                        5.47 -> 5.24, computer handshape 0.82/0.67 -> 0.63/0.60, but leaf 0.284 (pass) -> 0.307 (fail)
 #   ISL_WILOR_REUSE=1    keep pipeline/work/motion/<sign>_wilor.json if it exists (WiLoR takes ~0.5 s a frame)
 set -e
 cd "$(dirname "$0")/.."
@@ -26,7 +29,8 @@ BLENDER="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
 OUT="${ISL_V3_OUT:-avatar/avatar_v3.blend}"           # another path: for experiments
 METRICS="${ISL_METRICS_OUT:-reports/motion/after.json}"
 export ISL_RELATIVE_BEND="${ISL_RELATIVE_BEND:-1}" ISL_SIGNED_LIMITS="${ISL_SIGNED_LIMITS:-1}" ISL_FINGER_FIT="${ISL_FINGER_FIT:-1}"
-export ISL_ARM_HYSTERESIS="${ISL_ARM_HYSTERESIS:-0}" ISL_ELBOW_LIMIT="${ISL_ELBOW_LIMIT:-1}" ISL_ISOLATE_BAKE="${ISL_ISOLATE_BAKE:-1}"
+export ISL_ARM_HYSTERESIS="${ISL_ARM_HYSTERESIS:-0}" ISL_ELBOW_LIMIT="${ISL_ELBOW_LIMIT:-1}" ISL_ISOLATE_BAKE="${ISL_ISOLATE_BAKE:-1}" \
+       ISL_FINGER_LIMIT_FIT="${ISL_FINGER_LIMIT_FIT:-0}"
 EXTRACTOR="${ISL_EXTRACTOR:-wilor}"
 
 if [ "$#" -gt 0 ]; then
@@ -69,7 +73,7 @@ print(next(r for r in csv.DictReader(open('registry/signs.csv')) if r['sign_id']
   set -- --motion "$MOTION" --bone-map tools/bone_maps/mixamo.json --save
   [ -n "$EXC" ] && set -- "$@" --qc-exception "$EXC"
   ISL_HAND_IMAGE_ANCHOR="${ANCHOR:-1}" "$BLENDER" -b "$OUT" --python tools/retarget_blender.py -- "$@" 2>&1 \
-      | grep -E "Signed joint|Finger joint|Thumb overlap|Baked|Error|refus" || true
+      | grep -E "Signed joint|Finger limit fit|Finger joint|Thumb overlap|Baked|Error|refus" || true
 done
 
 # idle and anything not re-baked: clamp in place; smooth (One Euro, then clamp again); constraints, GLB, metrics

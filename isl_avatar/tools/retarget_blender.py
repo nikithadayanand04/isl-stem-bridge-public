@@ -110,7 +110,15 @@ def clamp_signed(arm, action):
     import joint_limits as jl
     axes_file = arm.data.get('isl_hinge_axes')
     root = Path(__file__).resolve().parent.parent
-    st = jl.clamp_action(action, jl.load_axes(root / axes_file if axes_file else jl.CONFIG))
+    axes = jl.load_axes(root / axes_file if axes_file else jl.CONFIG)
+    if os.environ.get('ISL_FINGER_LIMIT_FIT') == '1':
+        # fit each finger inside the limits (closest joint positions) instead of clamping joint by joint
+        import finger_fit as ff
+        fs = ff.fit_action(action, ff.chains_from_armature(arm, axes))
+        print(f'Finger limit fit: {fs["fitted_better"]} of {fs["keys"]} finger keys closer than the clamp; '
+              f'joint distance to the unlimited pose median {fs["clamp_mm"].get("median")} -> '
+              f'{fs["fit_mm"].get("median")} mm, p90 {fs["clamp_mm"].get("p90")} -> {fs["fit_mm"].get("p90")} mm')
+    st = jl.clamp_action(action, axes)
     print(f'Signed joint limits: {st["clamped"]} of {st["keys"]} hand keys limited '
           f'({st["changed_over_10deg"]} by more than 10 deg; flex {st["flex"]}, side bend {st["spread"]}, '
           f'twist {st["twist"]})')
