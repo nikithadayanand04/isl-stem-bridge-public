@@ -9,6 +9,9 @@
 # Switches (tools/retarget_blender.py reads them; defaults in retarget_config.json stay off):
 #   ISL_RELATIVE_BEND=1  each finger joint's depth chosen so it does not bend backwards
 #   ISL_SIGNED_LIMITS=1  finished clip clamped to pipeline/joint_limits.py (signed, swing-twist)
+#   ISL_EXTRACTOR=wilor  hands from WiLoR 3D (pipeline/extract_wilor.py, .venv-wilor; video from registry
+#                        reference_video), fingers taken from the 3D hand (ISL_HAND_IMAGE_ANCHOR=0). Measured
+#                        6 Dec 2026 on 4 signs: handshape in the picture better than MediaPipe on 7 of 8 hands
 #   ISL_FINGER_FIT=1     each finger fitted to the picture with possible bends (tools/retarget_math.py);
 #                        measured 5 Dec 2026: without it the clamp alone worsened the handshape in the
 #                        picture (computer 0.31 -> 0.75); with it 0.44, leaf 0.29, magnet_sign_2 0.28/0.32
@@ -19,6 +22,7 @@ OUT="${ISL_V3_OUT:-avatar/avatar_v3.blend}"           # another path: for experi
 METRICS="${ISL_METRICS_OUT:-reports/motion/after.json}"
 export ISL_RELATIVE_BEND="${ISL_RELATIVE_BEND:-1}" ISL_SIGNED_LIMITS="${ISL_SIGNED_LIMITS:-1}" ISL_FINGER_FIT="${ISL_FINGER_FIT:-1}"
 export ISL_ARM_HYSTERESIS="${ISL_ARM_HYSTERESIS:-0}"
+EXTRACTOR="${ISL_EXTRACTOR:-wilor}"
 
 if [ "$#" -gt 0 ]; then
   SIGNS="$*"
@@ -41,9 +45,21 @@ for s in $SIGNS; do
 import csv, sys
 r = next(r for r in csv.DictReader(open('registry/signs.csv')) if r['sign_id'] == sys.argv[1])
 print('see registry/signs.csv notes: QC EXCEPTION' if r['motion_qc'] == 'pass_exception' else '')" "$s")
-  set -- --motion "motion/v2/$s.json" --bone-map tools/bone_maps/mixamo.json --save
+  MOTION="motion/v2/$s.json"
+  ANCHOR=""
+  if [ "$EXTRACTOR" = wilor ]; then
+    VIDEO=$(python3 -c "
+import csv, sys
+print(next(r for r in csv.DictReader(open('registry/signs.csv')) if r['sign_id'] == sys.argv[1])['reference_video'])" "$s")
+    mkdir -p pipeline/work/motion
+    .venv-wilor/bin/python pipeline/extract_wilor.py --video "$VIDEO" --motion "$MOTION" \
+        --out "pipeline/work/motion/${s}_wilor.json" 2>&1 | grep -E "hand-frames|Error|not the same" || true
+    MOTION="pipeline/work/motion/${s}_wilor.json"
+    ANCHOR=0
+  fi
+  set -- --motion "$MOTION" --bone-map tools/bone_maps/mixamo.json --save
   [ -n "$EXC" ] && set -- "$@" --qc-exception "$EXC"
-  "$BLENDER" -b "$OUT" --python tools/retarget_blender.py -- "$@" 2>&1 \
+  ISL_HAND_IMAGE_ANCHOR="${ANCHOR:-1}" "$BLENDER" -b "$OUT" --python tools/retarget_blender.py -- "$@" 2>&1 \
       | grep -E "Signed joint|Finger joint|Thumb overlap|Baked|Error|refus" || true
 done
 

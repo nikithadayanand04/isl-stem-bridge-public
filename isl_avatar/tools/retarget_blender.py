@@ -157,7 +157,10 @@ def body_measurements(arm, bone_map, frames):
     body = {'chest_pivot': list(head('chest')), 'video_arm': rm.video_arm_lengths(frames),
             'video_sizes': rm.video_body_sizes(frames), 'video_segments': rm.video_segment_lengths(frames),
             'image_anchor': load_config().get('arms', {}).get('image_anchor', True),
-            'hand_anchor': load_config().get('hands', {}).get('image_anchor', True),
+            # ISL_HAND_IMAGE_ANCHOR=0: fingers from the 3D hand only (used with the WiLoR extractor,
+            # whose 3D hand already has a hand-shape prior; image anchoring would override it)
+            'hand_anchor': (bool(int(os.environ['ISL_HAND_IMAGE_ANCHOR'])) if 'ISL_HAND_IMAGE_ANCHOR' in os.environ
+                            else load_config().get('hands', {}).get('image_anchor', True)),
             'hand_segments': {s: rm.hand_segment_lengths(frames, s) for s in ('left', 'right')}}
     for side, s in (('left', 'l'), ('right', 'r')):
         shoulder, elbow, wrist = head(f'{side}_upper_arm'), head(f'{side}_forearm'), head(f'{side}_hand')

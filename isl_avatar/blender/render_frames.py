@@ -1,6 +1,6 @@
 """Render close-ups of one sign at chosen frames (avatar only, never video frames), headless.
 
-    blender -b avatar/avatar_v3.blend -P blender/render_frames.py -- <sign> <out_prefix> <frame> [<frame> ...]
+    blender -b avatar/avatar_v3.blend -P blender/render_frames.py -- <sign> <out_prefix> <frame|a:b:step> ... [--side=Right]
     blender -b avatar/avatar_source.blend -P blender/render_frames.py -- <sign> --worst 3
 
 --worst N prints the N frames with the most backward-bent finger joints (in this file) and renders nothing.
@@ -45,7 +45,16 @@ if args[1] == '--worst':
     print('WORST', ' '.join(f'{f}:{count[f]}' for f in sorted(worst)))
     raise SystemExit
 
-prefix, frames = args[1], [int(f) for f in args[2:]]
+prefix, sides = args[1], ('Right', 'Left')
+frames = []
+for a in args[2:]:
+    if a.startswith('--side='):
+        sides = (a.split('=', 1)[1],)
+    elif ':' in a:                                  # a:b:step
+        lo, hi, st = (int(x) for x in a.split(':'))
+        frames += list(range(lo, hi + 1, st))
+    else:
+        frames.append(int(a))
 sc = bpy.context.scene
 sc.render.engine = 'BLENDER_WORKBENCH'
 sc.render.resolution_x = sc.render.resolution_y = 420
@@ -56,11 +65,11 @@ cam.data.lens = 60
 sc.camera = cam
 for f in frames:
     sc.frame_set(f)
-    for side in ('Right', 'Left'):
+    for side in sides:
         hb = arm.pose.bones[f'mixamorig:{side}Hand']
         c = arm.matrix_world @ (hb.tail + (hb.tail - hb.head) * 0.6)
         cam.location = c + Vector((0, -0.38, 0.03))
         cam.rotation_euler = (c - cam.location).to_track_quat('-Z', 'Y').to_euler()
         sc.render.filepath = f'{prefix}_f{f}_{side}.png'
         bpy.ops.render.render(write_still=True)
-print('rendered', len(frames) * 2, 'images')
+print('rendered', len(frames) * len(sides), 'images')
