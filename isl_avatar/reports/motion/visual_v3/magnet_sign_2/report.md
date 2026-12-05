@@ -8,41 +8,41 @@ Nothing here uses the retargeting's own scaling.
 
 | Check | Value | Limit | Result |
 | --- | --- | --- | --- |
-| left wrist error median | 0.13 | ≤ 0.15 | pass |
-| left wrist error p90 | 0.199 | ≤ 0.3 | pass |
-| left elbow height error median | 0.035 | ≤ 0.2 | pass |
-| left peak height error | 0.072 | ≤ 0.2 | pass |
-| left handshape error median | 0.279 | ≤ 0.3 | pass |
-| right wrist error median | 0.143 | ≤ 0.15 | pass |
-| right wrist error p90 | 0.185 | ≤ 0.3 | pass |
-| right elbow height error median | 0.015 | ≤ 0.2 | pass |
-| right peak height error | 0.1 | ≤ 0.2 | pass |
-| right handshape error median | 0.331 | ≤ 0.3 | FAIL |
+| left wrist error median | 0.118 | ≤ 0.15 | pass |
+| left wrist error p90 | 0.158 | ≤ 0.3 | pass |
+| left elbow height error median | 0.037 | ≤ 0.2 | pass |
+| left peak height error | 0.065 | ≤ 0.2 | pass |
+| left handshape error median | 0.308 | ≤ 0.3 | FAIL |
+| right wrist error median | 0.136 | ≤ 0.15 | pass |
+| right wrist error p90 | 0.179 | ≤ 0.3 | pass |
+| right elbow height error median | 0.018 | ≤ 0.2 | pass |
+| right peak height error | 0.092 | ≤ 0.2 | pass |
+| right handshape error median | 0.272 | ≤ 0.3 | pass |
 
 ## Left hand (signer's left)
 
 | Measure | Median | p90 |
 | --- | --- | --- |
-| wrist error | 0.13 | 0.199 |
-| wrist height error signed | 0.117 | 0.193 |
-| wrist sideways error signed | -0.0 | 0.072 |
-| wrist height vs nose error signed | 0.158 | 0.252 |
-| elbow height error | 0.035 | 0.081 |
-| handshape error | 0.279 | 0.491 |
+| wrist error | 0.118 | 0.158 |
+| wrist height error signed | 0.111 | 0.154 |
+| wrist sideways error signed | -0.0 | 0.073 |
+| wrist height vs nose error signed | 0.146 | 0.205 |
+| elbow height error | 0.037 | 0.079 |
+| handshape error | 0.308 | 0.489 |
 
-Highest wrist point (y, shoulder widths): source 0.435, avatar 0.507, difference 0.072.
+Highest wrist point (y, shoulder widths): source 0.435, avatar 0.5, difference 0.065.
 
 ## Right hand (signer's right)
 
 | Measure | Median | p90 |
 | --- | --- | --- |
-| wrist error | 0.143 | 0.185 |
-| wrist height error signed | 0.101 | 0.137 |
-| wrist sideways error signed | 0.088 | 0.129 |
-| wrist height vs nose error signed | 0.138 | 0.195 |
-| elbow height error | 0.015 | 0.03 |
-| handshape error | 0.331 | 0.621 |
+| wrist error | 0.136 | 0.179 |
+| wrist height error signed | 0.1 | 0.134 |
+| wrist sideways error signed | 0.081 | 0.12 |
+| wrist height vs nose error signed | 0.134 | 0.216 |
+| elbow height error | 0.018 | 0.031 |
+| handshape error | 0.272 | 0.579 |
 
-Highest wrist point (y, shoulder widths): source 0.426, avatar 0.526, difference 0.1.
+Highest wrist point (y, shoulder widths): source 0.426, avatar 0.518, difference 0.092.
 
 Video: `side_by_side.mp4` (source | avatar render | both skeletons, blue = source, red = avatar).

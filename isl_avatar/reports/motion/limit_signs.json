@@ -1,147 +1,7 @@
 {
- "source": "F_oe3.blend",
- "output": "F_oe3.blend",
+ "source": "avatar_v3.blend",
+ "output": "avatar_v3.blend",
  "signs": {
-  "magnet": {
-   "keys": 9568,
-   "clamped": 8138,
-   "changed_over_1deg": 6137,
-   "changed_over_10deg": 3554,
-   "flex": 561,
-   "spread": 6566,
-   "twist": 7779,
-   "max_change_deg": 82.23
-  },
-  "electricity": {
-   "keys": 6272,
-   "clamped": 5242,
-   "changed_over_1deg": 2677,
-   "changed_over_10deg": 1038,
-   "flex": 269,
-   "spread": 3905,
-   "twist": 5108,
-   "max_change_deg": 111.79
-  },
-  "food": {
-   "keys": 6176,
-   "clamped": 5218,
-   "changed_over_1deg": 2971,
-   "changed_over_10deg": 894,
-   "flex": 88,
-   "spread": 3881,
-   "twist": 5018,
-   "max_change_deg": 44.17
-  },
-  "make": {
-   "keys": 7424,
-   "clamped": 6233,
-   "changed_over_1deg": 4336,
-   "changed_over_10deg": 2182,
-   "flex": 500,
-   "spread": 4594,
-   "twist": 6032,
-   "max_change_deg": 81.21
-  },
-  "sun": {
-   "keys": 5408,
-   "clamped": 4573,
-   "changed_over_1deg": 2599,
-   "changed_over_10deg": 1150,
-   "flex": 452,
-   "spread": 3411,
-   "twist": 4394,
-   "max_change_deg": 54.03
-  },
-  "water": {
-   "keys": 6176,
-   "clamped": 5108,
-   "changed_over_1deg": 2565,
-   "changed_over_10deg": 948,
-   "flex": 494,
-   "spread": 3750,
-   "twist": 5018,
-   "max_change_deg": 71.54
-  },
-  "sugar": {
-   "keys": 7264,
-   "clamped": 6043,
-   "changed_over_1deg": 3062,
-   "changed_over_10deg": 819,
-   "flex": 100,
-   "spread": 4429,
-   "twist": 5902,
-   "max_change_deg": 109.75
-  },
-  "carbon_dioxide_sign_2": {
-   "keys": 4352,
-   "clamped": 3964,
-   "changed_over_1deg": 3909,
-   "changed_over_10deg": 2427,
-   "flex": 464,
-   "spread": 3337,
-   "twist": 3548,
-   "max_change_deg": 89.83
-  },
-  "oxygen_sign_2": {
-   "keys": 3200,
-   "clamped": 2835,
-   "changed_over_1deg": 2767,
-   "changed_over_10deg": 1780,
-   "flex": 152,
-   "spread": 2395,
-   "twist": 2600,
-   "max_change_deg": 94.14
-  },
-  "soil": {
-   "keys": 10176,
-   "clamped": 8672,
-   "changed_over_1deg": 5659,
-   "changed_over_10deg": 2391,
-   "flex": 975,
-   "spread": 6709,
-   "twist": 8293,
-   "max_change_deg": 175.76
-  },
-  "energy": {
-   "keys": 6432,
-   "clamped": 5457,
-   "changed_over_1deg": 3562,
-   "changed_over_10deg": 1604,
-   "flex": 332,
-   "spread": 4195,
-   "twist": 5236,
-   "max_change_deg": 108.64
-  },
-  "grow_plants": {
-   "keys": 7584,
-   "clamped": 6582,
-   "changed_over_1deg": 4844,
-   "changed_over_10deg": 2254,
-   "flex": 532,
-   "spread": 5081,
-   "twist": 6181,
-   "max_change_deg": 169.25
-  },
-  "breathe": {
-   "keys": 8032,
-   "clamped": 6755,
-   "changed_over_1deg": 3807,
-   "changed_over_10deg": 1175,
-   "flex": 476,
-   "spread": 4883,
-   "twist": 6529,
-   "max_change_deg": 168.56
-  },
-  "photosynthesis_process": {
-   "keys": 22752,
-   "clamped": 19931,
-   "changed_over_1deg": 17274,
-   "changed_over_10deg": 11533,
-   "flex": 5033,
-   "spread": 16588,
-   "twist": 18567,
-   "max_change_deg": 163.52
-  },
   "idle": {
    "keys": 64,
    "clamped": 52,
@@ -152,44 +12,184 @@
    "twist": 52,
    "max_change_deg": 5.26
   },
-  "magnet_sign_2": {
-   "keys": 5280,
-   "clamped": 3283,
+  "magnet": {
+   "keys": 9568,
+   "clamped": 5926,
    "changed_over_1deg": 0,
    "changed_over_10deg": 0,
-   "flex": 53,
-   "spread": 3265,
+   "flex": 229,
+   "spread": 5738,
+   "twist": 2,
+   "max_change_deg": 0.0
+  },
+  "magnet_sign_2": {
+   "keys": 5280,
+   "clamped": 3342,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 124,
+   "spread": 3237,
+   "twist": 0,
+   "max_change_deg": 0.0
+  },
+  "electricity": {
+   "keys": 6272,
+   "clamped": 3722,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 91,
+   "spread": 3660,
    "twist": 0,
    "max_change_deg": 0.0
   },
   "computer": {
    "keys": 7104,
-   "clamped": 4618,
+   "clamped": 4502,
    "changed_over_1deg": 0,
    "changed_over_10deg": 0,
-   "flex": 406,
-   "spread": 4361,
-   "twist": 23,
+   "flex": 230,
+   "spread": 4346,
+   "twist": 29,
    "max_change_deg": 0.0
   },
   "photosynthesis": {
    "keys": 26048,
-   "clamped": 16650,
+   "clamped": 16471,
    "changed_over_1deg": 0,
    "changed_over_10deg": 0,
-   "flex": 1002,
-   "spread": 16104,
-   "twist": 44,
+   "flex": 723,
+   "spread": 15978,
+   "twist": 18,
    "max_change_deg": 0.0
   },
   "leaf": {
    "keys": 6656,
-   "clamped": 3922,
+   "clamped": 3981,
    "changed_over_1deg": 0,
    "changed_over_10deg": 0,
-   "flex": 64,
-   "spread": 3862,
+   "flex": 54,
+   "spread": 3964,
+   "twist": 7,
+   "max_change_deg": 0.0
+  },
+  "food": {
+   "keys": 6176,
+   "clamped": 3725,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 12,
+   "spread": 3720,
+   "twist": 0,
+   "max_change_deg": 0.0
+  },
+  "make": {
+   "keys": 7424,
+   "clamped": 4517,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 22,
+   "spread": 4507,
+   "twist": 8,
+   "max_change_deg": 0.0
+  },
+  "sun": {
+   "keys": 5408,
+   "clamped": 3292,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 164,
+   "spread": 3136,
    "twist": 6,
+   "max_change_deg": 0.0
+  },
+  "water": {
+   "keys": 6176,
+   "clamped": 3608,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 35,
+   "spread": 3573,
+   "twist": 0,
+   "max_change_deg": 0.0
+  },
+  "sugar": {
+   "keys": 7264,
+   "clamped": 4306,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 42,
+   "spread": 4268,
+   "twist": 0,
+   "max_change_deg": 0.0
+  },
+  "carbon_dioxide_sign_2": {
+   "keys": 4352,
+   "clamped": 2971,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 143,
+   "spread": 2852,
+   "twist": 0,
+   "max_change_deg": 0.0
+  },
+  "oxygen_sign_2": {
+   "keys": 3200,
+   "clamped": 2085,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 75,
+   "spread": 2011,
+   "twist": 0,
+   "max_change_deg": 0.0
+  },
+  "soil": {
+   "keys": 10176,
+   "clamped": 6393,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 505,
+   "spread": 6202,
+   "twist": 11,
+   "max_change_deg": 0.0
+  },
+  "energy": {
+   "keys": 6432,
+   "clamped": 3890,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 22,
+   "spread": 3887,
+   "twist": 1,
+   "max_change_deg": 0.0
+  },
+  "grow_plants": {
+   "keys": 7584,
+   "clamped": 4788,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 37,
+   "spread": 4783,
+   "twist": 0,
+   "max_change_deg": 0.0
+  },
+  "breathe": {
+   "keys": 8032,
+   "clamped": 4857,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 308,
+   "spread": 4709,
+   "twist": 0,
+   "max_change_deg": 0.0
+  },
+  "photosynthesis_process": {
+   "keys": 22752,
+   "clamped": 14685,
+   "changed_over_1deg": 0,
+   "changed_over_10deg": 0,
+   "flex": 755,
+   "spread": 14179,
+   "twist": 23,
    "max_change_deg": 0.0
   }
  }

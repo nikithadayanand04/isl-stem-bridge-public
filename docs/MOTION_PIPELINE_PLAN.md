@@ -142,8 +142,31 @@ renders show the avatar only; anything showing ISLRTC frames stays local (projec
   depth hysteresis (`ISL_ARM_HYSTERESIS`) cut the worst arm turn 111 -> 85 deg before smoothing, but after
   smoothing the effect is within noise (computer arm p99 21 -> 18 deg/frame) and the picture is unchanged, so it
   stays off. Still wrong: the swing itself (IK hint geometry / face shift), not yet found.
-- **Phase 1-2 result, all 18 signs** (`isl_avatar/reports/motion/before.json` vs `after.json`): backward bends
+- **Phase 1-2 result, all 18 signs** (`isl_avatar/reports/motion/before.json` vs `after_mediapipe.json`): backward bends
   11,488 -> 0; limit violations 178,186 -> 0; one-frame turns over 10 deg 10,429 -> 1,750; mean jitter p99
   (deg/frame) fingers 23.5 -> 8.3, wrists 19.1 -> 12.5, arms 13.7 -> 11.4.
 - Blender's LIMIT_ROTATION uses Euler angles and differs from the swing-twist clamp by up to ~10 deg near
   the edges; the GLB is exported from the clamped keys with the constraints muted (they guard hand edits).
+
+## 7. Phase 3: WiLoR hands (final v3)
+
+- WiLoR-mini (MANO) replaces the MediaPipe hands (`pipeline/extract_wilor.py`). It runs on the CPU, because
+  Apple MPS fails inside the ViT. With `ISL_HAND_IMAGE_ANCHOR=0`, the fingers come from the 3D hand only.
+  `pipeline/bake_v3.sh` now uses WiLoR by default.
+- All 18 signs (`after_mediapipe.json` -> `after.json`):
+  - one-frame turns over 10 deg: 1,750 -> 615
+  - jitter p99, fingers: 8.3 -> 5.5 deg/frame
+  - jitter p99, wrists: 12.5 -> 9.2 deg/frame
+  - jitter p99, arms: 11.4 -> 11.6 deg/frame
+  - backward bends and violations: still 0
+- Handshape error, MediaPipe -> WiLoR:
+
+  | Sign | MediaPipe | WiLoR |
+  | --- | --- | --- |
+  | leaf | 0.32 | 0.29 (pass) |
+  | magnet_sign_2 | 0.28 / 0.33 | 0.31 / 0.27 |
+  | photosynthesis | 0.60 / 0.28 | 0.58 / 0.23 |
+  | computer | 0.52 / 0.72 | 0.83 / 0.65 (worse) |
+
+- A 3 Hz filter was tried on the MediaPipe v3. Results were mixed, and jitter was about 25% higher, so 1.5 Hz stays.
+- Summary for users: `MOTION_PIPELINE.md`.

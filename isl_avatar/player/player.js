@@ -21,7 +21,10 @@ import { ICONS } from './icons.js?v=3';
 
 const ROOT = '../';                       // registry paths are relative to the project root
 // Always the current bake (the browser would otherwise keep an old copy without new signs).
-const AVATAR_URL = ROOT + 'avatar/avatar.glb?t=' + Date.now();
+// ?avatar=v3 loads the motion-pipeline bake (anatomical finger limits, smoothing) for review;
+// the default stays avatar.glb until an interpreter has compared the two.
+const AVATAR_FILE = new URLSearchParams(location.search).get('avatar') === 'v3' ? 'avatar_v3.glb' : 'avatar.glb';
+const AVATAR_URL = ROOT + 'avatar/' + AVATAR_FILE + '?t=' + Date.now();
 const LESSON_URL = 'lessons/photosynthesis.json';
 const IDLE_CLIP = 'idle';                 // a real signer's neutral standing pose
 
