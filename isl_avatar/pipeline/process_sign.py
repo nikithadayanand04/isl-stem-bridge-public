@@ -8,7 +8,8 @@
 2. QC         tools/motion_qc.py: a hand lost for more than 3 frames fails the recording (no exception here
               unless --qc-exception gives the documented reason)
 3. bake       tools/retarget_blender.py onto a COPY (--out, never avatar_source.blend), with
-              ISL_RELATIVE_BEND, ISL_FINGER_FIT, ISL_SIGNED_LIMITS (and ISL_ARM_HYSTERESIS if --arm-hysteresis)
+              ISL_RELATIVE_BEND, ISL_FINGER_FIT, ISL_SIGNED_LIMITS, ISL_ELBOW_LIMIT (unless --no-elbow-limit), ISL_ISOLATE_BAKE
+              (and ISL_ARM_HYSTERESIS if --arm-hysteresis)
 4. limits     blender/limit_signs.py (signed swing-twist clamp) for this sign
 5. smooth     blender/smooth_signs.py (zero-phase quaternion One Euro, then clamp again) for this sign
 6. rig        blender/apply_joint_limits.py (re-roll + LIMIT_ROTATION constraints; idempotent)
@@ -18,7 +19,7 @@
 --extractor wilor: after step 1, pipeline/extract_wilor.py (run with isl_avatar/.venv-wilor) replaces the hands
 with WiLoR 3D hands, and the bake takes the fingers from the 3D hand (ISL_HAND_IMAGE_ANCHOR=0, so the picture
 does not override WiLoR's hand-shape prior). Needs a --video (WiLoR reads the frames).
---fingers snapped is planned (phase 4) and stops with a message until built.
+--fingers snapped stops with a message: snapping is only for signs an interpreter has labelled (none yet).
 Every sign stays Draft until an ISL interpreter approves it.
 """
 
@@ -59,6 +60,7 @@ def main():
     ap.add_argument('--out', default='avatar/avatar_v3.blend', help='the copy of the avatar to bake onto')
     ap.add_argument('--qc-exception', metavar='REASON')
     ap.add_argument('--arm-hysteresis', action='store_true', help='ISL_ARM_HYSTERESIS=1 (see tools/retarget_math.py)')
+    ap.add_argument('--no-elbow-limit', action='store_true', help='ISL_ELBOW_LIMIT=0: let the elbow fold past 145 deg')
     ap.add_argument('--min-cutoff', type=float, default=1.5)
     ap.add_argument('--beta', type=float, default=0.5)
     ap.add_argument('--no-rig', action='store_true', help='skip re-roll/constraints/export (batch: run them once at the end)')
@@ -67,8 +69,8 @@ def main():
     if args.extractor == 'wilor' and not args.video:
         raise SystemExit('--extractor wilor needs --video (WiLoR reads the frames)')
     if args.fingers == 'snapped':
-        raise SystemExit('--fingers snapped is not built yet (phase 4); it will only be used on signs whose '
-                         'handshapes an interpreter has labelled')
+        raise SystemExit('--fingers snapped is only for signs whose handshapes an interpreter has labelled in '
+                         'handshapes/labels.json (none yet); see blender/snap_handshapes.py')
     if not args.motion and not args.video:
         raise SystemExit('give --video or --motion')
     sign = args.sign_id or Path(args.motion or args.video).stem
@@ -113,7 +115,8 @@ def main():
         shutil.copy(ROOT / 'avatar' / 'avatar_source.blend', out)
         print('copied avatar_source.blend ->', out.name)
     env = {'ISL_RELATIVE_BEND': '1', 'ISL_FINGER_FIT': '1', 'ISL_SIGNED_LIMITS': '1',
-           'ISL_ARM_HYSTERESIS': '1' if args.arm_hysteresis else '0'}
+           'ISL_ARM_HYSTERESIS': '1' if args.arm_hysteresis else '0',
+           'ISL_ELBOW_LIMIT': '0' if args.no_elbow_limit else '1', 'ISL_ISOLATE_BAKE': '1'}
     if args.extractor == 'wilor':
         env['ISL_HAND_IMAGE_ANCHOR'] = '0'
     cmd = [BLENDER, '-b', out, '--python', 'tools/retarget_blender.py', '--', '--motion', motion,

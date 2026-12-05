@@ -52,6 +52,8 @@ The new pipeline never writes `avatar_source.blend`, `avatar.blend`, `avatar.glb
 | Finger depth | `tools/retarget_math.py` (`ISL_RELATIVE_BEND`) | Each finger joint is judged against the segment before it. Before this, a single absolute "palm-facing" choice bent fingers backwards (the root cause). |
 | Finger fit | `ISL_FINGER_FIT=1` | Fits the fingers to the 2D picture as well as the 3D hand. |
 | Limits | `pipeline/joint_limits.py`, `blender/limit_signs.py` | Swing-twist clamp about measured hinge axes, with signed limits per joint (see below). The twist is clamped continuously, so a wrist cannot wrap around. |
+| Elbow | `tools/retarget_math.py` (`ISL_ELBOW_LIMIT`) | The elbow never folds past 145°. A wrist goal closer to its shoulder than that allows is moved forward, so the hand stays in front of the body. Before, a folded arm seen flat in the picture put the wrist on the shoulder and the elbow spun round (computer). |
+| Bake order | `tools/retarget_blender.py` (`ISL_ISOLATE_BAKE`) | Other signs' NLA tracks are muted while a sign is solved. Before, the result depended on which sign was baked first. |
 | Smoothing | `pipeline/filters.py`, `blender/smooth_signs.py` | Zero-phase quaternion One Euro filter (1.5 Hz, beta 0.5), then the clamp runs again. |
 | Rig | `blender/apply_joint_limits.py` | Re-rolls finger bones so that local Z is the hinge (bone tips move 0.000 mm) and adds LIMIT_ROTATION constraints. These are muted in the GLB, because the keys are already inside the limits. |
 | Export | `blender/export_glb.py` | Writes `avatar/avatar_v3.glb`. |
@@ -76,6 +78,10 @@ Switches in `tools/retarget_blender.py` (all off unless set; `bake_v3.sh` sets t
 - `ISL_SIGNED_LIMITS`
 - `ISL_ARM_HYSTERESIS` (measured no benefit, so left off)
 - `ISL_HAND_IMAGE_ANCHOR=0` (fingers from the 3D hand only; used with WiLoR)
+- `ISL_ELBOW_LIMIT` (elbow flexion at most 145°)
+- `ISL_ISOLATE_BAKE` (other signs muted during a bake)
+
+`ISL_WILOR_REUSE=1 sh pipeline/bake_v3.sh` reuses the WiLoR hands already extracted to `pipeline/work/motion/`.
 
 ## Before / after (measured)
 
@@ -85,32 +91,34 @@ All 18 baked signs: `isl_avatar/reports/motion/before.json` compared with `after
 | --- | --- | --- | --- |
 | Backward finger bends (frames × joints) | 11,488 | 0 | **0** |
 | Joint-limit violations | 178,186 | 0 | **0** |
-| One-frame turns over 10° | 10,429 | 1,750 | **615** |
+| One-frame turns over 10° | 10,429 | 1,750 | **567** |
 | Jitter p99, fingers (°/frame) | 23.5 | 8.3 | **5.5** |
-| Jitter p99, wrists (°/frame) | 19.1 | 12.5 | **9.2** |
-| Jitter p99, arms (°/frame) | 13.7 | 11.4 | **11.6** |
+| Jitter p99, wrists (°/frame) | 19.1 | 12.5 | **8.6** |
+| Jitter p99, arms (°/frame) | 13.7 | 11.4 | **11.0** |
+
+The WiLoR column includes the elbow limit and the isolated bake (5 Dec 2026). Before those two fixes the
+same build gave 615 turns, wrists 9.2, arms 11.6. computer alone: arm 20.5 → 16.7, wrist 20.5 → 13.5.
 
 Handshape error from the 2D visual check against the ISLRTC video, left / right hand. The limit is 0.30;
 lower is better. Reports are in `isl_avatar/reports/motion/visual_*`.
 
 | Sign | Original | v3, MediaPipe | **v3, WiLoR** |
 | --- | --- | --- | --- |
-| computer | 0.31 / 0.34 | 0.52 / 0.72 | **0.83 / 0.65** |
-| leaf | 0.29 (pass) | 0.32 | **0.29 (pass)** |
-| magnet_sign_2 | 0.29 / 0.30 (pass) | 0.28 / 0.33 | **0.31 / 0.27** |
+| computer | 0.31 / 0.34 | 0.52 / 0.72 | **0.82 / 0.67** |
+| leaf | 0.29 (pass) | 0.32 | **0.28 (pass)** |
+| magnet_sign_2 | 0.29 / 0.30 (pass) | 0.28 / 0.33 | **0.30 / 0.26 (pass)** |
 | photosynthesis | 0.52 / 0.21 | 0.60 / 0.28 | **0.58 / 0.23** |
 
 Renders are in `isl_avatar/reports/motion/renders/`:
 - `phase1_three_way.png`: original, the rejected clamp-only variant, and v3, for photosynthesis f529, computer f148 and magnet_sign_2 f118.
+- `computer_elbow_before_after.png`: computer frames 44–60. Top row: v3 before the elbow limit, with the left arm flipping out sideways. Bottom row: the final v3.
 - `magnet_sign_2_before_after.gif`, `computer_before_after.gif` and `leaf_before_after.gif`: the original next to v3, every second frame.
 
 ## What still looks wrong
 
-- **computer:** the 2D handshape error got worse: 0.31/0.34 originally, 0.83/0.65 now. This is mostly the
+- **computer:** the 2D handshape error got worse: 0.31/0.34 originally, 0.82/0.67 now. This is mostly the
   left hand. The original's backward-bent claw happened to match the blurred video from the front. The source
   video is motion-blurred, so a better recording (or the glove) is the real fix.
-- **computer's left elbow** swings across the chest in about 4 frames. The cause is the IK hint geometry or a
-  face shift, and has not been found. The arm-depth hysteresis did not help.
 - **computer's wrist flip** (−79° to +92° in about 8 frames) is in the tracker data. Smoothing spreads it out
   but does not remove it.
 - **photosynthesis** left hand: 0.52 originally, 0.58 now. It still fails, as it did before. Its source clip

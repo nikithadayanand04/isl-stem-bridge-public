@@ -170,3 +170,37 @@ renders show the avatar only; anything showing ISLRTC frames stays local (projec
 
 - A 3 Hz filter was tried on the MediaPipe v3. Results were mixed, and jitter was about 25% higher, so 1.5 Hz stays.
 - Summary for users: `MOTION_PIPELINE.md`.
+
+## 8. Elbow limit and isolated bake (5 Dec 2026)
+
+- **Cause of computer's elbow swing.** In source frames 20-23 the signer folds the left arm, with the wrist
+  rising just past the shoulder. The picture shows both segments at full length, so no depth is left for them,
+  and the wrist goal landed about 5 cm from the shoulder joint. The direction to it spun as the wrist passed
+  the shoulder, and the elbow went from x = 0.08 to -0.04 (chest midline) to 0.33 m in 3 frames.
+- **Fix.** `two_bone_ik` had no elbow limit and folded the elbow to 168 deg. With `ISL_ELBOW_LIMIT`, the elbow
+  flexes at most 145 deg: a closer wrist goal is moved forward until it is reachable. On computer's left arm,
+  before smoothing:
+  - largest upper-arm turn in one frame: 162 -> 27 deg
+  - largest elbow step: 44 -> 10 cm
+  - the right arm is unchanged
+
+  A test covers this: without the limit the elbow jumps 45.7 cm in one step.
+- **Bake order.** magnet_sign_2 baked alone, and baked after magnet, differed in 92 keys (up to 0.09). The other
+  signs' NLA tracks were live while a sign was solved. With `ISL_ISOLATE_BAKE` they are muted, and the result
+  is the same in both orders. The visual check itself is deterministic: re-running it gave identical numbers.
+- **All 18 signs** (committed v3 -> elbow limit + isolated bake):
+  - one-frame turns over 10 deg: 615 -> 567
+  - jitter p99, arms: 11.6 -> 11.0 deg/frame
+  - jitter p99, wrists: 9.2 -> 8.6 deg/frame
+  - computer: arm 20.5 -> 16.7, wrist 20.5 -> 13.5
+  - soil: arm 13.6 -> 9.4
+- **Visual check, handshape error:**
+
+  | Sign | Before | After |
+  | --- | --- | --- |
+  | computer | 0.83 / 0.65 | 0.82 / 0.67 |
+  | leaf | 0.29 | 0.28 |
+  | magnet_sign_2 | 0.31 / 0.27 | 0.30 / 0.26 (now passes) |
+  | photosynthesis | 0.58 / 0.23 | 0.58 / 0.23 |
+
+  Render: `isl_avatar/reports/motion/renders/computer_elbow_before_after.png`.

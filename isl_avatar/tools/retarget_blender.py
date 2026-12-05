@@ -93,6 +93,8 @@ def load_config():
     rm.RELATIVE_BEND = bool(int(rel)) if rel is not None else bool(config.get('hands', {}).get('relative_bend', False))
     hys = os.environ.get('ISL_ARM_HYSTERESIS')
     rm.ARM_DEPTH_HYSTERESIS = bool(int(hys)) if hys is not None else bool(config.get('arms', {}).get('depth_hysteresis', False))
+    elb = os.environ.get('ISL_ELBOW_LIMIT')
+    rm.ELBOW_LIMIT = bool(int(elb)) if elb is not None else bool(config.get('arms', {}).get('elbow_limit', False))
     return config
 
 
@@ -268,6 +270,15 @@ def bake_body(arm, motion, bone_map, sign_id, contact_flags, contact_cfg, collis
         print(f'Arm IK on: avatar arms {body["l_upper"] + body["l_fore"]:.3f} m, '
               f'signer arms {body["video_arm"]["left"]:.3f} m (left) / {body["video_arm"]["right"]:.3f} m (right)')
     arm.animation_data_create()
+    # ISL_ISOLATE_BAKE=1 (motion pipeline): the other signs' NLA tracks are muted while this sign is solved.
+    # The contact pass poses the avatar and reads its fingertips; with the other tracks live, whatever sign
+    # was baked before leaked into that pose (measured 5 Dec 2026: magnet_sign_2 baked alone vs after magnet
+    # differed in 92 keys, up to 0.09). correct_thumbs, blend_to_rest and make_idle already mute them.
+    isolate = os.environ.get('ISL_ISOLATE_BAKE') == '1'
+    track_mute = {t.name: t.mute for t in arm.animation_data.nla_tracks}
+    if isolate:
+        for t in arm.animation_data.nla_tracks:
+            t.mute = True
     action = fresh_action(sign_id)
     arm.animation_data.action = action
     for pb in arm.pose.bones:
@@ -359,6 +370,10 @@ def bake_body(arm, motion, bone_map, sign_id, contact_flags, contact_cfg, collis
 
     if body is not None:
         body['wrist_shift'] = None
+    if isolate:
+        for t in arm.animation_data.nla_tracks:
+            if t.name in track_mute:
+                t.mute = track_mute[t.name]
     if contacts:
         print(f'Hand contact in {len(contacts)} frames; avatar fingertip gap after correction: '
               f'max {max(contacts)} cm, median {sorted(contacts)[len(contacts) // 2]} cm')

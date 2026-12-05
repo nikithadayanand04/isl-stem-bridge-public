@@ -15,13 +15,18 @@
 #   ISL_FINGER_FIT=1     each finger fitted to the picture with possible bends (tools/retarget_math.py);
 #                        measured 5 Dec 2026: without it the clamp alone worsened the handshape in the
 #                        picture (computer 0.31 -> 0.75); with it 0.44, leaf 0.29, magnet_sign_2 0.28/0.32
+#   ISL_ELBOW_LIMIT=1    the elbow never folds past 145 deg; a wrist goal closer to its shoulder moves forward
+#                        (tools/retarget_math.py). Measured 5 Dec 2026: computer's left elbow swing gone
+#   ISL_ISOLATE_BAKE=1   other signs' NLA tracks muted while a sign is solved, so a bake no longer depends on
+#                        which sign was baked before it (measured 5 Dec 2026: magnet_sign_2 92 keys differed)
+#   ISL_WILOR_REUSE=1    keep pipeline/work/motion/<sign>_wilor.json if it exists (WiLoR takes ~0.5 s a frame)
 set -e
 cd "$(dirname "$0")/.."
 BLENDER="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
 OUT="${ISL_V3_OUT:-avatar/avatar_v3.blend}"           # another path: for experiments
 METRICS="${ISL_METRICS_OUT:-reports/motion/after.json}"
 export ISL_RELATIVE_BEND="${ISL_RELATIVE_BEND:-1}" ISL_SIGNED_LIMITS="${ISL_SIGNED_LIMITS:-1}" ISL_FINGER_FIT="${ISL_FINGER_FIT:-1}"
-export ISL_ARM_HYSTERESIS="${ISL_ARM_HYSTERESIS:-0}"
+export ISL_ARM_HYSTERESIS="${ISL_ARM_HYSTERESIS:-0}" ISL_ELBOW_LIMIT="${ISL_ELBOW_LIMIT:-1}" ISL_ISOLATE_BAKE="${ISL_ISOLATE_BAKE:-1}"
 EXTRACTOR="${ISL_EXTRACTOR:-wilor}"
 
 if [ "$#" -gt 0 ]; then
@@ -52,8 +57,12 @@ print('see registry/signs.csv notes: QC EXCEPTION' if r['motion_qc'] == 'pass_ex
 import csv, sys
 print(next(r for r in csv.DictReader(open('registry/signs.csv')) if r['sign_id'] == sys.argv[1])['reference_video'])" "$s")
     mkdir -p pipeline/work/motion
-    .venv-wilor/bin/python pipeline/extract_wilor.py --video "$VIDEO" --motion "$MOTION" \
-        --out "pipeline/work/motion/${s}_wilor.json" 2>&1 | grep -E "hand-frames|Error|not the same" || true
+    if [ "${ISL_WILOR_REUSE:-0}" = 1 ] && [ -f "pipeline/work/motion/${s}_wilor.json" ]; then
+      echo "reusing pipeline/work/motion/${s}_wilor.json"
+    else
+      .venv-wilor/bin/python pipeline/extract_wilor.py --video "$VIDEO" --motion "$MOTION" \
+          --out "pipeline/work/motion/${s}_wilor.json" 2>&1 | grep -E "hand-frames|Error|not the same" || true
+    fi
     MOTION="pipeline/work/motion/${s}_wilor.json"
     ANCHOR=0
   fi

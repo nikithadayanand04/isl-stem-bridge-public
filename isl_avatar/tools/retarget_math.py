@@ -677,6 +677,37 @@ def two_bone_ik(shoulder, target, upper_len, fore_len, elbow_hint):
     return elbow, wrist
 
 
+# Elbow flexion limit (5 Dec 2026, motion-pipeline branch). two_bone_ik let the elbow fold to ~180 deg: when
+# the picture shows a folded arm at full length (computer, left arm, source frames 20-23: elbow down, wrist
+# just above the shoulder), the depth left for it is 0, the wrist goal landed ~5 cm from the shoulder joint,
+# and the direction to it spun as the wrist passed the shoulder: the elbow crossed to the chest midline and
+# back in 4 frames. A human elbow flexes to about 145 deg (soft tissue of the forearm meets the upper arm),
+# so the wrist is never closer to its shoulder than that allows. With ELBOW_LIMIT a goal that is closer is
+# moved FORWARD (the chest's front) until it is just reachable: the hand is in front of the body (signing
+# space), and the depth the picture could not give is the only thing changed. Off by default; the motion
+# pipeline switches it on (ISL_ELBOW_LIMIT=1).
+ELBOW_LIMIT = False
+ELBOW_MAX_FLEX_DEG = 145.0
+
+
+def min_wrist_distance(upper_len, fore_len, max_flex_deg=ELBOW_MAX_FLEX_DEG):
+    """Shortest shoulder-wrist distance with the elbow at its flexion limit (law of cosines)."""
+    inner = math.radians(180.0 - max_flex_deg)
+    return math.sqrt(upper_len ** 2 + fore_len ** 2 - 2 * upper_len * fore_len * math.cos(inner))
+
+
+def keep_wrist_reachable(shoulder, goal, upper_len, fore_len, forward, max_flex_deg=ELBOW_MAX_FLEX_DEG):
+    """goal moved along `forward` (unit) just far enough that the elbow need not fold past its limit.
+    Goals already far enough away are returned unchanged; the result is continuous in goal."""
+    d_min = min_wrist_distance(upper_len, fore_len, max_flex_deg)
+    r = sub(goal, shoulder)
+    if dot(r, r) >= d_min ** 2:
+        return list(goal)
+    b = dot(r, forward)
+    t = -b + math.sqrt(max(b * b - dot(r, r) + d_min ** 2, 0.0))
+    return add(goal, scale(forward, t))
+
+
 def video_arm_lengths(frames):
     """Median shoulder-elbow-wrist length per side in the video (metres), for scaling."""
     sides = {'left': ('l_shoulder', 'l_elbow', 'l_wrist'), 'right': ('r_shoulder', 'r_elbow', 'r_wrist')}
@@ -924,6 +955,9 @@ def arm_ik_targets(p, chest_rotation, body, shrugs=None):
         wrist_goal = add(wrist_goal, face_shift(p, s, body, avatar_mid, video_mid, scales, posed))
         if side in shift:   # contact correction from the bake (see fingertip_contact), avatar space
             wrist_goal = add(wrist_goal, shift[side])
+        if ELBOW_LIMIT:
+            forward = norm(mat_vec(chest_rotation, [0.0, -1.0, 0.0]))     # armature -Y is the body's front
+            wrist_goal = keep_wrist_reachable(shoulders[side], wrist_goal, upper, fore, forward)
         elbow_hint = add(avatar_mid, to_avatar(sub(p[f'{s}_elbow'], video_mid), scales))
         elbow, wrist = two_bone_ik(shoulders[side], wrist_goal, upper, fore, elbow_hint)
         targets[f'{side}_upper_arm'] = ('dir', sub(elbow, shoulders[side]))

@@ -431,6 +431,41 @@ class WristInFrontTest(unittest.TestCase):
         self.assertLess(out['l_wrist'][1], out['l_elbow'][1])                # in front of the elbow (-Y)
 
 
+class ElbowLimitTest(unittest.TestCase):
+    """The wrist goal never needs the elbow to fold past ELBOW_MAX_FLEX_DEG (computer's elbow swing)."""
+    UP, FORE, FWD = 0.27, 0.25, [0.0, -1.0, 0.0]
+
+    def flex(self, shoulder, goal):
+        elbow, wrist = rm.two_bone_ik(shoulder, goal, self.UP, self.FORE, [0.25, 0.0, 0.8])
+        a, b = rm.sub(shoulder, elbow), rm.sub(wrist, elbow)
+        c = rm.dot(a, b) / (rm.length(a) * rm.length(b))
+        return 180 - math.degrees(math.acos(max(-1.0, min(1.0, c))))
+
+    def test_far_goal_unchanged(self):
+        sh, goal = [0.15, 0.0, 1.2], [0.2, -0.3, 1.0]
+        self.assertEqual(rm.keep_wrist_reachable(sh, goal, self.UP, self.FORE, self.FWD), goal)
+
+    def test_goal_on_the_shoulder_moves_forward_to_the_limit(self):
+        sh = [0.15, 0.0, 1.2]
+        goal = rm.keep_wrist_reachable(sh, [0.15, 0.0, 1.25], self.UP, self.FORE, self.FWD)
+        self.assertAlmostEqual(rm.length(rm.sub(goal, sh)), rm.min_wrist_distance(self.UP, self.FORE), places=6)
+        self.assertLess(goal[1], 0.0)                         # in front, x and height kept
+        self.assertEqual((goal[0], goal[2]), (0.15, 1.25))
+        self.assertLessEqual(self.flex(sh, goal), rm.ELBOW_MAX_FLEX_DEG + 1e-6)
+
+    def test_continuous_as_the_wrist_passes_the_shoulder(self):
+        # the computer case: the wrist rises past the shoulder at shoulder depth; the elbow must not swing
+        sh, prev, worst = [0.15, 0.0, 1.2], None, 0.0
+        for k in range(41):
+            raw = [0.05 + k * 0.005, 0.0, 1.15 + k * 0.0025]
+            goal = rm.keep_wrist_reachable(sh, raw, self.UP, self.FORE, self.FWD)
+            elbow, _ = rm.two_bone_ik(sh, goal, self.UP, self.FORE, [0.25, 0.0, 0.95])
+            if prev is not None:
+                worst = max(worst, rm.length(rm.sub(elbow, prev)))
+            prev = elbow
+        self.assertLess(worst, 0.03)                          # under 3 cm per 5 mm wrist step
+
+
 class FaceShiftTest(unittest.TestCase):
     def setUp(self):
         self.p = {'l_shoulder': [0.2, 0, 1.4], 'r_shoulder': [-0.2, 0, 1.4], 'mouth': [0, 0, 1.6],
