@@ -103,15 +103,47 @@ renders show the avatar only; anything showing ISLRTC frames stays local (projec
 - Signed limits will turn some tracked frames into a straight finger where the tracker said "bent backwards".
   That is an anatomical correction, not new signing, but each limited frame is logged and counted as today.
 
-## 5. Open questions (need a decision before the phase that depends on it)
+## 5. Decisions (answered 5 Dec 2026)
 
-1. **Handshape snapping vs. project rule 1.** In ISL the handshape carries meaning. Snapping replaces the
-   recorded fingers with one of a few authored shapes chosen by a nearest-neighbour classifier; a wrong pick
-   shows a different handshape, i.e. a different or wrong sign, on signs that are already only "Draft". Proposal:
-   build it but keep `--fingers raw` as the default, use snapping only where an interpreter has labelled the
-   sign's handshape(s), and report it with the visual check.
-2. **Folder layout.** The brief puts `blender/`, `pipeline/`, `handshapes/`, `docs/` at the repo root; the
-   project keeps avatar code under `isl_avatar/`. Proposal: `isl_avatar/pipeline/`, `isl_avatar/blender/`,
-   `isl_avatar/handshapes/`, docs in `docs/` (as asked).
-3. **Installing packages** (torch, WiLoR-mini and their model weights from GitHub / Hugging Face) into a new venv,
-   and the user downloading MANO. Needed for Phase 3 only.
+1. **Handshape snapping:** built, **off by default** (`--fingers raw`); used only on signs whose handshapes an
+   interpreter has labelled, and always reported with the visual check.
+2. **Layout:** `isl_avatar/pipeline/`, `isl_avatar/blender/`, `isl_avatar/handshapes/`; docs in `docs/`.
+3. **Installing:** yes, when needed: torch + WiLoR-mini in `isl_avatar/.venv-wilor`; MANO is downloaded by the user.
+
+## 6. Found during Phase 1
+
+- **Root cause of the backward bends** is in `tools/retarget_math.image_anchored_hand`: the picture cannot tell
+  whether a finger segment goes towards or away from the camera, and the code chose the side pointing most
+  towards the palm *in absolute terms*. Once the knuckle is bent ~80 deg, that choice bends the next joint
+  backwards (magnet_sign_2 frame 118, left ring finger: knuckle +77, middle -84, end -50 deg: a claw from the
+  front, impossible in 3D). Fixed as an opt-in switch (`RELATIVE_BEND`): each joint is judged against the
+  segment before it. Synthetic tilted claws: backward fingers 16 of 75 -> 0.
+- **Clamping alone is not enough.** Cutting those joints to -10 deg makes the fingers anatomically possible
+  but straight: the claw is lost (render `isl_avatar/reports/motion/renders/phase1_three_way.png`). Measured on
+  the visual loop check, handshape error (limit 0.30): computer 0.31/0.34 -> 0.80/0.73, leaf 0.29 -> 0.36.
+  Rejected. The signs are re-baked from their motion files instead.
+- **Variants measured** (magnet_sign_2, computer, leaf; handshape error left/right):
+
+  | Variant | computer | leaf | magnet_sign_2 | backward bends |
+  | --- | --- | --- | --- | --- |
+  | original | 0.31 / 0.34 | 0.29 | 0.29 / 0.30 | 247-550 per sign |
+  | A: relative bend only | 0.28 / 0.35 | 0.29 | 0.30 / 0.28 | cut ~60%, not 0 |
+  | relative bend + clamp | 0.75 / 0.72 | 0.35 | 0.34 / 0.35 | 0 |
+  | B: + finger fit + clamp | 0.44 / 0.61 | 0.29 | 0.28 / 0.32 | 0 |
+  | **v3: B + One Euro (1.5 Hz) + continuous twist** | 0.52 / 0.72 | 0.32 | 0.28 / 0.33 | 0 |
+
+  v3 is chosen: the only variants with no impossible joints are the clamped ones, and of those B/v3 keep the
+  picture closest. The smoothing costs some picture accuracy on computer (0.61 -> 0.72) for 3-8x less jitter.
+- **Twist wrap.** A first continuous-twist clamp carried the raw unwrapped twist forward and trapped computer's
+  left wrist at -95 deg for the rest of the clip (handshape 0.44 -> 2.45). Fixed (the clamped twist is carried);
+  covered by a test.
+- **Arm swing (Phase 5).** computer's left elbow swings across the chest in 4 frames. Not the elbow depth sign
+  (stable there) but the in-front-of-torso rule switching as the wrist rises past the shoulders. A fade and a
+  depth hysteresis (`ISL_ARM_HYSTERESIS`) cut the worst arm turn 111 -> 85 deg before smoothing, but after
+  smoothing the effect is within noise (computer arm p99 21 -> 18 deg/frame) and the picture is unchanged, so it
+  stays off. Still wrong: the swing itself (IK hint geometry / face shift), not yet found.
+- **Phase 1-2 result, all 18 signs** (`isl_avatar/reports/motion/before.json` vs `after.json`): backward bends
+  11,488 -> 0; limit violations 178,186 -> 0; one-frame turns over 10 deg 10,429 -> 1,750; mean jitter p99
+  (deg/frame) fingers 23.5 -> 8.3, wrists 19.1 -> 12.5, arms 13.7 -> 11.4.
+- Blender's LIMIT_ROTATION uses Euler angles and differs from the swing-twist clamp by up to ~10 deg near
+  the edges; the GLB is exported from the clamped keys with the constraints muted (they guard hand edits).

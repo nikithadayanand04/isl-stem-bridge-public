@@ -308,6 +308,75 @@ class ImageAnchoredHandTest(unittest.TestCase):
                 self.assertAlmostEqual(v, 0.0, places=4)
 
 
+class RelativeBendTest(unittest.TestCase):
+    """retarget_math.RELATIVE_BEND: the depth choice must not bend a joint backwards (5 Dec 2026)."""
+
+    SIDE = 'right'
+
+    def setUp(self):
+        self.saved = rm.RELATIVE_BEND
+
+    def tearDown(self):
+        rm.RELATIVE_BEND = self.saved
+
+    def normal(self, pts):
+        return rm.norm(rm.scale(rm.cross(rm.sub(pts[5], pts[0]), rm.sub(pts[17], pts[0])), rm.PALM_SIGN[self.SIDE]))
+
+    def curl(self, pts, angles):
+        n, c = self.normal(pts), [p[:] for p in pts]
+        for chain in rm.FINGER_CHAINS.values():
+            axis = rm.norm(rm.cross(rm.sub(c[chain[1]], c[chain[0]]), n))
+            for j, ang in zip(chain[:3], angles):
+                rot = rm.axis_angle(axis, math.radians(ang))
+                for k in range(j + 1, chain[3] + 1):
+                    c[k] = rm.add(c[j], rm.mat_vec(rot, rm.sub(c[k], c[j])))
+        return c
+
+    def bends(self, pts):
+        """Signed bend of MCP, PIP, DIP per finger (+ = towards the palm)."""
+        n, out = self.normal(pts), {}
+        for name, ch in rm.FINGER_CHAINS.items():
+            prox = rm.sub(pts[ch[1]], pts[ch[0]])
+            d0 = rm.norm(rm.sub(prox, rm.scale(n, rm.dot(prox, n))))
+            h = rm.norm(rm.cross(d0, n))
+            segs = [d0] + [rm.sub(pts[b], pts[a]) for a, b in zip(ch, ch[1:])]
+            out[name] = [rm._signed_bend(rm.norm(segs[i]), segs[i + 1], h) for i in range(3)]
+        return out
+
+    def solve(self, turn, tilt, angles, relative):
+        R = rm.mat_mul(rm.axis_angle([0, 0, 1], math.radians(turn)), rm.axis_angle([1, 0, 0], math.radians(tilt)))
+        flat = [rm.mat_vec(R, p) for p in ImageAnchoredHandTest.upright(flat_hand())]
+        curled = [rm.mat_vec(R, p) for p in self.curl(ImageAnchoredHandTest.upright(flat_hand()), angles)]
+        segs = {(a, b): rm.length(rm.sub(flat[b], flat[a])) for ch in rm.FINGER_CHAINS.values()
+                for a, b in zip(ch, ch[1:])}
+        rm.RELATIVE_BEND = relative
+        return self.bends(rm.image_anchored_hand(flat, ImageAnchoredHandTest().project(curled), 1, 1, self.SIDE, segs))
+
+    def test_tight_claw_facing_camera_recovered_exactly(self):
+        got = self.solve(0, 0, (80, 100, 70), relative=True)
+        for name, b in got.items():
+            for v, want in zip(b, (80, 100, 70)):
+                self.assertAlmostEqual(v, want, delta=1.0, msg=name)
+
+    def test_old_rule_bends_backwards_new_rule_does_not(self):
+        old_bad = new_bad = 0
+        for tilt in (0, 30, 60):
+            for turn in (0, 40, 70, 110, 150):
+                for angles in ((30, 60, 40), (70, 90, 60), (80, 100, 70), (0, 90, 60), (60, 20, 10)):
+                    old_bad += any(v < -10.5 for b in self.solve(turn, tilt, angles, False).values() for v in b)
+                    new_bad += any(v < -10.5 for b in self.solve(turn, tilt, angles, True).values() for v in b)
+        self.assertGreater(old_bad, 10)          # the bug: measured 16 of 75 hand poses
+        self.assertEqual(new_bad, 0)
+
+    def test_straight_and_gently_curled_hands_unchanged(self):
+        for angles in ((0, 0, 0), (20, 30, 20)):
+            old = self.solve(20, 10, angles, False)
+            new = self.solve(20, 10, angles, True)
+            for name in old:
+                for a, b in zip(old[name], new[name]):
+                    self.assertAlmostEqual(a, b, delta=0.5)
+
+
 class PalmFitTest(unittest.TestCase):
     def test_palm_turn_recovered_from_its_outline(self):
         hand = ImageAnchoredHandTest.upright(flat_hand())

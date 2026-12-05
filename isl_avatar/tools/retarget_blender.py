@@ -88,7 +88,30 @@ def load_config():
     # hands.finger_fit (ISL_FINGER_FIT=0/1 overrides it, for side-by-side experiments)
     fit = os.environ.get('ISL_FINGER_FIT')
     rm.FINGER_FIT = bool(int(fit)) if fit is not None else bool(config.get('hands', {}).get('finger_fit', False))
+    # motion-pipeline switches (both off in this config; pipeline/ turns them on with the env variables)
+    rel = os.environ.get('ISL_RELATIVE_BEND')
+    rm.RELATIVE_BEND = bool(int(rel)) if rel is not None else bool(config.get('hands', {}).get('relative_bend', False))
+    hys = os.environ.get('ISL_ARM_HYSTERESIS')
+    rm.ARM_DEPTH_HYSTERESIS = bool(int(hys)) if hys is not None else bool(config.get('arms', {}).get('depth_hysteresis', False))
     return config
+
+
+def signed_limits_on():
+    """hands.signed_limits (ISL_SIGNED_LIMITS=0/1 overrides): clamp the finished clip to the signed
+    anatomical limits of pipeline/joint_limits.py (curl -10..95 deg etc.), after resampling."""
+    env = os.environ.get('ISL_SIGNED_LIMITS')
+    return bool(int(env)) if env is not None else bool(load_config().get('hands', {}).get('signed_limits', False))
+
+
+def clamp_signed(arm, action):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'pipeline'))
+    import joint_limits as jl
+    axes_file = arm.data.get('isl_hinge_axes')
+    root = Path(__file__).resolve().parent.parent
+    st = jl.clamp_action(action, jl.load_axes(root / axes_file if axes_file else jl.CONFIG))
+    print(f'Signed joint limits: {st["clamped"]} of {st["keys"]} hand keys limited '
+          f'({st["changed_over_10deg"]} by more than 10 deg; flex {st["flex"]}, side bend {st["spread"]}, '
+          f'twist {st["twist"]})')
 
 
 def rest_frames(arm, bone_map):
@@ -258,6 +281,11 @@ def bake_body(arm, motion, bone_map, sign_id, contact_flags, contact_cfg, collis
     if any(flips.values()):
         print('Depth-flipped hand frames left out (interpolated): '
               + ', '.join(f'{s} {sorted(v)}' for s, v in flips.items() if v))
+    if rm.ARM_DEPTH_HYSTERESIS:
+        # in-memory working copy only; the motion file is not changed
+        for f, signs in zip(motion['frames'], rm.arm_depth_signs(motion['frames'])):
+            f['_arm_depth_sign'] = signs
+        print(f'Arm depth hysteresis on ({rm.ARM_DEPTH_MARGIN_M * 100:.0f} cm)')
     tip_bones = {side: [bone_map[f'{side}_{finger}3'] for finger in ('thumb', 'index', 'middle', 'ring', 'pinky')]
                  for side in ('left', 'right')}
 
@@ -340,6 +368,8 @@ def bake_body(arm, motion, bone_map, sign_id, contact_flags, contact_cfg, collis
         n = resample_action(action, motion['fps'], out_fps, len(frames))
         print(f'Resampled body keys to {out_fps} fps: {n} frames')
     make_linear(action)
+    if signed_limits_on():
+        clamp_signed(arm, action)
     replace_track(arm.animation_data, sign_id, action)
 
 

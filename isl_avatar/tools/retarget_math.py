@@ -405,6 +405,37 @@ def fitted_finger_hand(world, image, width, height, side, segments):
     return out
 
 
+# Relative bend (5 Dec 2026, motion-pipeline branch). image_anchored_hand picks each finger segment's
+# depth (the picture cannot tell towards or away from the camera) as the direction pointing most
+# towards the palm, in absolute terms. Once the knuckle is already bent ~80 deg, the most palm-facing
+# choice for the next segment is often the one that bends BACKWARDS at the middle joint: measured on
+# the baked signs, 11,488 joint-frames bent back by more than 10 deg (magnet_sign_2 frame 118, left
+# ring finger: knuckle +77, middle joint -84, end joint -50; a claw in the picture, impossible in 3D).
+# With RELATIVE_BEND each joint is judged against the segment before it: of the two depth choices,
+# keep those that bend the joint no more than 10 deg backwards; if both do, take the one whose depth
+# agrees with the 3D tracker; if neither, the one bent least backwards. Off by default here (the old
+# pipeline stays as it was); the motion pipeline switches it on (retarget_config hands.relative_bend,
+# or ISL_RELATIVE_BEND=1).
+RELATIVE_BEND = False
+RELATIVE_BEND_MIN_DEG = -10.0          # the same backward limit as pipeline/joint_limits.py
+
+
+def _signed_bend(prev, c, hinge):
+    """Degrees that direction c is turned from prev about hinge (+ = towards the palm)."""
+    cn = norm(c)
+    return math.degrees(math.atan2(dot(cross(prev, cn), hinge), dot(prev, cn)))
+
+
+def _anatomical_option(options, prev, hinge, world_seg):
+    ok = [c for c in options if _signed_bend(prev, c, hinge) >= RELATIVE_BEND_MIN_DEG]
+    if len(ok) == 1:
+        return ok[0]
+    if ok:
+        w = norm(world_seg) if length(world_seg) > 1e-12 else prev
+        return max(ok, key=lambda c: dot(norm(c), w))
+    return max(options, key=lambda c: _signed_bend(prev, c, hinge))
+
+
 def image_anchored_hand(world, image, width, height, side, segments):
     """Hand points with the four fingers' joints placed from the picture.
 
@@ -437,6 +468,13 @@ def image_anchored_hand(world, image, width, height, side, segments):
     normal = scale(normal, 1 / n_len)
     for chain in FINGER_CHAINS.values():
         pictured = [list(p) for p in out]
+        prev, hinge = None, None
+        if RELATIVE_BEND:
+            prox = sub(world[chain[1]], world[chain[0]])
+            d0 = sub(prox, scale(normal, dot(prox, normal)))      # zero-bend direction, in the palm plane
+            if length(d0) > 1e-9:
+                prev = norm(d0)
+                hinge = norm(cross(prev, normal))                 # + turn about it = towards the palm
         for a, b in zip(chain, chain[1:]):
             seg = segments.get((a, b))
             x, z = planar[b]
@@ -447,8 +485,13 @@ def image_anchored_hand(world, image, width, height, side, segments):
             else:
                 d = math.sqrt(seg * seg - flat * flat)
                 depth_options = [d, -d]
-            # The depth goes to the side that bends the finger towards the palm.
-            best = max(([dx, dy, dz] for dy in depth_options), key=lambda c: dot(norm(c), normal))
+            options = [[dx, dy, dz] for dy in depth_options]
+            if hinge is None:
+                # The depth goes to the side that bends the finger towards the palm.
+                best = max(options, key=lambda c: dot(norm(c), normal))
+            else:
+                best = _anatomical_option(options, prev, hinge, sub(world[b], world[a]))
+                prev = norm(best) if length(best) > 1e-12 else prev
             pictured[b] = add(pictured[a], best)
         # Tried 10 Nov 2026 and rejected by the visual loop check: keeping, per finger, whichever
         # reading (picture or 3D) curls more. It scored worse on the fingertip layout in the
@@ -679,6 +722,40 @@ FACE_ANCHOR = (0.5, 0.8)    # wrist-to-mouth distance in the picture plane, shou
                             # (measured in food: 0.47 shoulder widths).
 
 
+# Arm depth hysteresis (6 Dec 2026, motion-pipeline branch). image_anchored_arms takes the elbow's
+# and wrist's depth side (in front of / behind the joint before it) from the sign of the 3D pose's
+# depth in each frame. When that depth is near zero, tracker noise flips the side from frame to frame
+# and the IK swings the arm: measured in computer (left arm, output frames 49-53) the elbow crossed to
+# the chest midline and back in 4 frames (111 deg one-frame turn) while the wrist hardly moved.
+# With ARM_DEPTH_HYSTERESIS the side changes only when the 3D depth is clearly (more than
+# ARM_DEPTH_MARGIN_M) on the other side; otherwise the previous frame's side is kept. Off by default;
+# the motion pipeline switches it on (ISL_ARM_HYSTERESIS=1).
+ARM_DEPTH_HYSTERESIS = False
+ARM_DEPTH_MARGIN_M = 0.05
+TORSO_FADE_BAND = 0.25           # shoulder widths: the in-front-of-torso rule fades in across this band
+
+
+def arm_depth_signs(frames):
+    """Per frame, {'l_elbow': +-1, 'l_wrist': ..., 'r_elbow': ..., 'r_wrist': ...}: depth side with hysteresis."""
+    out, prev = [], {}
+    for f in frames:
+        world = f.get('pose_world')
+        signs = {}
+        if world is not None:
+            p = {k: mp_to_blender(world[i][:3]) for k, i in POSE.items()}
+            for s in ('l', 'r'):
+                for joint, parent in (('elbow', 'shoulder'), ('wrist', 'elbow')):
+                    name = f'{s}_{joint}'
+                    depth = p[name][1] - p[f'{s}_{parent}'][1]
+                    if name in prev and abs(depth) <= ARM_DEPTH_MARGIN_M:
+                        signs[name] = prev[name]
+                    else:
+                        signs[name] = math.copysign(1.0, depth) if depth else -1.0
+            prev = dict(signs)
+        out.append(signs)
+    return out
+
+
 def image_anchored_arms(frame, width, height, p, shoulder_width_m, segments):
     """Arm points with height and sideways position taken from the picture.
 
@@ -712,6 +789,13 @@ def image_anchored_arms(frame, width, height, p, shoulder_width_m, segments):
     def in_front_of_torso_at(x, z):
         return abs(x - mid_w[0]) < TORSO_HALF_WIDTH * shoulder_width_m / 2 and z < mid_w[2]
 
+    def torso_weight(x, z):
+        """1 well inside the torso outline below the shoulders, 0 outside, smooth across a band."""
+        band = TORSO_FADE_BAND * shoulder_width_m
+        inside_x = (TORSO_HALF_WIDTH * shoulder_width_m / 2 - abs(x - mid_w[0])) / band + 0.5
+        inside_z = (mid_w[2] - z) / band + 0.5
+        return smoothstep(min(max(inside_x, 0.0), 1.0)) * smoothstep(min(max(inside_z, 0.0), 1.0))
+
     mouth_vis = min(image[i][3] if len(image[i]) > 3 else 1.0 for i in MOUTH)
     if mouth_vis >= IMAGE_ANCHOR_MIN_VISIBILITY:
         mx = [planar(i) for i in MOUTH]
@@ -733,15 +817,18 @@ def image_anchored_arms(frame, width, height, p, shoulder_width_m, segments):
             if seg_len and flat < seg_len:
                 d = math.sqrt(seg_len ** 2 - flat ** 2)
                 sign = math.copysign(1.0, world_depth) if world_depth else -1.0
+                if ARM_DEPTH_HYSTERESIS and name in (frame.get('_arm_depth_sign') or {}):
+                    sign = frame['_arm_depth_sign'][name]
                 # A wrist seen inside the torso's outline, below the shoulders, would be inside the
                 # body if it were behind: it is in front. Measured 10 Nov 2026 in oxygen_sign_2 and
                 # carbon_dioxide_sign_2: the 3D pose put the passive hand, held at the belly, behind
                 # the elbow, so the avatar stood with a hand on the hip.
+                free_depth = sign * d
                 if joint == 'wrist' and in_front_of_torso_at(x, z):
                     sign = -1.0
                 depth = sign * d
             else:
-                depth = 0.0                            # the picture shows the full length: no depth left
+                free_depth = depth = 0.0               # the picture shows the full length: no depth left
             world_parent = p[name]
             y = parent[1] + depth
             if joint == 'wrist' and in_front_of_torso_at(x, z):
@@ -749,6 +836,13 @@ def image_anchored_arms(frame, width, height, p, shoulder_width_m, segments):
                 # (oxygen_sign_2: the picture showed the full arm length, so no depth was left,
                 # and the passive hand at the belly was placed inside the torso.)
                 y = min(y, mid_w[1] - TORSO_DEPTH * shoulder_width_m)
+            if joint == 'wrist' and ARM_DEPTH_HYSTERESIS:
+                # The in-front-of-torso rule fades in over a band at the torso's outline instead of
+                # switching in one frame (the wrist depth jumped ~10 cm as the hand rose past the
+                # shoulders, swinging the elbow).
+                front = min(parent[1] - abs(free_depth), mid_w[1] - TORSO_DEPTH * shoulder_width_m)
+                w = torso_weight(x, z)
+                y = (parent[1] + free_depth) * (1 - w) + front * w
             out[name] = [x, y, z]
             parent = out[name]
     return out

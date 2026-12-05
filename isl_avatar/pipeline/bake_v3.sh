@@ -1,0 +1,56 @@
+#!/bin/sh
+# Build avatar/avatar_v3.blend and avatar/avatar_v3.glb: every sign baked again from its motion file
+# with the motion-pipeline fixes switched on, on a fresh COPY of avatar_source.blend.
+# avatar_source.blend, avatar.glb and tools/bake_all.sh are not touched (the old pipeline still runs).
+#
+#   sh pipeline/bake_v3.sh              # all signs with motion_qc = pass and a motion/v2 file
+#   sh pipeline/bake_v3.sh leaf sun     # only these (others keep the copied bake)
+#
+# Switches (tools/retarget_blender.py reads them; defaults in retarget_config.json stay off):
+#   ISL_RELATIVE_BEND=1  each finger joint's depth chosen so it does not bend backwards
+#   ISL_SIGNED_LIMITS=1  finished clip clamped to pipeline/joint_limits.py (signed, swing-twist)
+#   ISL_FINGER_FIT=1     each finger fitted to the picture with possible bends (tools/retarget_math.py);
+#                        measured 5 Dec 2026: without it the clamp alone worsened the handshape in the
+#                        picture (computer 0.31 -> 0.75); with it 0.44, leaf 0.29, magnet_sign_2 0.28/0.32
+set -e
+cd "$(dirname "$0")/.."
+BLENDER="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
+OUT="${ISL_V3_OUT:-avatar/avatar_v3.blend}"           # another path: for experiments
+METRICS="${ISL_METRICS_OUT:-reports/motion/after.json}"
+export ISL_RELATIVE_BEND="${ISL_RELATIVE_BEND:-1}" ISL_SIGNED_LIMITS="${ISL_SIGNED_LIMITS:-1}" ISL_FINGER_FIT="${ISL_FINGER_FIT:-1}"
+export ISL_ARM_HYSTERESIS="${ISL_ARM_HYSTERESIS:-0}"
+
+if [ "$#" -gt 0 ]; then
+  SIGNS="$*"
+  [ -f "$OUT" ] || cp avatar/avatar_source.blend "$OUT"
+  if "$BLENDER" -b "$OUT" --python-expr "import bpy,sys; a=bpy.data.objects['InterpreterRig']; sys.exit(3 if a.data.get('isl_rolled') else 0)" >/dev/null 2>&1; then :; else
+    echo "$OUT has re-rolled bones; run without sign names to rebuild it from the source"; exit 1
+  fi
+else
+  SIGNS=$(python3 -c "
+import csv
+for r in csv.DictReader(open('registry/signs.csv')):
+    if r['motion_qc'] in ('pass', 'pass_exception') and r['motion_file'].startswith('motion/v2/'):
+        print(r['sign_id'])")
+  cp avatar/avatar_source.blend "$OUT"
+fi
+
+for s in $SIGNS; do
+  echo "=== $s"
+  EXC=$(python3 -c "
+import csv, sys
+r = next(r for r in csv.DictReader(open('registry/signs.csv')) if r['sign_id'] == sys.argv[1])
+print('see registry/signs.csv notes: QC EXCEPTION' if r['motion_qc'] == 'pass_exception' else '')" "$s")
+  set -- --motion "motion/v2/$s.json" --bone-map tools/bone_maps/mixamo.json --save
+  [ -n "$EXC" ] && set -- "$@" --qc-exception "$EXC"
+  "$BLENDER" -b "$OUT" --python tools/retarget_blender.py -- "$@" 2>&1 \
+      | grep -E "Signed joint|Finger joint|Thumb overlap|Baked|Error|refus" || true
+done
+
+# idle and anything not re-baked: clamp in place; smooth (One Euro, then clamp again); constraints, GLB, metrics
+"$BLENDER" -b "$OUT" -P blender/limit_signs.py -- "$OUT" 2>&1 | grep -E "^idle|saved|Error" || true
+"$BLENDER" -b "$OUT" -P blender/smooth_signs.py -- --min-cutoff "${ISL_MIN_CUTOFF:-1.5}" --beta "${ISL_BETA:-0.5}" 2>&1 \
+    | grep -E "largest|saved|Error" || true
+"$BLENDER" -b "$OUT" -P blender/apply_joint_limits.py 2>&1 | grep -E "re-roll|constraint|saved|Error|warning" || true
+"$BLENDER" -b "$OUT" -P blender/export_glb.py -- "${OUT%.blend}.glb" 2>&1 | grep -E "exported|Error"
+"$BLENDER" -b "$OUT" -P blender/motion_metrics.py -- "$METRICS" 2>&1 | grep -E "wrote|Error"

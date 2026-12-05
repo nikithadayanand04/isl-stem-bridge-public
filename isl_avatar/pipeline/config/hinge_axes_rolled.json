@@ -1,0 +1,278 @@
+{
+ "_about": "hinge_axes.json in the bone rolls set by blender/apply_joint_limits.py (avatar_v3)",
+ "rig": "InterpreterRig",
+ "bones": {
+  "mixamorig:LeftHandIndex1": {
+   "type": "finger1",
+   "flex_axis": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  "mixamorig:LeftHandIndex2": {
+   "type": "finger2",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:LeftHandIndex3": {
+   "type": "finger3",
+   "flex_axis": [
+    0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  "mixamorig:LeftHandMiddle1": {
+   "type": "finger1",
+   "flex_axis": [
+    -0.0,
+    -0.0,
+    0.99999
+   ]
+  },
+  "mixamorig:LeftHandMiddle2": {
+   "type": "finger2",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:LeftHandMiddle3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  "mixamorig:LeftHandRing1": {
+   "type": "finger1",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:LeftHandRing2": {
+   "type": "finger2",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:LeftHandRing3": {
+   "type": "finger3",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.00001
+   ]
+  },
+  "mixamorig:LeftHandPinky1": {
+   "type": "finger1",
+   "flex_axis": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  "mixamorig:LeftHandPinky2": {
+   "type": "finger2",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:LeftHandPinky3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:LeftHandThumb1": {
+   "type": "thumb1",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:LeftHandThumb2": {
+   "type": "thumb2",
+   "flex_axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:LeftHandThumb3": {
+   "type": "thumb3",
+   "flex_axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:LeftHand": {
+   "type": "wrist",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "deviation_axis": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightHandIndex1": {
+   "type": "finger1",
+   "flex_axis": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:RightHandIndex2": {
+   "type": "finger2",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:RightHandIndex3": {
+   "type": "finger3",
+   "flex_axis": [
+    0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  "mixamorig:RightHandMiddle1": {
+   "type": "finger1",
+   "flex_axis": [
+    0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  "mixamorig:RightHandMiddle2": {
+   "type": "finger2",
+   "flex_axis": [
+    0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  "mixamorig:RightHandMiddle3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  "mixamorig:RightHandRing1": {
+   "type": "finger1",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:RightHandRing2": {
+   "type": "finger2",
+   "flex_axis": [
+    -0.0,
+    0.0,
+    0.99999
+   ]
+  },
+  "mixamorig:RightHandRing3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  "mixamorig:RightHandPinky1": {
+   "type": "finger1",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:RightHandPinky2": {
+   "type": "finger2",
+   "flex_axis": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:RightHandPinky3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "mixamorig:RightHandThumb1": {
+   "type": "thumb1",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:RightHandThumb2": {
+   "type": "thumb2",
+   "flex_axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:RightHandThumb3": {
+   "type": "thumb3",
+   "flex_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:RightHand": {
+   "type": "wrist",
+   "flex_axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "deviation_axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  }
+ }
+}

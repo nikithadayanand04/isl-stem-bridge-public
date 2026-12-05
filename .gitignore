@@ -20,6 +20,15 @@ isl_avatar/reports/**/side_by_side.mp4
 # Presentations and walkthroughs (show students)
 local_only/
 # Glove capture recordings (people), and local secrets
-glove_capture/sessions/
+glove_capture/**/sessions/
 glove_capture/**/secrets.h
 glove_capture/**/config.local.*
+
+# motion pipeline: working copies (extracted motion, experiments)
+isl_avatar/pipeline/work/
+isl_avatar/.venv-wilor/
+# model weights (WiLoR, MANO) are never committed
+isl_avatar/models/wilor/
+isl_avatar/models/mano/
+*.pkl
+*.ckpt

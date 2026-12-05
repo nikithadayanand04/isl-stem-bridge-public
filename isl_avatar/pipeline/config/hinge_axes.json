@@ -1,0 +1,288 @@
+{
+ "_about": "Measure each finger, thumb and wrist bone's hinge axes from the rig itself and write them to",
+ "rig": "InterpreterRig",
+ "bones": {
+  "mixamorig:LeftHandIndex1": {
+   "type": "finger1",
+   "flex_axis": [
+    -0.10664,
+    0.0,
+    -0.9943
+   ]
+  },
+  "mixamorig:LeftHandIndex2": {
+   "type": "finger2",
+   "flex_axis": [
+    -0.44848,
+    0.0,
+    -0.89379
+   ]
+  },
+  "mixamorig:LeftHandIndex3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.62145,
+    0.0,
+    -0.78346
+   ]
+  },
+  "mixamorig:LeftHandMiddle1": {
+   "type": "finger1",
+   "flex_axis": [
+    -0.00837,
+    0.0,
+    -0.99996
+   ]
+  },
+  "mixamorig:LeftHandMiddle2": {
+   "type": "finger2",
+   "flex_axis": [
+    -0.22782,
+    0.0,
+    -0.9737
+   ]
+  },
+  "mixamorig:LeftHandMiddle3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.40514,
+    0.0,
+    -0.91426
+   ]
+  },
+  "mixamorig:LeftHandRing1": {
+   "type": "finger1",
+   "flex_axis": [
+    0.13645,
+    0.0,
+    -0.99065
+   ]
+  },
+  "mixamorig:LeftHandRing2": {
+   "type": "finger2",
+   "flex_axis": [
+    -0.12105,
+    0.0,
+    -0.99265
+   ]
+  },
+  "mixamorig:LeftHandRing3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.25419,
+    0.0,
+    -0.96716
+   ]
+  },
+  "mixamorig:LeftHandPinky1": {
+   "type": "finger1",
+   "flex_axis": [
+    0.04583,
+    0.0,
+    -0.99895
+   ]
+  },
+  "mixamorig:LeftHandPinky2": {
+   "type": "finger2",
+   "flex_axis": [
+    -0.22441,
+    0.0,
+    -0.97449
+   ]
+  },
+  "mixamorig:LeftHandPinky3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.19836,
+    0.0,
+    -0.98013
+   ]
+  },
+  "mixamorig:LeftHandThumb1": {
+   "type": "thumb1",
+   "flex_axis": [
+    0.38049,
+    0.0,
+    0.92479
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:LeftHandThumb2": {
+   "type": "thumb2",
+   "flex_axis": [
+    0.29244,
+    0.0,
+    0.95628
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:LeftHandThumb3": {
+   "type": "thumb3",
+   "flex_axis": [
+    -0.33202,
+    0.0,
+    0.94327
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:LeftHand": {
+   "type": "wrist",
+   "flex_axis": [
+    0.63035,
+    0.0,
+    -0.77631
+   ],
+   "deviation_axis": [
+    0.77631,
+    -0.0,
+    0.63035
+   ]
+  },
+  "mixamorig:RightHandIndex1": {
+   "type": "finger1",
+   "flex_axis": [
+    -0.10716,
+    -0.0,
+    0.99424
+   ]
+  },
+  "mixamorig:RightHandIndex2": {
+   "type": "finger2",
+   "flex_axis": [
+    -0.44888,
+    -0.0,
+    0.89359
+   ]
+  },
+  "mixamorig:RightHandIndex3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.62194,
+    -0.0,
+    0.78306
+   ]
+  },
+  "mixamorig:RightHandMiddle1": {
+   "type": "finger1",
+   "flex_axis": [
+    -0.00986,
+    -0.0,
+    0.99995
+   ]
+  },
+  "mixamorig:RightHandMiddle2": {
+   "type": "finger2",
+   "flex_axis": [
+    -0.22928,
+    -0.0,
+    0.97336
+   ]
+  },
+  "mixamorig:RightHandMiddle3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.4065,
+    -0.0,
+    0.91365
+   ]
+  },
+  "mixamorig:RightHandRing1": {
+   "type": "finger1",
+   "flex_axis": [
+    0.13902,
+    -0.0,
+    0.99029
+   ]
+  },
+  "mixamorig:RightHandRing2": {
+   "type": "finger2",
+   "flex_axis": [
+    -0.11832,
+    -0.0,
+    0.99297
+   ]
+  },
+  "mixamorig:RightHandRing3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.25156,
+    -0.0,
+    0.96784
+   ]
+  },
+  "mixamorig:RightHandPinky1": {
+   "type": "finger1",
+   "flex_axis": [
+    0.04574,
+    -0.0,
+    0.99895
+   ]
+  },
+  "mixamorig:RightHandPinky2": {
+   "type": "finger2",
+   "flex_axis": [
+    -0.2245,
+    -0.0,
+    0.97447
+   ]
+  },
+  "mixamorig:RightHandPinky3": {
+   "type": "finger3",
+   "flex_axis": [
+    -0.19842,
+    -0.0,
+    0.98012
+   ]
+  },
+  "mixamorig:RightHandThumb1": {
+   "type": "thumb1",
+   "flex_axis": [
+    0.49134,
+    0.0,
+    -0.87097
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:RightHandThumb2": {
+   "type": "thumb2",
+   "flex_axis": [
+    0.12992,
+    0.0,
+    -0.99152
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:RightHandThumb3": {
+   "type": "thumb3",
+   "flex_axis": [
+    -0.51771,
+    0.0,
+    -0.85556
+   ],
+   "source": "joint plane"
+  },
+  "mixamorig:RightHand": {
+   "type": "wrist",
+   "flex_axis": [
+    0.45164,
+    -0.0,
+    0.8922
+   ],
+   "deviation_axis": [
+    0.8922,
+    0.0,
+    -0.45164
+   ]
+  }
+ },
+ "palm_normal_left": [
+  -0.87538,
+  0.19435,
+  -0.44265
+ ],
+ "palm_normal_right": [
+  0.87538,
+  0.19435,
+  -0.44265
+ ]
+}
