@@ -1,0 +1,32 @@
+{
+ "name": "point",
+ "status": "draft: generic handshape template, not checked by an ISL interpreter",
+ "flex_deg": {
+  "thumb": [
+   30,
+   40,
+   40
+  ],
+  "index": [
+   0,
+   0,
+   0
+  ],
+  "middle": [
+   90,
+   95,
+   60
+  ],
+  "ring": [
+   90,
+   95,
+   60
+  ],
+  "pinky": [
+   90,
+   95,
+   60
+  ]
+ },
+ "spread": "together"
+}

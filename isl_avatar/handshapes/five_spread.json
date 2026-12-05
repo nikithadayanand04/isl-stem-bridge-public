@@ -1,0 +1,32 @@
+{
+ "name": "five_spread",
+ "status": "draft: generic handshape template, not checked by an ISL interpreter",
+ "flex_deg": {
+  "thumb": [
+   -20,
+   0,
+   0
+  ],
+  "index": [
+   0,
+   0,
+   0
+  ],
+  "middle": [
+   0,
+   0,
+   0
+  ],
+  "ring": [
+   0,
+   0,
+   0
+  ],
+  "pinky": [
+   0,
+   0,
+   0
+  ]
+ },
+ "spread": "apart"
+}

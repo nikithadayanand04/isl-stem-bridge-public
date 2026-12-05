@@ -1,0 +1,32 @@
+{
+ "name": "c_curved",
+ "status": "draft: generic handshape template, not checked by an ISL interpreter",
+ "flex_deg": {
+  "thumb": [
+   -10,
+   20,
+   20
+  ],
+  "index": [
+   40,
+   45,
+   30
+  ],
+  "middle": [
+   40,
+   45,
+   30
+  ],
+  "ring": [
+   40,
+   45,
+   30
+  ],
+  "pinky": [
+   40,
+   45,
+   30
+  ]
+ },
+ "spread": "together"
+}

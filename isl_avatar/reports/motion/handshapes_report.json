@@ -1,0 +1,1329 @@
+{
+ "library": [
+  "c_curved",
+  "claw",
+  "fist",
+  "five_spread",
+  "flat",
+  "o_round",
+  "point",
+  "v"
+ ],
+ "labelled_signs": [],
+ "signs": {
+  "magnet": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 145,
+     "confidence": 0.04,
+     "distance_deg": 15.3
+    },
+    {
+     "shape": "c_curved",
+     "frames": 71,
+     "confidence": 0.26,
+     "distance_deg": 19.5
+    },
+    {
+     "shape": "flat",
+     "frames": 9,
+     "confidence": 0.05,
+     "distance_deg": 17.0
+    },
+    {
+     "shape": "c_curved",
+     "frames": 7,
+     "confidence": 0.22,
+     "distance_deg": 18.4
+    },
+    {
+     "shape": "flat",
+     "frames": 67,
+     "confidence": 0.04,
+     "distance_deg": 11.8
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 44,
+     "confidence": 0.04,
+     "distance_deg": 16.5
+    },
+    {
+     "shape": "claw",
+     "frames": 9,
+     "confidence": 0.12,
+     "distance_deg": 31.1
+    },
+    {
+     "shape": "c_curved",
+     "frames": 166,
+     "confidence": 0.3,
+     "distance_deg": 17.2
+    },
+    {
+     "shape": "claw",
+     "frames": 13,
+     "confidence": 0.4,
+     "distance_deg": 25.9
+    },
+    {
+     "shape": "flat",
+     "frames": 67,
+     "confidence": 0.04,
+     "distance_deg": 11.8
+    }
+   ]
+  },
+  "magnet_sign_2": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 17,
+     "confidence": 0.07,
+     "distance_deg": 18.4
+    },
+    {
+     "shape": "c_curved",
+     "frames": 148,
+     "confidence": 0.17,
+     "distance_deg": 15.3
+    }
+   ],
+   "right": [
+    {
+     "shape": "c_curved",
+     "frames": 151,
+     "confidence": 0.08,
+     "distance_deg": 15.2
+    },
+    {
+     "shape": "claw",
+     "frames": 14,
+     "confidence": 0.65,
+     "distance_deg": 17.2
+    }
+   ]
+  },
+  "electricity": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 196,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 38,
+     "confidence": 0.03,
+     "distance_deg": 13.3
+    },
+    {
+     "shape": "c_curved",
+     "frames": 33,
+     "confidence": 0.43,
+     "distance_deg": 11.9
+    },
+    {
+     "shape": "flat",
+     "frames": 13,
+     "confidence": 0.06,
+     "distance_deg": 13.8
+    },
+    {
+     "shape": "c_curved",
+     "frames": 6,
+     "confidence": 0.2,
+     "distance_deg": 22.6
+    },
+    {
+     "shape": "flat",
+     "frames": 24,
+     "confidence": 0.05,
+     "distance_deg": 10.8
+    },
+    {
+     "shape": "c_curved",
+     "frames": 27,
+     "confidence": 0.29,
+     "distance_deg": 17.5
+    },
+    {
+     "shape": "flat",
+     "frames": 55,
+     "confidence": 0.03,
+     "distance_deg": 11.7
+    }
+   ]
+  },
+  "computer": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 34,
+     "confidence": 0.03,
+     "distance_deg": 15.8
+    },
+    {
+     "shape": "claw",
+     "frames": 27,
+     "confidence": 0.22,
+     "distance_deg": 25.3
+    },
+    {
+     "shape": "point",
+     "frames": 7,
+     "confidence": 0.08,
+     "distance_deg": 30.2
+    },
+    {
+     "shape": "c_curved",
+     "frames": 9,
+     "confidence": 0.11,
+     "distance_deg": 24.3
+    },
+    {
+     "shape": "flat",
+     "frames": 7,
+     "confidence": 0.04,
+     "distance_deg": 19.9
+    },
+    {
+     "shape": "c_curved",
+     "frames": 6,
+     "confidence": 0.07,
+     "distance_deg": 25.9
+    },
+    {
+     "shape": "flat",
+     "frames": 51,
+     "confidence": 0.05,
+     "distance_deg": 14.5
+    },
+    {
+     "shape": "c_curved",
+     "frames": 30,
+     "confidence": 0.2,
+     "distance_deg": 17.0
+    },
+    {
+     "shape": "flat",
+     "frames": 51,
+     "confidence": 0.03,
+     "distance_deg": 11.7
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 32,
+     "confidence": 0.03,
+     "distance_deg": 14.6
+    },
+    {
+     "shape": "c_curved",
+     "frames": 28,
+     "confidence": 0.19,
+     "distance_deg": 21.0
+    },
+    {
+     "shape": "claw",
+     "frames": 20,
+     "confidence": 0.55,
+     "distance_deg": 21.5
+    },
+    {
+     "shape": "c_curved",
+     "frames": 8,
+     "confidence": 0.18,
+     "distance_deg": 22.6
+    },
+    {
+     "shape": "flat",
+     "frames": 54,
+     "confidence": 0.04,
+     "distance_deg": 11.7
+    },
+    {
+     "shape": "c_curved",
+     "frames": 13,
+     "confidence": 0.29,
+     "distance_deg": 15.6
+    },
+    {
+     "shape": "claw",
+     "frames": 8,
+     "confidence": 0.33,
+     "distance_deg": 20.5
+    },
+    {
+     "shape": "c_curved",
+     "frames": 5,
+     "confidence": 0.01,
+     "distance_deg": 21.1
+    },
+    {
+     "shape": "flat",
+     "frames": 54,
+     "confidence": 0.03,
+     "distance_deg": 11.7
+    }
+   ]
+  },
+  "photosynthesis": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 17,
+     "confidence": 0.06,
+     "distance_deg": 17.8
+    },
+    {
+     "shape": "c_curved",
+     "frames": 5,
+     "confidence": 0.04,
+     "distance_deg": 22.0
+    },
+    {
+     "shape": "claw",
+     "frames": 16,
+     "confidence": 0.24,
+     "distance_deg": 24.4
+    },
+    {
+     "shape": "c_curved",
+     "frames": 40,
+     "confidence": 0.08,
+     "distance_deg": 25.0
+    },
+    {
+     "shape": "flat",
+     "frames": 22,
+     "confidence": 0.02,
+     "distance_deg": 25.1
+    },
+    {
+     "shape": "c_curved",
+     "frames": 59,
+     "confidence": 0.15,
+     "distance_deg": 20.1
+    },
+    {
+     "shape": "flat",
+     "frames": 194,
+     "confidence": 0.04,
+     "distance_deg": 12.1
+    },
+    {
+     "shape": "claw",
+     "frames": 19,
+     "confidence": 0.12,
+     "distance_deg": 25.5
+    },
+    {
+     "shape": "c_curved",
+     "frames": 69,
+     "confidence": 0.18,
+     "distance_deg": 19.8
+    },
+    {
+     "shape": "o_round",
+     "frames": 27,
+     "confidence": 0.24,
+     "distance_deg": 15.2
+    },
+    {
+     "shape": "flat",
+     "frames": 34,
+     "confidence": 0.06,
+     "distance_deg": 28.6
+    },
+    {
+     "shape": "o_round",
+     "frames": 51,
+     "confidence": 0.16,
+     "distance_deg": 16.5
+    },
+    {
+     "shape": "claw",
+     "frames": 17,
+     "confidence": 0.61,
+     "distance_deg": 15.6
+    },
+    {
+     "shape": "o_round",
+     "frames": 13,
+     "confidence": 0.02,
+     "distance_deg": 16.1
+    },
+    {
+     "shape": "c_curved",
+     "frames": 7,
+     "confidence": 0.07,
+     "distance_deg": 19.0
+    },
+    {
+     "shape": "flat",
+     "frames": 224,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 15,
+     "confidence": 0.02,
+     "distance_deg": 20.8
+    },
+    {
+     "shape": "claw",
+     "frames": 14,
+     "confidence": 0.62,
+     "distance_deg": 22.7
+    },
+    {
+     "shape": "c_curved",
+     "frames": 26,
+     "confidence": 0.03,
+     "distance_deg": 26.9
+    },
+    {
+     "shape": "flat",
+     "frames": 8,
+     "confidence": 0.02,
+     "distance_deg": 27.6
+    },
+    {
+     "shape": "claw",
+     "frames": 15,
+     "confidence": 0.24,
+     "distance_deg": 26.6
+    },
+    {
+     "shape": "c_curved",
+     "frames": 84,
+     "confidence": 0.21,
+     "distance_deg": 18.3
+    },
+    {
+     "shape": "flat",
+     "frames": 113,
+     "confidence": 0.04,
+     "distance_deg": 13.7
+    },
+    {
+     "shape": "c_curved",
+     "frames": 14,
+     "confidence": 0.17,
+     "distance_deg": 21.1
+    },
+    {
+     "shape": "flat",
+     "frames": 46,
+     "confidence": 0.05,
+     "distance_deg": 12.3
+    },
+    {
+     "shape": "c_curved",
+     "frames": 148,
+     "confidence": 0.14,
+     "distance_deg": 15.0
+    },
+    {
+     "shape": "o_round",
+     "frames": 82,
+     "confidence": 0.18,
+     "distance_deg": 12.5
+    },
+    {
+     "shape": "c_curved",
+     "frames": 6,
+     "confidence": 0.06,
+     "distance_deg": 24.1
+    },
+    {
+     "shape": "flat",
+     "frames": 34,
+     "confidence": 0.04,
+     "distance_deg": 15.0
+    },
+    {
+     "shape": "c_curved",
+     "frames": 70,
+     "confidence": 0.18,
+     "distance_deg": 21.1
+    },
+    {
+     "shape": "claw",
+     "frames": 12,
+     "confidence": 0.34,
+     "distance_deg": 23.2
+    },
+    {
+     "shape": "c_curved",
+     "frames": 5,
+     "confidence": 0.0,
+     "distance_deg": 21.9
+    },
+    {
+     "shape": "flat",
+     "frames": 122,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ]
+  },
+  "leaf": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 208,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 58,
+     "confidence": 0.04,
+     "distance_deg": 13.6
+    },
+    {
+     "shape": "c_curved",
+     "frames": 7,
+     "confidence": 0.1,
+     "distance_deg": 23.4
+    },
+    {
+     "shape": "flat",
+     "frames": 110,
+     "confidence": 0.08,
+     "distance_deg": 13.3
+    },
+    {
+     "shape": "c_curved",
+     "frames": 20,
+     "confidence": 0.22,
+     "distance_deg": 17.9
+    },
+    {
+     "shape": "flat",
+     "frames": 13,
+     "confidence": 0.04,
+     "distance_deg": 12.1
+    }
+   ]
+  },
+  "food": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 193,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 193,
+     "confidence": 0.09,
+     "distance_deg": 13.5
+    }
+   ]
+  },
+  "make": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 55,
+     "confidence": 0.03,
+     "distance_deg": 12.6
+    },
+    {
+     "shape": "c_curved",
+     "frames": 24,
+     "confidence": 0.3,
+     "distance_deg": 13.8
+    },
+    {
+     "shape": "claw",
+     "frames": 9,
+     "confidence": 0.17,
+     "distance_deg": 18.7
+    },
+    {
+     "shape": "c_curved",
+     "frames": 47,
+     "confidence": 0.08,
+     "distance_deg": 14.0
+    },
+    {
+     "shape": "o_round",
+     "frames": 10,
+     "confidence": 0.16,
+     "distance_deg": 14.8
+    },
+    {
+     "shape": "claw",
+     "frames": 33,
+     "confidence": 0.34,
+     "distance_deg": 16.8
+    },
+    {
+     "shape": "flat",
+     "frames": 54,
+     "confidence": 0.03,
+     "distance_deg": 11.7
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 66,
+     "confidence": 0.03,
+     "distance_deg": 15.3
+    },
+    {
+     "shape": "c_curved",
+     "frames": 9,
+     "confidence": 0.09,
+     "distance_deg": 15.5
+    },
+    {
+     "shape": "o_round",
+     "frames": 94,
+     "confidence": 0.28,
+     "distance_deg": 10.3
+    },
+    {
+     "shape": "c_curved",
+     "frames": 8,
+     "confidence": 0.25,
+     "distance_deg": 17.7
+    },
+    {
+     "shape": "flat",
+     "frames": 55,
+     "confidence": 0.03,
+     "distance_deg": 11.7
+    }
+   ]
+  },
+  "sun": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 169,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 110,
+     "confidence": 0.04,
+     "distance_deg": 10.0
+    },
+    {
+     "shape": "c_curved",
+     "frames": 29,
+     "confidence": 0.18,
+     "distance_deg": 21.2
+    },
+    {
+     "shape": "flat",
+     "frames": 30,
+     "confidence": 0.04,
+     "distance_deg": 11.7
+    }
+   ]
+  },
+  "water": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 193,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 28,
+     "confidence": 0.03,
+     "distance_deg": 14.1
+    },
+    {
+     "shape": "c_curved",
+     "frames": 5,
+     "confidence": 0.02,
+     "distance_deg": 19.4
+    },
+    {
+     "shape": "claw",
+     "frames": 76,
+     "confidence": 0.41,
+     "distance_deg": 13.2
+    },
+    {
+     "shape": "o_round",
+     "frames": 14,
+     "confidence": 0.08,
+     "distance_deg": 19.1
+    },
+    {
+     "shape": "claw",
+     "frames": 8,
+     "confidence": 0.3,
+     "distance_deg": 19.7
+    },
+    {
+     "shape": "c_curved",
+     "frames": 5,
+     "confidence": 0.04,
+     "distance_deg": 20.7
+    },
+    {
+     "shape": "flat",
+     "frames": 57,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ]
+  },
+  "sugar": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 227,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 127,
+     "confidence": 0.06,
+     "distance_deg": 13.6
+    },
+    {
+     "shape": "c_curved",
+     "frames": 23,
+     "confidence": 0.11,
+     "distance_deg": 19.9
+    },
+    {
+     "shape": "flat",
+     "frames": 77,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ]
+  },
+  "carbon_dioxide_sign_2": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 136,
+     "confidence": 0.03,
+     "distance_deg": 20.5
+    }
+   ],
+   "right": [
+    {
+     "shape": "claw",
+     "frames": 18,
+     "confidence": 0.52,
+     "distance_deg": 17.5
+    },
+    {
+     "shape": "c_curved",
+     "frames": 4,
+     "confidence": 0.03,
+     "distance_deg": 23.2
+    },
+    {
+     "shape": "flat",
+     "frames": 32,
+     "confidence": 0.04,
+     "distance_deg": 12.4
+    },
+    {
+     "shape": "c_curved",
+     "frames": 73,
+     "confidence": 0.18,
+     "distance_deg": 19.6
+    },
+    {
+     "shape": "flat",
+     "frames": 9,
+     "confidence": 0.09,
+     "distance_deg": 20.2
+    }
+   ]
+  },
+  "oxygen_sign_2": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 19,
+     "confidence": 0.03,
+     "distance_deg": 21.6
+    },
+    {
+     "shape": "claw",
+     "frames": 44,
+     "confidence": 0.11,
+     "distance_deg": 26.3
+    },
+    {
+     "shape": "c_curved",
+     "frames": 15,
+     "confidence": 0.23,
+     "distance_deg": 20.1
+    },
+    {
+     "shape": "flat",
+     "frames": 22,
+     "confidence": 0.04,
+     "distance_deg": 14.7
+    }
+   ],
+   "right": [
+    {
+     "shape": "claw",
+     "frames": 12,
+     "confidence": 0.23,
+     "distance_deg": 20.7
+    },
+    {
+     "shape": "c_curved",
+     "frames": 78,
+     "confidence": 0.56,
+     "distance_deg": 12.5
+    },
+    {
+     "shape": "claw",
+     "frames": 10,
+     "confidence": 0.75,
+     "distance_deg": 16.8
+    }
+   ]
+  },
+  "soil": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 91,
+     "confidence": 0.03,
+     "distance_deg": 12.7
+    },
+    {
+     "shape": "c_curved",
+     "frames": 14,
+     "confidence": 0.15,
+     "distance_deg": 21.3
+    },
+    {
+     "shape": "flat",
+     "frames": 76,
+     "confidence": 0.05,
+     "distance_deg": 10.3
+    },
+    {
+     "shape": "c_curved",
+     "frames": 23,
+     "confidence": 0.2,
+     "distance_deg": 20.5
+    },
+    {
+     "shape": "flat",
+     "frames": 114,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 36,
+     "confidence": 0.03,
+     "distance_deg": 13.3
+    },
+    {
+     "shape": "c_curved",
+     "frames": 33,
+     "confidence": 0.18,
+     "distance_deg": 19.8
+    },
+    {
+     "shape": "flat",
+     "frames": 27,
+     "confidence": 0.05,
+     "distance_deg": 17.4
+    },
+    {
+     "shape": "c_curved",
+     "frames": 7,
+     "confidence": 0.15,
+     "distance_deg": 22.2
+    },
+    {
+     "shape": "flat",
+     "frames": 37,
+     "confidence": 0.09,
+     "distance_deg": 11.6
+    },
+    {
+     "shape": "claw",
+     "frames": 27,
+     "confidence": 0.56,
+     "distance_deg": 23.3
+    },
+    {
+     "shape": "flat",
+     "frames": 12,
+     "confidence": 0.03,
+     "distance_deg": 17.6
+    },
+    {
+     "shape": "c_curved",
+     "frames": 29,
+     "confidence": 0.24,
+     "distance_deg": 18.0
+    },
+    {
+     "shape": "flat",
+     "frames": 110,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ]
+  },
+  "energy": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 38,
+     "confidence": 0.03,
+     "distance_deg": 13.1
+    },
+    {
+     "shape": "c_curved",
+     "frames": 74,
+     "confidence": 0.27,
+     "distance_deg": 16.1
+    },
+    {
+     "shape": "flat",
+     "frames": 89,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 53,
+     "confidence": 0.04,
+     "distance_deg": 14.7
+    },
+    {
+     "shape": "c_curved",
+     "frames": 70,
+     "confidence": 0.26,
+     "distance_deg": 16.1
+    },
+    {
+     "shape": "claw",
+     "frames": 20,
+     "confidence": 0.39,
+     "distance_deg": 14.9
+    },
+    {
+     "shape": "c_curved",
+     "frames": 5,
+     "confidence": 0.07,
+     "distance_deg": 19.8
+    },
+    {
+     "shape": "flat",
+     "frames": 53,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ]
+  },
+  "grow_plants": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 78,
+     "confidence": 0.05,
+     "distance_deg": 14.6
+    },
+    {
+     "shape": "c_curved",
+     "frames": 13,
+     "confidence": 0.13,
+     "distance_deg": 22.5
+    },
+    {
+     "shape": "flat",
+     "frames": 67,
+     "confidence": 0.06,
+     "distance_deg": 18.3
+    },
+    {
+     "shape": "c_curved",
+     "frames": 25,
+     "confidence": 0.25,
+     "distance_deg": 19.0
+    },
+    {
+     "shape": "claw",
+     "frames": 11,
+     "confidence": 0.39,
+     "distance_deg": 23.7
+    },
+    {
+     "shape": "c_curved",
+     "frames": 6,
+     "confidence": 0.15,
+     "distance_deg": 19.9
+    },
+    {
+     "shape": "flat",
+     "frames": 37,
+     "confidence": 0.04,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 62,
+     "confidence": 0.03,
+     "distance_deg": 14.3
+    },
+    {
+     "shape": "claw",
+     "frames": 11,
+     "confidence": 0.48,
+     "distance_deg": 16.5
+    },
+    {
+     "shape": "c_curved",
+     "frames": 9,
+     "confidence": 0.17,
+     "distance_deg": 17.3
+    },
+    {
+     "shape": "claw",
+     "frames": 39,
+     "confidence": 0.19,
+     "distance_deg": 21.2
+    },
+    {
+     "shape": "c_curved",
+     "frames": 54,
+     "confidence": 0.1,
+     "distance_deg": 17.6
+    },
+    {
+     "shape": "o_round",
+     "frames": 16,
+     "confidence": 0.3,
+     "distance_deg": 14.5
+    },
+    {
+     "shape": "claw",
+     "frames": 6,
+     "confidence": 0.06,
+     "distance_deg": 19.2
+    },
+    {
+     "shape": "c_curved",
+     "frames": 6,
+     "confidence": 0.14,
+     "distance_deg": 18.9
+    },
+    {
+     "shape": "flat",
+     "frames": 34,
+     "confidence": 0.03,
+     "distance_deg": 11.7
+    }
+   ]
+  },
+  "breathe": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 251,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 69,
+     "confidence": 0.05,
+     "distance_deg": 14.9
+    },
+    {
+     "shape": "c_curved",
+     "frames": 23,
+     "confidence": 0.06,
+     "distance_deg": 19.5
+    },
+    {
+     "shape": "claw",
+     "frames": 7,
+     "confidence": 0.17,
+     "distance_deg": 24.4
+    },
+    {
+     "shape": "c_curved",
+     "frames": 20,
+     "confidence": 0.02,
+     "distance_deg": 23.0
+    },
+    {
+     "shape": "flat",
+     "frames": 88,
+     "confidence": 0.04,
+     "distance_deg": 9.3
+    },
+    {
+     "shape": "c_curved",
+     "frames": 10,
+     "confidence": 0.13,
+     "distance_deg": 21.5
+    },
+    {
+     "shape": "flat",
+     "frames": 34,
+     "confidence": 0.04,
+     "distance_deg": 11.9
+    }
+   ]
+  },
+  "photosynthesis_process": {
+   "left": [
+    {
+     "shape": "flat",
+     "frames": 11,
+     "confidence": 0.02,
+     "distance_deg": 18.9
+    },
+    {
+     "shape": "c_curved",
+     "frames": 6,
+     "confidence": 0.07,
+     "distance_deg": 20.0
+    },
+    {
+     "shape": "claw",
+     "frames": 33,
+     "confidence": 0.22,
+     "distance_deg": 24.8
+    },
+    {
+     "shape": "flat",
+     "frames": 15,
+     "confidence": 0.02,
+     "distance_deg": 23.9
+    },
+    {
+     "shape": "c_curved",
+     "frames": 12,
+     "confidence": 0.13,
+     "distance_deg": 22.0
+    },
+    {
+     "shape": "flat",
+     "frames": 7,
+     "confidence": 0.01,
+     "distance_deg": 25.7
+    },
+    {
+     "shape": "c_curved",
+     "frames": 55,
+     "confidence": 0.17,
+     "distance_deg": 20.4
+    },
+    {
+     "shape": "o_round",
+     "frames": 18,
+     "confidence": 0.16,
+     "distance_deg": 19.2
+    },
+    {
+     "shape": "flat",
+     "frames": 194,
+     "confidence": 0.04,
+     "distance_deg": 11.8
+    },
+    {
+     "shape": "claw",
+     "frames": 23,
+     "confidence": 0.27,
+     "distance_deg": 23.2
+    },
+    {
+     "shape": "c_curved",
+     "frames": 63,
+     "confidence": 0.19,
+     "distance_deg": 20.5
+    },
+    {
+     "shape": "o_round",
+     "frames": 25,
+     "confidence": 0.21,
+     "distance_deg": 18.7
+    },
+    {
+     "shape": "flat",
+     "frames": 36,
+     "confidence": 0.07,
+     "distance_deg": 28.8
+    },
+    {
+     "shape": "c_curved",
+     "frames": 7,
+     "confidence": 0.01,
+     "distance_deg": 24.8
+    },
+    {
+     "shape": "point",
+     "frames": 6,
+     "confidence": 0.03,
+     "distance_deg": 26.8
+    },
+    {
+     "shape": "o_round",
+     "frames": 40,
+     "confidence": 0.22,
+     "distance_deg": 15.4
+    },
+    {
+     "shape": "claw",
+     "frames": 32,
+     "confidence": 0.55,
+     "distance_deg": 17.9
+    },
+    {
+     "shape": "c_curved",
+     "frames": 7,
+     "confidence": 0.16,
+     "distance_deg": 18.9
+    },
+    {
+     "shape": "flat",
+     "frames": 121,
+     "confidence": 0.03,
+     "distance_deg": 11.6
+    }
+   ],
+   "right": [
+    {
+     "shape": "flat",
+     "frames": 12,
+     "confidence": 0.02,
+     "distance_deg": 22.2
+    },
+    {
+     "shape": "claw",
+     "frames": 53,
+     "confidence": 0.35,
+     "distance_deg": 21.3
+    },
+    {
+     "shape": "o_round",
+     "frames": 41,
+     "confidence": 0.01,
+     "distance_deg": 20.9
+    },
+    {
+     "shape": "c_curved",
+     "frames": 55,
+     "confidence": 0.25,
+     "distance_deg": 17.1
+    },
+    {
+     "shape": "flat",
+     "frames": 112,
+     "confidence": 0.04,
+     "distance_deg": 14.0
+    },
+    {
+     "shape": "c_curved",
+     "frames": 14,
+     "confidence": 0.17,
+     "distance_deg": 21.2
+    },
+    {
+     "shape": "flat",
+     "frames": 47,
+     "confidence": 0.05,
+     "distance_deg": 12.4
+    },
+    {
+     "shape": "c_curved",
+     "frames": 150,
+     "confidence": 0.12,
+     "distance_deg": 14.9
+    },
+    {
+     "shape": "o_round",
+     "frames": 79,
+     "confidence": 0.17,
+     "distance_deg": 12.7
+    },
+    {
+     "shape": "c_curved",
+     "frames": 7,
+     "confidence": 0.13,
+     "distance_deg": 23.1
+    },
+    {
+     "shape": "flat",
+     "frames": 33,
+     "confidence": 0.04,
+     "distance_deg": 15.9
+    },
+    {
+     "shape": "c_curved",
+     "frames": 69,
+     "confidence": 0.2,
+     "distance_deg": 20.5
+    },
+    {
+     "shape": "claw",
+     "frames": 5,
+     "confidence": 0.1,
+     "distance_deg": 34.4
+    },
+    {
+     "shape": "flat",
+     "frames": 34,
+     "confidence": 0.04,
+     "distance_deg": 10.2
+    }
+   ]
+  }
+ }
+}

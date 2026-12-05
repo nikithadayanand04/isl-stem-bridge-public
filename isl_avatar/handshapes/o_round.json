@@ -1,0 +1,32 @@
+{
+ "name": "o_round",
+ "status": "draft: generic handshape template, not checked by an ISL interpreter",
+ "flex_deg": {
+  "thumb": [
+   35,
+   35,
+   30
+  ],
+  "index": [
+   55,
+   60,
+   40
+  ],
+  "middle": [
+   55,
+   60,
+   40
+  ],
+  "ring": [
+   55,
+   60,
+   40
+  ],
+  "pinky": [
+   55,
+   60,
+   40
+  ]
+ },
+ "spread": "together"
+}

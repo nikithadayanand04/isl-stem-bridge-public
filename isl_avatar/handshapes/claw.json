@@ -1,0 +1,32 @@
+{
+ "name": "claw",
+ "status": "draft: generic handshape template, not checked by an ISL interpreter",
+ "flex_deg": {
+  "thumb": [
+   10,
+   30,
+   30
+  ],
+  "index": [
+   20,
+   80,
+   55
+  ],
+  "middle": [
+   20,
+   80,
+   55
+  ],
+  "ring": [
+   20,
+   80,
+   55
+  ],
+  "pinky": [
+   20,
+   80,
+   55
+  ]
+ },
+ "spread": "apart"
+}

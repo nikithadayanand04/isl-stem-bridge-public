@@ -1,0 +1,4 @@
+{
+ "_about": "Signs whose handshapes an ISL interpreter has labelled, in order, with frame ranges in the source video. --fingers snapped is refused for any sign not listed here (project rule 1: handshape carries meaning). Empty until an interpreter fills it.",
+ "signs": {}
+}
