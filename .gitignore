@@ -32,3 +32,14 @@ isl_avatar/models/wilor/
 isl_avatar/models/mano/
 *.pkl
 *.ckpt
+
+# film: rendered frames and stills (regenerable)
+film/renders/
+film/assets/
+film/output/avatar_signs/frames/
+film/output/avatar_signs/alpha/
+# local copies and backups (not pushed)
+*.blend1
+film/scenes/
+film/output/*.zip
+film/output/avatar_signs_videos_WhatsApp/

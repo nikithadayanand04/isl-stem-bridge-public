@@ -1,0 +1,154 @@
+{
+  "frames_compared": 99,
+  "left": {
+    "wrist_error": {
+      "n": 57,
+      "median": 0.095,
+      "p90": 0.133,
+      "max": 0.227
+    },
+    "wrist_height_error_signed": {
+      "n": 57,
+      "median": 0.09,
+      "p90": 0.131,
+      "max": 0.225
+    },
+    "wrist_sideways_error_signed": {
+      "n": 57,
+      "median": 0.019,
+      "p90": 0.045,
+      "max": 0.078
+    },
+    "wrist_height_vs_nose_error_signed": {
+      "n": 57,
+      "median": 0.078,
+      "p90": 0.108,
+      "max": 0.223
+    },
+    "elbow_height_error": {
+      "n": 79,
+      "median": 0.065,
+      "p90": 0.092,
+      "max": 0.153
+    },
+    "handshape_error": {
+      "n": 53,
+      "median": 0.514,
+      "p90": 1.304,
+      "max": 2.209
+    },
+    "peak_height": {
+      "source": 0.389,
+      "avatar": 0.463,
+      "error": 0.074
+    }
+  },
+  "right": {
+    "wrist_error": {
+      "n": 50,
+      "median": 0.114,
+      "p90": 0.203,
+      "max": 0.285
+    },
+    "wrist_height_error_signed": {
+      "n": 50,
+      "median": 0.1,
+      "p90": 0.154,
+      "max": 0.243
+    },
+    "wrist_sideways_error_signed": {
+      "n": 50,
+      "median": -0.04,
+      "p90": 0.003,
+      "max": 0.032
+    },
+    "wrist_height_vs_nose_error_signed": {
+      "n": 50,
+      "median": 0.076,
+      "p90": 0.151,
+      "max": 0.241
+    },
+    "elbow_height_error": {
+      "n": 55,
+      "median": 0.081,
+      "p90": 0.184,
+      "max": 0.194
+    },
+    "handshape_error": {
+      "n": 54,
+      "median": 0.286,
+      "p90": 1.226,
+      "max": 2.761
+    },
+    "peak_height": {
+      "source": 0.047,
+      "avatar": 0.146,
+      "error": 0.099
+    }
+  },
+  "visual_check": {
+    "result": "fail",
+    "checks": [
+      {
+        "check": "left wrist error median",
+        "value": 0.095,
+        "limit": 0.15,
+        "passed": true
+      },
+      {
+        "check": "left wrist error p90",
+        "value": 0.133,
+        "limit": 0.3,
+        "passed": true
+      },
+      {
+        "check": "left elbow height error median",
+        "value": 0.065,
+        "limit": 0.2,
+        "passed": true
+      },
+      {
+        "check": "left peak height error",
+        "value": 0.074,
+        "limit": 0.2,
+        "passed": true
+      },
+      {
+        "check": "left handshape error median",
+        "value": 0.514,
+        "limit": 0.3,
+        "passed": false
+      },
+      {
+        "check": "right wrist error median",
+        "value": 0.114,
+        "limit": 0.15,
+        "passed": true
+      },
+      {
+        "check": "right wrist error p90",
+        "value": 0.203,
+        "limit": 0.3,
+        "passed": true
+      },
+      {
+        "check": "right elbow height error median",
+        "value": 0.081,
+        "limit": 0.2,
+        "passed": true
+      },
+      {
+        "check": "right peak height error",
+        "value": 0.099,
+        "limit": 0.2,
+        "passed": true
+      },
+      {
+        "check": "right handshape error median",
+        "value": 0.286,
+        "limit": 0.3,
+        "passed": true
+      }
+    ]
+  }
+}

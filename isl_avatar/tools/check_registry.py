@@ -53,6 +53,33 @@ def file_exists(rel_path, base):
     return bool(rel_path) and (base / rel_path).is_file()
 
 
+def videos_present(rows, base):
+    """True if at least one reference video named in the registry is on this machine.
+
+    The ISLRTC videos are kept off GitHub (permission to use, not to republish), so a fresh
+    clone has none of them. That says nothing about the sources, only about this checkout."""
+    return any(file_exists(r['reference_video'], base) for r in rows)
+
+
+def previous_video_checks(registry_path):
+    """{sign_id: True/False} - whether the reference video was found when registry.json was last
+    written on a machine that has the videos. Read from the stored 'reasons'."""
+    try:
+        signs = json.loads(Path(registry_path).read_text(encoding='utf-8')).get('signs', [])
+    except (OSError, ValueError):
+        return {}
+    return {s['sign_id']: 'reference_video file not found' not in s.get('reasons', [])
+            for s in signs if 'sign_id' in s}
+
+
+def video_ok(row, base, recorded):
+    """The reference video is on this machine, or (when this checkout has no videos at all) it was
+    found when the registry was last checked with the videos. Never True for a sign not checked."""
+    if recorded is None:
+        return file_exists(row['reference_video'], base)
+    return bool(row['reference_video']) and recorded.get(row['sign_id'], False)
+
+
 def geometric_result(row, base):
     """'pass', 'fail' or 'missing', read from the motion report (tools/motion_report.py)."""
     path = base / row['validation_report'] if row['validation_report'] else None
@@ -64,7 +91,7 @@ def geometric_result(row, base):
         return 'missing'
 
 
-def stages(row, base, today):
+def stages(row, base, today, recorded=None):
     """Each pipeline stage as True/False, computed from the row and the files it names."""
     try:
         dated = datetime.date.fromisoformat(row['review_date']) <= today
@@ -73,7 +100,7 @@ def stages(row, base, today):
     reviewed = row['interpreter_review'] != 'not_reviewed' and bool(row['interpreter']) and dated
     return {
         'source_validated': all(row[f] for f in ('isl_source', 'source_reference', 'attribution'))
-        and row['license_status'] == 'granted' and file_exists(row['reference_video'], base),
+        and row['license_status'] == 'granted' and video_ok(row, base, recorded),
         'motion_extraction_passed': file_exists(row['motion_file'], base)
         and row['motion_qc'] in ('pass', 'pass_exception'),
         'retargeting_passed': row['retarget_check'] == 'pass',
@@ -84,7 +111,7 @@ def stages(row, base, today):
     }
 
 
-def own_reasons(row, base, today):
+def own_reasons(row, base, today, recorded=None):
     """Reasons this row cannot be VERIFIED on its own (ignores composed_of)."""
     reasons = []
     if row['category'] == 'C':
@@ -94,7 +121,7 @@ def own_reasons(row, base, today):
             reasons.append(f'{field} is empty')
     if row['license_status'] != 'granted':
         reasons.append(f'license_status is {row["license_status"]}, not granted')
-    if not file_exists(row['reference_video'], base):
+    if not video_ok(row, base, recorded):
         reasons.append('reference_video file not found')
     if not file_exists(row['motion_file'], base):
         reasons.append('motion_file not found')
@@ -121,8 +148,11 @@ def own_reasons(row, base, today):
     return reasons
 
 
-def check(rows, base, today):
-    """Returns (errors, results). errors = problems in the file itself."""
+def check(rows, base, today, recorded=None):
+    """Returns (errors, results). errors = problems in the file itself.
+
+    recorded: None to look for the reference videos on disk (normal), or the result of
+    previous_video_checks() for a checkout without the videos."""
     errors = []
     by_id = {}
     for line, row in enumerate(rows, start=2):  # line 1 is the header
@@ -143,7 +173,7 @@ def check(rows, base, today):
             if part.strip() not in by_id:
                 errors.append(f'{row["sign_id"]}: composed_of names unknown sign "{part.strip()}"')
 
-    reasons = {sid: own_reasons(row, base, today) for sid, row in by_id.items()}
+    reasons = {sid: own_reasons(row, base, today, recorded) for sid, row in by_id.items()}
     # A composed explanation is only as good as every sign inside it.
     changed = True
     while changed:
@@ -176,7 +206,7 @@ def check(rows, base, today):
             # For the team's interpreter-review mode only; never shown in the student view.
             'review_reference_video': row['reference_video'],
             'motion_qc': row['motion_qc'],
-            'stages': stages(row, base, today),
+            'stages': stages(row, base, today, recorded),
             'validation_report': row['validation_report'],
             'simple_english': row['simple_english'],
             'illustration': row['illustration'],
@@ -312,7 +342,14 @@ def main():
     args = parser.parse_args()
 
     rows = read_rows(args.csv)
-    errors, results = check(rows, ROOT, datetime.date.today())
+    recorded = None
+    if not videos_present(rows, ROOT):
+        # A clone from GitHub: the videos are local-only. Keep the video check from the last run
+        # on a machine that has them instead of failing every source; nothing is loosened.
+        recorded = previous_video_checks(args.out)
+        print('Note: no reference videos on this machine (they are kept off GitHub). The video part of')
+        print(f'      "source validated" is taken from the last check stored in {Path(args.out).name}.\n')
+    errors, results = check(rows, ROOT, datetime.date.today(), recorded)
     if errors:
         print('Registry has errors - nothing written:')
         for e in errors:

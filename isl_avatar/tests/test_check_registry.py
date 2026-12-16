@@ -1,6 +1,7 @@
 """Tests for tools/check_registry.py. Run: python -m unittest discover tests"""
 
 import datetime
+import json
 import sys
 import tempfile
 import unittest
@@ -318,3 +319,63 @@ class QuizTest(GlossaryTest):
         errors = cr.check_lesson(lesson, self.results)
         self.assertTrue(any('exactly one correct' in e for e in errors))
         self.assertTrue(any('"stomata" is not in the glossary' in e for e in errors))
+
+
+class CheckoutWithoutVideosTest(unittest.TestCase):
+    """A clone from GitHub has no ISLRTC videos (they are local-only)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        (self.base / 'motion.json').write_text('{}')
+        (self.base / 'report.json').write_text('{"geometric_check": {"result": "pass"}}')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write_registry(self, signs):
+        path = self.base / 'registry.json'
+        path.write_text(json.dumps({'signs': signs}))
+        return path
+
+    def test_detects_missing_videos(self):
+        self.assertFalse(cr.videos_present([row()], self.base))
+        (self.base / 'ref.mp4').write_bytes(b'x')
+        self.assertTrue(cr.videos_present([row()], self.base))
+
+    def test_keeps_stored_video_check(self):
+        recorded = cr.previous_video_checks(self.write_registry([
+            {'sign_id': 'test_sign', 'reasons': []},
+            {'sign_id': 'other', 'reasons': ['reference_video file not found']},
+        ]))
+        self.assertEqual(recorded, {'test_sign': True, 'other': False})
+        _, results = cr.check([row(), row(sign_id='other')], self.base, TODAY, recorded)
+        by_id = {r['sign_id']: r for r in results}
+        self.assertTrue(by_id['test_sign']['stages']['source_validated'])
+        self.assertEqual(by_id['test_sign']['status'], 'VERIFIED')
+        self.assertFalse(by_id['other']['stages']['source_validated'])
+        self.assertIn('reference_video file not found', by_id['other']['reasons'])
+
+    def test_unchecked_sign_never_passes(self):
+        # A sign added on a clone was never checked against its video: it must not pass.
+        _, results = cr.check([row(sign_id='new_sign')], self.base, TODAY, {})
+        self.assertFalse(results[0]['stages']['source_validated'])
+        self.assertIn('reference_video file not found', results[0]['reasons'])
+
+    def test_empty_reference_never_passes(self):
+        _, results = cr.check([row(reference_video='')], self.base, TODAY, {'test_sign': True})
+        self.assertFalse(results[0]['stages']['source_validated'])
+
+    def test_other_source_rules_still_apply(self):
+        _, results = cr.check([row(license_status='denied')], self.base, TODAY, {'test_sign': True})
+        self.assertFalse(results[0]['stages']['source_validated'])
+
+    def test_missing_or_broken_registry(self):
+        self.assertEqual(cr.previous_video_checks(self.base / 'nope.json'), {})
+        (self.base / 'bad.json').write_text('not json')
+        self.assertEqual(cr.previous_video_checks(self.base / 'bad.json'), {})
+
+    def test_normal_mode_unchanged(self):
+        # With recorded=None the video must be on disk, as before.
+        _, results = cr.check([row()], self.base, TODAY)
+        self.assertFalse(results[0]['stages']['source_validated'])

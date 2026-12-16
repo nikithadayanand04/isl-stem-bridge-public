@@ -3,22 +3,35 @@
 Flex-sensor gloves for finger bending plus a camera (OpenCV + MediaPipe) for arms, body, head and face,
 producing motion the ISL avatar in `../isl_avatar` can use. Full plan and rules: [MASTER_PROMPT.md](MASTER_PROMPT.md).
 
-## Status (2 Dec 2026)
+**Start here: [live_demo/README.md](live_demo/README.md)** (both gloves + webcam driving the avatar live).
+
+## Status (11 Dec 2026)
 
 | Item | State |
 | --- | --- |
-| Test sketch (`firmware/flex_mux_test/`) | Compiles and uploads; calibration, connection check, angle stream |
-| 3.3 V on the + rail | Working (GPIO34 on the + rail read 4094) |
-| Mux pin 1 wired to the + rail | Found and removed |
-| 10 sensors through the mux | **Not working yet**: all channels rise and fall together, so GPIO34 is still floating |
-| Gloves, wrist boards, Wi-Fi streaming, camera, fusion | Not started |
+| 10 sensors through the mux (`firmware/flex_mux_test/`) | Working (reported 4 Dec) |
+| Right glove | Built: 5 sensors taped on a knitted glove, wired to the breadboard by jumpers |
+| One hand over Wi-Fi (`Glove_One_Hand_Guide.pdf`) | Written 4 Dec. Sketch compiles for ESP32 Dev Module; receiver tested against a simulated glove; code copied out of the PDF compiles and runs. **Not yet run on the real glove** |
+| Both gloves, one ESP32, USB serial (`firmware/isl_gloves/`, v3 adaptive range) | Done by the team; table of pins in [live_demo/README.md](live_demo/README.md) |
+| Live demo: gloves + webcam -> avatar, hips to head with face (`live_demo/fusion_server5.py` + `index4.html`; the team's v4 kept) | Tested on sign videos as the camera (before/after numbers in live_demo/README.md) and with a fake glove; not yet tested with the real gloves or a live signer |
+| Recording topic explanations (gloves + camera) and the avatar playing them | Built (`live_demo/`: Record, Explain a topic, review with `?review=1`); tested with a fake glove, not yet with the real gloves |
+| Wrist boards, Wi-Fi for both hands | Not started (left pins are ADC2: no Wi-Fi) |
 
-**Next check:** put the GPIO34 wire straight into Sensor 1's row. A steady ~2600 that drops when bent means
-the sensors are fine and the mux is at fault. Then check: pin 15 → – rail, pin 24 → + rail, pin 12 → – rail,
-chip notch at the pin 1/24 end, select wires GPIO16→10, 17→11, 18→14, 19→13 (count rows carefully).
-Done when the connection check prints `10/10 sensors OK`.
+Glove fixes still to do (from the 4 Dec video): fix only the pin end of each sensor and let the tip slide in a
+fabric sleeve (both ends are taped now); lay the thumb sensor along the back of the thumb; a cotton glove holds
+the sensors better than a stretchy one; a connector at the wrist instead of long jumpers.
 
-## Breadboard wiring (ESP32 DevKit V1 + CD74HC4067 + 10 flex sensors, 47 kΩ dividers)
+## One hand over Wi-Fi (no mux)
+
+Everything (wiring, pin diagram, steps, troubleshooting and both programs, ready to copy) is in
+**[Glove_One_Hand_Guide.pdf](Glove_One_Hand_Guide.pdf)**. The same code is in
+`firmware/glove_wifi/glove_wifi.ino` (put the Wi-Fi name and password in your own copy; don't commit them)
+and `receiver/glove_receiver.py`. Readings are saved to `receiver/sessions/` (git-ignored).
+
+Pins: thumb VP (GPIO36), index D34, middle D35, ring D32, pinky D33; each sensor + rail to its row,
+47k from the row to the - rail.
+
+## Breadboard wiring with the mux (ESP32 DevKit V1 + CD74HC4067 + 10 flex sensors, 47 kΩ dividers)
 
 | From | To |
 | --- | --- |

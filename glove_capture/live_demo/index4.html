@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live avatar v4: hips to head, face and fingers</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; overflow: hidden; display: flex; background: #0f172a; color: #f8fafc;
+           font-family: system-ui, -apple-system, sans-serif; }
+    .pane { position: relative; width: 50%; height: 100vh; display: flex; flex-direction: column; }
+    #leftPane { background: #090d16; border-right: 2px solid #1e293b; padding: 16px; gap: 12px; }
+    #rightPane { background: #1e2433; overflow: hidden; }
+    .pane-header { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+                   background: rgba(15, 23, 42, 0.88); padding: 10px 14px; border-radius: 10px;
+                   border: 1px solid rgba(255,255,255,0.1); font-size: 13px; font-weight: 600; z-index: 10; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: #ef4444; }
+    .dot.ok { background: #22c55e; }
+    .dot.part { background: #f59e0b; }
+    #cvContainer { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 12px;
+                   overflow: hidden; background: #020617; border: 1px solid #1e293b; }
+    #cvStream { width: 100%; height: 100%; object-fit: contain; }
+    #tips { font-size: 12px; line-height: 1.5; color: #cbd5e1; background: #0b1220; border: 1px solid #1e293b;
+            border-radius: 10px; padding: 10px 14px; }
+    #seen { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; }
+    #rightHud { position: absolute; top: 16px; left: 16px; right: 16px; z-index: 10; pointer-events: none; }
+    #rightHud > * { pointer-events: auto; }
+    #status { color: #93c5fd; font-family: monospace; font-size: 11px; margin-top: 6px;
+              background: rgba(15, 23, 42, 0.82); padding: 6px 10px; border-radius: 6px; display: inline-block; }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    button { background: #2563eb; color: white; border: none; padding: 6px 10px; border-radius: 6px;
+             cursor: pointer; font-size: 11px; }
+    button:hover { background: #1d4ed8; }
+    button.on { background: #059669; }
+    details { margin-top: 8px; font-size: 11px; }
+    .panel { font-size: 12px; background: #0b1220; border: 1px solid #1e293b; border-radius: 10px; padding: 10px 14px;
+             display: flex; flex-direction: column; gap: 6px; }
+    .panel h3 { margin: 0; font-size: 12px; color: #93c5fd; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    select, input[type=text] { background: #111827; color: #f8fafc; border: 1px solid #334155; border-radius: 6px;
+                               padding: 4px 6px; font-size: 12px; }
+    button.rec { background: #dc2626; }
+    button.rec.on { background: #7f1d1d; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: .6; } }
+    .pass { color: #4ade80; } .fail { color: #f87171; } .muted { color: #94a3b8; }
+    #playInfo { font-size: 12px; margin-top: 6px; background: rgba(15, 23, 42, 0.85); padding: 6px 10px; border-radius: 6px; }
+    #reviewBox button { padding: 3px 8px; }
+    summary { cursor: pointer; color: #93c5fd; }
+  </style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div id="leftPane" class="pane">
+    <div class="pane-header">
+      <span>Camera (MediaPipe pose, hands, face)</span>
+      <span><span id="espDot" class="dot"></span>Gloves: <span id="espText">not connected (fingers from camera)</span></span>
+    </div>
+    <div id="cvContainer"><img id="cvStream" src="/video_feed" alt="Camera" /></div>
+    <div id="seen">
+      <span><span id="sArmL" class="dot"></span>Left arm</span>
+      <span><span id="sArmR" class="dot"></span>Right arm</span>
+      <span><span id="sHandL" class="dot"></span>Left hand</span>
+      <span><span id="sHandR" class="dot"></span>Right hand</span>
+      <span><span id="sHips" class="dot"></span>Hips</span>
+      <span><span id="sFace" class="dot"></span>Face</span>
+    </div>
+    <div id="tips">
+      Sit 1.5&ndash;2 m from the camera so it sees you from the hips to the head, hands included, with light on your front.
+      Only what the camera sees moves the avatar (green above); a hidden arm or hand goes to a relaxed pose.
+      Sit straight, look at the camera and press <b>Set neutral</b> once.
+      <span id="rates" class="muted"></span>
+    </div>
+    <div class="panel" id="recPanel">
+      <h3>Record a topic explanation (gloves for the fingers, camera for the rest)</h3>
+      <div class="row">
+        <select id="recTopic"></select>
+        <input id="recSigner" type="text" placeholder="Signer's name" size="16" />
+        <label><input id="recInterp" type="checkbox" /> qualified ISL interpreter / Deaf ISL expert</label>
+      </div>
+      <div class="row">
+        <button id="recBtn" class="rec">Record</button>
+        <span id="recInfo" class="muted">One whole explanation per take. Start and end with the hands resting at the sides. Saved on this laptop only.</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="rightPane" class="pane">
+    <div id="rightHud">
+      <div class="pane-header">
+        <span>3D avatar (copies you, hips to head)</span>
+        <span><span id="wsDot" class="dot"></span>Server: <span id="wsText">connecting</span></span>
+      </div>
+      <div id="status">Loading avatar...</div>
+      <div class="btns">
+        <button id="liveBtn" class="on">Live</button>
+        <button id="mirrorBtn">Mirror: off</button>
+        <button id="neutralBtn">Set neutral</button>
+      </div>
+      <div class="btns">
+        <select id="playTopic"></select>
+        <button id="playBtn">Explain this topic</button>
+        <button id="stopPlayBtn" style="display:none">Stop</button>
+      </div>
+      <div id="playInfo" style="display:none"></div>
+      <details><summary>Recorded signs on the avatar</summary><div class="btns" id="clipButtons"></div></details>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const V3 = THREE.Vector3, Q = THREE.Quaternion;
+    const DEBUG = new URLSearchParams(location.search).has('debug');
+    const container = document.getElementById('rightPane');
+    const statusEl = document.getElementById('status');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1e2433);
+    const camera = new THREE.PerspectiveCamera(30, container.clientWidth / container.clientHeight, 0.01, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: DEBUG });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.localClippingEnabled = true;
+    container.appendChild(renderer.domElement);
+    const controls = new OrbitControls(camera, renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.3));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x475569, 1.5));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    dirLight.position.set(1.5, 2.5, 3.0);
+    scene.add(dirLight);
+
+    const draco = new DRACOLoader();
+    draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/');
+    const loader = new GLTFLoader();
+    loader.setDRACOLoader(draco);
+
+    const bones = {}, restQ = {}, restWQ = {};
+    const morphMeshes = [];
+    let P = 'mixamorig';
+    let mixer = null, liveMode = true, clipPlane = null;
+    const actions = {};
+    const rest = {};          // rest-pose directions in world space
+
+    const B = (n) => bones[P + n];
+    const wpos = (n) => B(n).getWorldPosition(new V3());
+    const wquat = (n) => B(n).getWorldQuaternion(new Q());
+
+    // rotation taking the frame (a0, b0) onto (a1, b1); a is exact, b is made perpendicular to a
+    function frameQuat(a0, b0, a1, b1) {
+      const m = (a, b) => {
+        const x = a.clone().normalize();
+        const y = b.clone().sub(x.clone().multiplyScalar(b.dot(x))).normalize();
+        const z = new V3().crossVectors(x, y);
+        return new THREE.Matrix4().makeBasis(x, y, z);
+      };
+      const M = m(a1, b1).multiply(m(a0, b0).transpose());
+      return new Q().setFromRotationMatrix(M);
+    }
+
+    // set a bone's world rotation (smoothly), keeping the parent's
+    function setWorld(name, qWorld, t = 0.6) {
+      const b = B(name);
+      if (!b) return;
+      b.parent.updateWorldMatrix(true, false);
+      const pq = b.parent.getWorldQuaternion(new Q());
+      b.quaternion.slerp(pq.invert().multiply(qWorld), t);
+      b.updateWorldMatrix(false, true);
+    }
+
+    function setLocalRest(name, t) {
+      const b = B(name);
+      if (b) { b.quaternion.slerp(restQ[P + name], t); b.updateWorldMatrix(false, true); }
+    }
+
+    loader.load('/avatar.glb', (gltf) => {
+      const model = gltf.scene;
+      model.traverse((o) => {
+        if (o.isBone) {
+          bones[o.name] = o;
+          if (o.name.endsWith('RightArm')) P = o.name.replace('RightArm', '');
+        }
+        if (o.isMesh) {
+          o.frustumCulled = false;
+          (Array.isArray(o.material) ? o.material : [o.material]).forEach((mat) => {
+            const nm = (o.name + ' ' + (mat.name || '')).toLowerCase();
+            if (nm.includes('hair') || nm.includes('lash') || nm.includes('brow')) {
+              mat.side = THREE.DoubleSide; mat.alphaTest = 0.4; mat.depthWrite = true;
+            }
+            mat.needsUpdate = true;
+          });
+          if (o.morphTargetDictionary) morphMeshes.push(o);
+        }
+      });
+      scene.add(model);
+      model.updateMatrixWorld(true);
+      hideBodyUnderShirt(model);
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new V3()), center = box.getCenter(new V3());
+      const s = 1.75 / Math.max(size.x, size.y, size.z);
+      model.scale.setScalar(s);
+      model.position.set(-center.x * s, -box.min.y * s, -center.z * s);
+      model.updateMatrixWorld(true);
+
+      Object.keys(bones).forEach((n) => { restQ[n] = bones[n].quaternion.clone(); restWQ[n] = bones[n].getWorldQuaternion(new Q()); });
+
+      // rest directions
+      for (const side of ['Left', 'Right']) {
+        const sh = wpos(side + 'Arm'), el = wpos(side + 'ForeArm'), wr = wpos(side + 'Hand');
+        const upper = el.clone().sub(sh).normalize(), fore = wr.clone().sub(el).normalize();
+        const along = wpos(side + 'HandMiddle1').sub(wr).normalize();
+        const across = wpos(side + 'HandIndex1').sub(wpos(side + 'HandPinky1')).normalize();
+        rest[side] = { L1: el.distanceTo(sh), L2: wr.distanceTo(el), upper, bend: fore.clone().sub(upper.clone().multiplyScalar(fore.dot(upper))).normalize(), fore, along, across };
+      }
+      rest.shoulders = wpos('LeftArm').sub(wpos('RightArm')).normalize();
+      rest.shoulderW = wpos('LeftArm').distanceTo(wpos('RightArm'));
+      rest.hips = wpos('LeftUpLeg').sub(wpos('RightUpLeg')).normalize();
+      rest.up = wpos('Neck').sub(wpos('Hips')).normalize();
+      computeCurlAxes();
+
+      // frame the avatar from the hips to the top of the head
+      const hipY = wpos('Hips').y, topY = box.max.y * s - box.min.y * s;
+      const midY = (hipY + topY) / 2, span = (topY - hipY) * 1.25;
+      const dist = span / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+      camera.position.set(0, midY, dist);
+      controls.target.set(0, midY, 0);
+      controls.update();
+      clipPlane = new THREE.Plane(new V3(0, 1, 0), -(hipY - 0.12));
+      model.traverse((o) => {
+        if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { m.clippingPlanes = [clipPlane]; });
+      });
+
+      if (gltf.animations.length) {
+        mixer = new THREE.AnimationMixer(model);
+        const box2 = document.getElementById('clipButtons');
+        gltf.animations.forEach((clip) => {
+          actions[clip.name] = mixer.clipAction(clip);
+          const b = document.createElement('button');
+          b.textContent = clip.name;
+          b.onclick = () => { stopPlayback(); setLive(false); Object.values(actions).forEach((a) => a.stop()); actions[clip.name].reset().play(); };
+          box2.appendChild(b);
+        });
+      }
+      statusEl.textContent = `Ready | ${Object.keys(bones).length} bones, ${morphMeshes.length} face meshes`;
+    }, undefined, (err) => { statusEl.textContent = `Error: ${err.message || err}`; });
+
+    // body skin under the shirt isn't drawn: otherwise it pokes through the shirt when the arms go up
+    async function hideBodyUnderShirt(model) {
+      try {
+        const mask = await (await fetch('/api/body_mask')).json();
+        if (!mask.hidden.length) return;
+        model.traverse((o) => {
+          if (!o.isMesh || !o.geometry.index) return;
+          const own = o.name === mask.mesh || o.parent?.name === mask.mesh;
+          if (!own || o.geometry.index.count / 3 <= Math.max(...mask.hidden)) return;
+          const hide = new Set(mask.hidden), src = o.geometry.index.array, keep = [];
+          for (let t = 0; t < src.length / 3; t++) if (!hide.has(t)) keep.push(src[3 * t], src[3 * t + 1], src[3 * t + 2]);
+          o.geometry.setIndex(keep);
+          statusEl.dataset.mask = `${hide.size} body triangles under the shirt hidden`;
+        });
+      } catch (e) { console.warn('body mask', e); }
+    }
+
+    // ---------- finger hinge axes (from the rest pose, signed so + bends toward the palm) ----------
+    const curlAxes = {};
+    function computeCurlAxes() {
+      const down = new V3(0, -1, 0);
+      for (const side of ['Left', 'Right']) {
+        const i1 = wpos(side + 'HandIndex1'), p1 = wpos(side + 'HandPinky1');
+        const m1 = wpos(side + 'HandMiddle1'), m2 = wpos(side + 'HandMiddle2');
+        const t1 = wpos(side + 'HandThumb1'), t2 = wpos(side + 'HandThumb2');
+        const fingerDir = m2.clone().sub(m1).normalize();
+        const across = p1.clone().sub(i1).normalize();
+        if (new V3().crossVectors(across, fingerDir).dot(down) < 0) across.negate();
+        const toLocal = (name, axis) => { curlAxes[name] = axis.clone().applyQuaternion(restWQ[P + name].clone().invert()).normalize(); };
+        for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) for (let k = 1; k <= 3; k++) toLocal(`${side}Hand${f}${k}`, across);
+        const thumbDir = t2.clone().sub(t1).normalize();
+        const target = m1.clone().sub(t1).normalize().multiplyScalar(0.7).add(down.clone().multiplyScalar(0.5)).normalize();
+        let axis = new V3().crossVectors(thumbDir, target);
+        if (axis.lengthSq() < 1e-6) axis = across.clone();
+        axis.normalize();
+        for (let k = 1; k <= 3; k++) toLocal(`${side}HandThumb${k}`, axis);
+      }
+    }
+    function curl(name, rad, t = 0.6) {
+      const b = B(name), axis = curlAxes[name];
+      if (!b || !axis) return;
+      b.quaternion.slerp(restQ[P + name].clone().multiply(new Q().setFromAxisAngle(axis, rad)), t);
+    }
+
+    // ---------- live state ----------
+    const RELAXED = {
+      Left:  { upper: new V3(0.22, -0.97, 0.06).normalize(), fore: new V3(0.12, -0.80, 0.58).normalize() },
+      Right: { upper: new V3(-0.22, -0.97, 0.06).normalize(), fore: new V3(-0.12, -0.80, 0.58).normalize() },
+    };
+    const lastBend = { Left: null, Right: null };
+    let neutral = { head: new Q(), torso: new Q() };
+    let latestHeadQ = new Q(), latestTorsoQ = new Q();
+    let mirror = false;
+    const v = (a) => new V3(a[0], a[1], a[2]);
+    const dot = (id, cls) => { const e = document.getElementById(id); e.className = 'dot' + (cls ? ' ' + cls : ''); };
+
+    function poseTorso(torso) {
+      // hips: turn only (legs are hidden)
+      let qh = new Q();
+      if (torso.hips) {
+        const a = rest.hips.clone().setY(0).normalize(), b = v(torso.hips).setY(0).normalize();
+        qh = new Q().setFromUnitVectors(a, b);
+      }
+      setWorld('Hips', qh.clone().multiply(restWQ[P + 'Hips']), 0.5);
+      if (!torso.shoulders) {
+        for (const n of ['Spine', 'Spine1', 'Spine2']) setLocalRest(n, 0.08);
+        latestTorsoQ = qh.clone();
+        return qh;
+      }
+      const up = torso.up ? v(torso.up) : new V3(0, 1, 0);
+      let qt = frameQuat(rest.shoulders, rest.up, v(torso.shoulders), up);
+      latestTorsoQ = qt.clone();
+      qt = qt.multiply(neutral.torso.clone().invert());
+      // spine bend relative to the hips, limited to 40 deg, spread over three spine bones
+      let qs = qh.clone().invert().multiply(qt);
+      const ang = 2 * Math.acos(Math.min(1, Math.abs(qs.w)));
+      if (ang > THREE.MathUtils.degToRad(40)) qs = new Q().slerp(qs, THREE.MathUtils.degToRad(40) / ang);
+      const id = new Q();
+      [['Spine', 1 / 3], ['Spine1', 2 / 3], ['Spine2', 1]].forEach(([n, f]) => {
+        setWorld(n, qh.clone().multiply(id.clone().slerp(qs, f)).multiply(restWQ[P + n]), 0.5);
+      });
+      return qh.clone().multiply(qs);
+    }
+
+    function poseHead(head, spineQ) {
+      if (!head) { setLocalRest('Neck', 0.05); setLocalRest('Head', 0.05); return; }
+      let qh = frameQuat(new V3(1, 0, 0), new V3(0, 1, 0), v(head.x), v(head.y));
+      latestHeadQ = qh.clone();
+      qh = qh.multiply(neutral.head.clone().invert());
+      setWorld('Neck', spineQ.clone().slerp(qh, 0.4).multiply(restWQ[P + 'Neck']), 0.6);
+      setWorld('Head', qh.clone().multiply(restWQ[P + 'Head']), 0.6);
+    }
+
+    function poseArm(side, arm) {
+      const r = rest[side];
+      const target = arm || RELAXED[side];
+      const t = arm ? 1 : 0.08;            // a tracked arm follows fully (the server filters the noise); a hidden one settles slowly
+      const a1 = target.upper.isVector3 ? target.upper : v(target.upper);
+      const fore = target.fore ? (target.fore.isVector3 ? target.fore : v(target.fore)) : null;
+      // elbow bend direction: from the forearm when it's bent enough, else carried from the rest pose
+      const swingB = r.bend.clone().applyQuaternion(new Q().setFromUnitVectors(r.upper, a1));
+      let b1 = swingB;
+      if (fore) {
+        const perp = fore.clone().sub(a1.clone().multiplyScalar(fore.dot(a1)));
+        const w = Math.min(1, perp.length() / 0.25);
+        b1 = perp.normalize().multiplyScalar(w).add(swingB.clone().multiplyScalar(1 - w));
+        if (lastBend[side] && w < 1) b1.add(lastBend[side].clone().multiplyScalar(1 - w));
+        b1.normalize();
+        if (w >= 1) lastBend[side] = b1.clone();
+      }
+      setWorld(side + 'Arm', frameQuat(r.upper, r.bend, a1, b1).multiply(restWQ[P + side + 'Arm']), t);
+      if (fore) {
+        const cur = wpos(side + 'Hand').sub(wpos(side + 'ForeArm')).normalize();
+        setWorld(side + 'ForeArm', new Q().setFromUnitVectors(cur, fore).multiply(wquat(side + 'ForeArm')), t);
+      } else if (!arm) {
+        setWorld(side + 'ForeArm', new Q().setFromUnitVectors(
+          wpos(side + 'Hand').sub(wpos(side + 'ForeArm')).normalize(), RELAXED[side].fore).multiply(wquat(side + 'ForeArm')), t);
+      }
+    }
+
+    function poseHand(side, hand, gloveFlex) {
+      const r = rest[side];
+      if (hand) {
+        const target = frameQuat(r.along, r.across, v(hand.along), v(hand.across)).multiply(restWQ[P + side + 'Hand']);
+        // move half of the wrist twist into the forearm (avoids a twisted, pinched wrist)
+        const foreW = wquat(side + 'ForeArm');
+        const relRest = restWQ[P + side + 'ForeArm'].clone().invert().multiply(restWQ[P + side + 'Hand']);
+        const delta = foreW.clone().invert().multiply(target).multiply(relRest.clone().invert());
+        const axis = B(side + 'Hand').position.clone().normalize();
+        const proj = axis.clone().multiplyScalar(new V3(delta.x, delta.y, delta.z).dot(axis));
+        const twist = new Q(proj.x, proj.y, proj.z, delta.w).normalize();
+        setWorld(side + 'ForeArm', foreW.multiply(new Q().slerp(twist, 0.5)), 0.6);
+        setWorld(side + 'Hand', target, 0.6);
+      } else {
+        setLocalRest(side + 'Hand', 0.08);
+      }
+      const names = ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky'];
+      names.forEach((f, i) => {
+        let angs;
+        if (gloveFlex) {                                   // glove: 0 = open .. 1 = bent
+          const c = THREE.MathUtils.clamp(gloveFlex[i] || 0, 0, 1);
+          angs = f === 'Thumb' ? [c * 0.55, c * 0.85, c * 0.85] : [c * 1.35, c * 1.6, c * 1.15];
+        } else {                                           // no gloves: relaxed (the camera never moves the fingers)
+          angs = f === 'Thumb' ? [0.1, 0.15, 0.1] : [0.25, 0.35, 0.2];
+        }
+        for (let k = 0; k < 3; k++) curl(`${side}Hand${f}${k + 1}`, angs[k], gloveFlex ? 0.6 : 0.08);
+      });
+    }
+
+    // Face shapes the avatar under-does (measured 11 Dec 2026): your expressions put on the avatar, rendered and read
+    // back with the same face model that reads you. The outer brow raise and the lower-lip shrug read about half as
+    // strong as given, so they get 2x (error on held-out frames: brows 0.076 -> 0.041, all shapes 0.041 -> 0.036);
+    // other gains made smiles and pucker worse and were not kept. Influence is capped at 1 (past that eyelids and
+    // eyeballs go through the face), except the brows: up to 2.
+    let FACE_GAIN = { browOuterUpLeft: 2, browOuterUpRight: 2, mouthShrugLower: 2 };
+    const faceMax = (name) => (name.startsWith('brow') ? 2 : 1);
+    function setFace(face) {
+      for (const mesh of morphMeshes) {
+        const dict = mesh.morphTargetDictionary;
+        for (const name in dict) {
+          const target = face && name in face ? Math.min(faceMax(name), face[name] * (FACE_GAIN[name] ?? 1)) : 0;
+          const i = dict[name];
+          mesh.morphTargetInfluences[i] += (target - mesh.morphTargetInfluences[i]) * (face ? 0.7 : 0.1);
+        }
+      }
+    }
+
+    // ---------- debug: avatar arm directions on screen vs the camera's 2D arm (for measurement) ----------
+    const dbg = { err: [], n: 0 };
+    if (DEBUG) window.__isl = dbg;
+    function screenDir(a, b) {
+      const pa = wpos(a).project(camera), pb = wpos(b).project(camera);
+      const w = container.clientWidth, h = container.clientHeight;
+      return new THREE.Vector2((pb.x - pa.x) * w, (pb.y - pa.y) * h);
+    }
+    function debugCompare(av) {
+      if (!av.pose2d) return;
+      const p = av.pose2d;
+      const segs = [['12', '14', 'RightArm', 'RightForeArm'], ['14', '16', 'RightForeArm', 'RightHand'],
+                    ['11', '13', 'LeftArm', 'LeftForeArm'], ['13', '15', 'LeftForeArm', 'LeftHand']];
+      for (const [i, j, a, b] of segs) {
+        if (p[i][2] < 0.5 || p[j][2] < 0.5) continue;
+        const cam = new THREE.Vector2(p[j][0] - p[i][0], -(p[j][1] - p[i][1]));
+        if (cam.length() < 20) continue;
+        const ava = screenDir(a, b);
+        const d = Math.abs(Math.atan2(cam.x * ava.y - cam.y * ava.x, cam.x * ava.x + cam.y * ava.y));
+        dbg.err.push(THREE.MathUtils.radToDeg(d));
+        (dbg.bySeg = dbg.bySeg || {})[a] = (dbg.bySeg[a] || []).concat([Math.round(THREE.MathUtils.radToDeg(d))]);
+      }
+      // wrist position relative to the shoulder midpoint, in shoulder widths (2D)
+      if (p['11'][2] >= 0.5 && p['12'][2] >= 0.5) {
+        const pc = (i) => new THREE.Vector2(p[i][0], -p[i][1]);
+        const shP = pc('11').sub(pc('12')).length(), midP = pc('11').add(pc('12')).multiplyScalar(0.5);
+        const w = container.clientWidth, h = container.clientHeight;
+        const sc = (n) => { const q = wpos(n).project(camera); return new THREE.Vector2(q.x * w / 2, q.y * h / 2); };
+        const shA = sc('LeftArm').sub(sc('RightArm')).length(), midA = sc('LeftArm').add(sc('RightArm')).multiplyScalar(0.5);
+        for (const [i, bone] of [['15', 'LeftHand'], ['16', 'RightHand']]) {
+          if (p[i][2] < 0.5) continue;
+          const person = pc(i).sub(midP).divideScalar(shP), avatarW = sc(bone).sub(midA).divideScalar(shA);
+          (dbg.wrist = dbg.wrist || []).push(person.distanceTo(avatarW));
+        }
+      }
+      dbg.n++;
+    }
+
+    // one tracked frame (live or from a recording) -> the avatar
+    function applyFrame(av, esp) {
+      const spineQ = poseTorso(av.torso);
+      poseHead(av.head, spineQ);
+      // the gloves are worn on your own hands: in mirror mode they swap sides like everything else
+      const espOk = !!esp?.connected;
+      const gl = espOk ? (av.mirror ? esp.right_flex : esp.left_flex) : null;
+      const gr = espOk ? (av.mirror ? esp.left_flex : esp.right_flex) : null;
+      for (const [side, glove] of [['Left', gl], ['Right', gr]]) {
+        poseArm(side, av.arms[side]);
+        poseHand(side, av.hands[side], glove);
+      }
+      setFace(av.face);
+    }
+
+    // The camera gives ~30 poses a second, the screen shows 60: without this the avatar stands still between
+    // poses and then jumps. Each new pose is reached over one pose interval (adds one frame of delay, ~33 ms).
+    const smooth = { from: null, to: null, start: 0, dur: 33, last: 0 };
+    const allBones = () => Object.values(bones);
+    function showFrame(av, esp) {
+      const now = performance.now();
+      if (smooth.last) smooth.dur = THREE.MathUtils.clamp(0.8 * smooth.dur + 0.2 * (now - smooth.last), 16, 120);
+      smooth.last = now;
+      const from = allBones().map((b) => b.quaternion.clone());   // what's on screen now
+      applyFrame(av, esp);
+      if (DEBUG) { dbg.last = av; debugCompare(av); }             // accuracy of the pose itself
+      smooth.to = allBones().map((b) => b.quaternion.clone());
+      allBones().forEach((b, k) => b.quaternion.copy(from[k]));
+      smooth.from = from;
+      smooth.start = now;
+    }
+    function stepSmooth() {
+      if (!smooth.to || !(liveMode || playing)) return;
+      const a = Math.min(1, (performance.now() - smooth.start) / smooth.dur);
+      allBones().forEach((b, k) => b.quaternion.slerpQuaternions(smooth.from[k], smooth.to[k], a));
+    }
+
+    // ---------- websocket ----------
+    let ws;
+    function connect() {
+      ws = new WebSocket(`ws://${location.host}/ws`);
+      ws.onopen = () => { dot('wsDot', 'ok'); document.getElementById('wsText').textContent = 'connected'; };
+      ws.onclose = () => {
+        dot('wsDot'); document.getElementById('wsText').textContent = 'disconnected, retrying';
+        setTimeout(connect, 1500);
+        setTimeout(() => { document.getElementById('cvStream').src = '/video_feed?' + Date.now(); }, 1500);
+      };
+      ws.onmessage = (ev) => {
+        const data = JSON.parse(ev.data);
+        const espOk = !!data.esp32?.connected;
+        const port = data.esp32?.port;
+        dot('espDot', espOk ? 'ok' : (port ? 'part' : ''));
+        document.getElementById('espText').textContent = espOk ? `connected on ${port.replace('/dev/', '')} (fingers from gloves)`
+          : port ? 'connected, no finger data (calibrating?): fingers relaxed' : 'not plugged in: fingers stay relaxed';
+        const av = data.avatar;
+        if (data.camera_ok === false) statusEl.textContent = 'Camera could not be opened: allow camera access and restart the server';
+        if (!av) return;
+        mirror = av.mirror;
+        document.getElementById('mirrorBtn').textContent = 'Mirror: ' + (mirror ? 'on' : 'off');
+        document.getElementById('mirrorBtn').classList.toggle('on', mirror);
+        dot('sArmL', av.arms.Left ? (av.arms.Left.fore ? 'ok' : 'part') : '');
+        dot('sArmR', av.arms.Right ? (av.arms.Right.fore ? 'ok' : 'part') : '');
+        dot('sHandL', av.hands.Left ? 'ok' : '');
+        dot('sHandR', av.hands.Right ? 'ok' : '');
+        dot('sHips', av.torso.hips ? 'ok' : (av.torso.shoulders ? 'part' : ''));
+        dot('sFace', av.face ? 'ok' : '');
+        document.getElementById('rates').textContent = `camera ${data.fps.camera} fps, tracking ${data.fps.tracked} fps`;
+        updateRecording(data.recording);
+        if (!liveMode || playing || !rest.Left) return;
+        showFrame(av, data.esp32);
+      };
+    }
+    connect();
+
+    // ---------- topics: record, explain (play back), review ----------
+    const REVIEW = new URLSearchParams(location.search).has('review');
+    let topics = [], playing = null;
+    const $ = (id) => document.getElementById(id);
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    async function loadTopics() {
+      topics = await (await fetch('/api/topics')).json();
+      const keepR = $('recTopic').value, keepP = $('playTopic').value;
+      $('recTopic').innerHTML = topics.map((t) => `<option value="${t.id}">${esc(t.title)}</option>`).join('');
+      // students get a topic only when a qualified signer's take passed the quality check and wasn't rejected
+      const opts = [];
+      for (const t of topics) {
+        const takes = REVIEW ? t.takes : t.takes.filter((k) => k.playable);
+        if (!takes.length) continue;
+        const best = takes.find((k) => k.review.status === 'approved') || takes[0];
+        opts.push(`<option value="${t.id}|${best.take}">${esc(t.title)}${REVIEW ? ` (${takes.length} take${takes.length > 1 ? 's' : ''})` : ''}</option>`);
+        if (REVIEW) for (const k of takes) {
+          const tag = `${k.qualified_interpreter ? '' : 'practice, '}${k.quality.pass ? 'passed' : 'FAILED'} check, ${k.review.status}`;
+          opts.push(`<option value="${t.id}|${k.take}">&nbsp;&nbsp;${k.recorded} by ${esc(k.signer)} (${tag})</option>`);
+        }
+      }
+      $('playTopic').innerHTML = opts.length ? opts.join('') : '<option value="">No recorded explanations yet</option>';
+      if (keepR) $('recTopic').value = keepR;
+      if (keepP && [...$('playTopic').options].some((o) => o.value === keepP)) $('playTopic').value = keepP;
+    }
+    loadTopics();
+
+    function takeMeta(value) {
+      const [topic, take] = value.split('|');
+      const t = topics.find((x) => x.id === topic);
+      return { topic: t, take: t?.takes.find((k) => k.take === take) };
+    }
+
+    function updateRecording(r) {
+      const on = !!r;
+      $('recBtn').textContent = on ? `Stop (${r.seconds.toFixed(0)} s, ${r.frames} frames)` : 'Record';
+      $('recBtn').classList.toggle('on', on);
+      for (const id of ['recTopic', 'recSigner', 'recInterp']) $(id).disabled = on;
+    }
+
+    $('recBtn').onclick = async () => {
+      if ($('recBtn').classList.contains('on')) {
+        $('recInfo').textContent = 'Saving and checking...';
+        const res = await fetch('/api/record/stop', { method: 'POST' });
+        const m = await res.json();
+        if (!res.ok) { $('recInfo').textContent = m.detail; return; }
+        const q = m.quality;
+        $('recInfo').innerHTML = `Saved ${esc(m.topic)} (${m.duration_s} s, ${q.fps} fps): ` +
+          (q.pass ? '<span class="pass">quality check passed</span>' : `<span class="fail">quality check FAILED: ${esc(q.problems.join('; '))}. Record again.</span>`) +
+          (q.warnings.length ? ` <span class="muted">(${esc(q.warnings.join('; '))})</span>` : '') +
+          (m.qualified_interpreter ? ' Draft until an ISL interpreter approves it.' : ' Practice take: not shown to students.');
+        loadTopics();
+      } else {
+        const body = { topic: $('recTopic').value, signer: $('recSigner').value, interpreter: $('recInterp').checked };
+        const res = await fetch('/api/record/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const m = await res.json();
+        $('recInfo').textContent = res.ok ? 'Recording... (mirror is off while recording)' : m.detail;
+      }
+    };
+
+    async function playTake(value) {
+      const { topic, take } = takeMeta(value);
+      if (!take) return;
+      const frames = await (await fetch(`/api/take/${topic.id}/${take.take}`)).json();
+      stopPlayback();
+      Object.values(actions).forEach((a) => a.stop());
+      const status = take.review.status === 'approved'
+        ? `Approved by ${esc(take.review.reviewer)} (${take.review.date})`
+        : '<b>Draft</b>: not yet approved by an ISL interpreter';
+      let html = `<b>${esc(topic.title)}</b>, signed by ${esc(take.signer)}. ${status}.`;
+      if (REVIEW) html += `<div id="reviewBox" class="row" style="margin-top:4px">
+          <input id="revName" type="text" placeholder="Interpreter's name" size="14" />
+          <button data-s="approved">Approve</button><button data-s="rejected">Reject</button><button data-s="draft">Back to draft</button></div>`;
+      $('playInfo').innerHTML = html;
+      $('playInfo').style.display = 'block';
+      $('stopPlayBtn').style.display = '';
+      if (REVIEW) $('reviewBox').querySelectorAll('button').forEach((b) => b.onclick = async () => {
+        const res = await fetch(`/api/review/${topic.id}/${take.take}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: b.dataset.s, reviewer: $('revName').value }) });
+        if (res.ok) { await loadTopics(); $('playInfo').insertAdjacentHTML('beforeend', ` <span class="pass">Saved: ${b.dataset.s}.</span>`); }
+      });
+      const t0 = performance.now(), start = frames[0].t;
+      let i = 0, shown = -1;
+      playing = { stop: false };
+      const me = playing;
+      (function step() {
+        if (me.stop) return;
+        const now = (performance.now() - t0) / 1000 + start;
+        let next = i;
+        while (next < frames.length - 1 && frames[next + 1].t <= now) next++;
+        if (next !== shown) { shown = next; showFrame(frames[next].avatar, frames[next].esp32); }
+        i = next;
+        if (i >= frames.length - 1) { stopPlayback(); return; }
+        requestAnimationFrame(step);
+      })();
+    }
+    function stopPlayback() {
+      if (playing) playing.stop = true;
+      playing = null;
+      $('stopPlayBtn').style.display = 'none';
+    }
+    $('playBtn').onclick = () => { if ($('playTopic').value) playTake($('playTopic').value); };
+    $('stopPlayBtn').onclick = () => { stopPlayback(); $('playInfo').style.display = 'none'; };
+
+    function setLive(on) {
+      liveMode = on;
+      document.getElementById('liveBtn').classList.toggle('on', on);
+      smooth.to = null; smooth.last = 0;
+      if (on) { Object.values(actions).forEach((a) => a.stop()); Object.keys(bones).forEach((n) => bones[n].quaternion.copy(restQ[n])); }
+    }
+    document.getElementById('liveBtn').onclick = () => { stopPlayback(); $('playInfo').style.display = 'none'; setLive(true); };
+    document.getElementById('mirrorBtn').onclick = () => { if (ws?.readyState === 1) ws.send(JSON.stringify({ mirror: !mirror })); };
+    document.getElementById('neutralBtn').onclick = () => {
+      neutral = { head: latestHeadQ.clone(), torso: latestTorsoQ.clone() };
+      statusEl.textContent = 'Neutral set: the avatar now treats this as sitting straight and looking ahead';
+    };
+
+    if (DEBUG) Object.assign(dbg, { setFaceGain: (g) => { FACE_GAIN = g; }, poseArm, poseHand, setLive, applyFrame, setFace, V3, bones, camera, scene, morphMeshes, renderer });
+
+    const clock = new THREE.Clock();
+    (function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      if (mixer && !liveMode) mixer.update(dt);
+      stepSmooth();
+      renderer.render(scene, camera);
+    })();
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+  </script>
+</body>
+</html>

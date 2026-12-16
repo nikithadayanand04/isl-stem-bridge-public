@@ -1,0 +1,1856 @@
+{
+ "file": "/Users/nikitha/Desktop/ISL-STEM-Bridge/ISL_Educator/original_backup/avatar_source.blend",
+ "blender": "4.5.4 LTS",
+ "render_engine": "BLENDER_EEVEE_NEXT",
+ "scenes": [
+  "Scene"
+ ],
+ "objects": [
+  {
+   "name": "Interpreter",
+   "type": "MESH",
+   "parent": "InterpreterRig",
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature"
+    ]
+   ],
+   "hidden": false,
+   "verts": 13380,
+   "faces": 13378,
+   "quads": 13378,
+   "materials": [
+    "Interpreter.body"
+   ],
+   "shape_keys": [
+    "Basis",
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight",
+    "mouthClose",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthFunnel",
+    "mouthLeft",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthPucker",
+    "mouthRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "tongueOut"
+   ],
+   "vertex_groups": 205,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "dims": [
+    0.43,
+    0.273,
+    1.53
+   ]
+  },
+  {
+   "name": "Interpreter.eyebrow010",
+   "type": "MESH",
+   "parent": "InterpreterRig",
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature"
+    ]
+   ],
+   "hidden": false,
+   "verts": 124,
+   "faces": 96,
+   "quads": 96,
+   "materials": [
+    "Interpreter.eyebrow010"
+   ],
+   "shape_keys": [
+    "Basis",
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "jawOpen",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "noseSneerLeft",
+    "noseSneerRight"
+   ],
+   "vertex_groups": 1,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "dims": [
+    0.104,
+    0.028,
+    0.011
+   ]
+  },
+  {
+   "name": "Interpreter.eyelashes02",
+   "type": "MESH",
+   "parent": "InterpreterRig",
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature"
+    ]
+   ],
+   "hidden": false,
+   "verts": 250,
+   "faces": 184,
+   "quads": 184,
+   "materials": [
+    "Interpreter.eyelashes02"
+   ],
+   "shape_keys": [
+    "Basis",
+    "browDownLeft",
+    "browDownRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "noseSneerLeft",
+    "noseSneerRight"
+   ],
+   "vertex_groups": 1,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "dims": [
+    0.104,
+    0.012,
+    0.016
+   ]
+  },
+  {
+   "name": "Interpreter.high-poly",
+   "type": "MESH",
+   "parent": "InterpreterRig",
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature"
+    ]
+   ],
+   "hidden": false,
+   "verts": 1064,
+   "faces": 1020,
+   "quads": 1020,
+   "materials": [
+    "Interpreter.high-poly"
+   ],
+   "shape_keys": [
+    "Basis",
+    "eyeLookDownLeft",
+    "eyeLookDownRight",
+    "eyeLookInLeft",
+    "eyeLookInRight",
+    "eyeLookOutLeft",
+    "eyeLookOutRight",
+    "eyeLookUpLeft",
+    "eyeLookUpRight"
+   ],
+   "vertex_groups": 1,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "dims": [
+    0.086,
+    0.025,
+    0.03
+   ]
+  },
+  {
+   "name": "Interpreter.joepal_crude_t-shirt_female",
+   "type": "MESH",
+   "parent": "InterpreterRig",
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature"
+    ]
+   ],
+   "hidden": false,
+   "verts": 1095,
+   "faces": 1034,
+   "quads": 1034,
+   "materials": [
+    "Interpreter.joepal_crude_t-shirt_female"
+   ],
+   "shape_keys": [
+    "Basis"
+   ],
+   "vertex_groups": 13,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "dims": [
+    0.416,
+    0.238,
+    0.46
+   ]
+  },
+  {
+   "name": "Interpreter.ponytail01",
+   "type": "MESH",
+   "parent": "InterpreterRig",
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature"
+    ]
+   ],
+   "hidden": false,
+   "verts": 3718,
+   "faces": 2676,
+   "quads": 2676,
+   "materials": [
+    "Interpreter.ponytail01"
+   ],
+   "shape_keys": [
+    "Basis",
+    "browDownLeft",
+    "browDownRight",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "mouthClose",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthLeft",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthPucker",
+    "mouthRight",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "noseSneerLeft",
+    "noseSneerRight"
+   ],
+   "vertex_groups": 6,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "dims": [
+    0.146,
+    0.237,
+    0.347
+   ]
+  },
+  {
+   "name": "Interpreter.teeth_base",
+   "type": "MESH",
+   "parent": "InterpreterRig",
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature"
+    ]
+   ],
+   "hidden": false,
+   "verts": 3868,
+   "faces": 3560,
+   "quads": 3560,
+   "materials": [
+    "Interpreter.teeth_base"
+   ],
+   "shape_keys": [
+    "Basis",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight"
+   ],
+   "vertex_groups": 1,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "dims": [
+    0.057,
+    0.067,
+    0.045
+   ]
+  },
+  {
+   "name": "Interpreter.toigo_wool_pants",
+   "type": "MESH",
+   "parent": "InterpreterRig",
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature"
+    ]
+   ],
+   "hidden": false,
+   "verts": 1372,
+   "faces": 1337,
+   "quads": 1337,
+   "materials": [
+    "Interpreter.toigo_wool_pants"
+   ],
+   "shape_keys": [
+    "Basis"
+   ],
+   "vertex_groups": 8,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "dims": [
+    0.417,
+    0.247,
+    0.872
+   ]
+  },
+  {
+   "name": "Interpreter.tongue01",
+   "type": "MESH",
+   "parent": "InterpreterRig",
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature"
+    ]
+   ],
+   "hidden": false,
+   "verts": 226,
+   "faces": 224,
+   "quads": 224,
+   "materials": [
+    "Interpreter.tongue01"
+   ],
+   "shape_keys": [
+    "Basis",
+    "jawForward",
+    "jawLeft",
+    "jawOpen",
+    "jawRight",
+    "tongueOut"
+   ],
+   "vertex_groups": 1,
+   "uv_layers": [
+    "UVMap"
+   ],
+   "dims": [
+    0.042,
+    0.066,
+    0.025
+   ]
+  },
+  {
+   "name": "InterpreterRig",
+   "type": "ARMATURE",
+   "parent": null,
+   "modifiers": [],
+   "hidden": false,
+   "bones": 52,
+   "bone_names": [
+    "mixamorig:Hips",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftFoot",
+    "mixamorig:LeftToeBase",
+    "mixamorig:RightUpLeg",
+    "mixamorig:RightLeg",
+    "mixamorig:RightFoot",
+    "mixamorig:RightToeBase",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2",
+    "mixamorig:LeftShoulder",
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand",
+    "mixamorig:LeftHandIndex1",
+    "mixamorig:LeftHandIndex2",
+    "mixamorig:LeftHandIndex3",
+    "mixamorig:LeftHandMiddle1",
+    "mixamorig:LeftHandMiddle2",
+    "mixamorig:LeftHandMiddle3",
+    "mixamorig:LeftHandPinky1",
+    "mixamorig:LeftHandPinky2",
+    "mixamorig:LeftHandPinky3",
+    "mixamorig:LeftHandRing1",
+    "mixamorig:LeftHandRing2",
+    "mixamorig:LeftHandRing3",
+    "mixamorig:LeftHandThumb1",
+    "mixamorig:LeftHandThumb2",
+    "mixamorig:LeftHandThumb3",
+    "mixamorig:Neck",
+    "mixamorig:Head",
+    "mixamorig:RightShoulder",
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm",
+    "mixamorig:RightHand",
+    "mixamorig:RightHandIndex1",
+    "mixamorig:RightHandIndex2",
+    "mixamorig:RightHandIndex3",
+    "mixamorig:RightHandMiddle1",
+    "mixamorig:RightHandMiddle2",
+    "mixamorig:RightHandMiddle3",
+    "mixamorig:RightHandPinky1",
+    "mixamorig:RightHandPinky2",
+    "mixamorig:RightHandPinky3",
+    "mixamorig:RightHandRing1",
+    "mixamorig:RightHandRing2",
+    "mixamorig:RightHandRing3",
+    "mixamorig:RightHandThumb1",
+    "mixamorig:RightHandThumb2",
+    "mixamorig:RightHandThumb3"
+   ],
+   "constraints": 0,
+   "ik": []
+  }
+ ],
+ "materials": {
+  "Interpreter.body": {
+   "nodes": [
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeTexImage",
+    "ShaderNodeTexImage"
+   ],
+   "principled": {
+    "roughness": 0.5,
+    "subsurface_weight": 0.0,
+    "base_color_linked": true
+   }
+  },
+  "Interpreter.eyebrow010": {
+   "nodes": [
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeTexImage",
+    "ShaderNodeTexImage"
+   ],
+   "principled": {
+    "roughness": 0.5,
+    "subsurface_weight": 0.0,
+    "base_color_linked": true
+   }
+  },
+  "Interpreter.eyelashes02": {
+   "nodes": [
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeTexImage",
+    "ShaderNodeTexImage"
+   ],
+   "principled": {
+    "roughness": 0.5,
+    "subsurface_weight": 0.0,
+    "base_color_linked": true
+   }
+  },
+  "Interpreter.high-poly": {
+   "nodes": [
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeTexImage",
+    "ShaderNodeTexImage"
+   ],
+   "principled": {
+    "roughness": 0.699999988079071,
+    "subsurface_weight": 0.0,
+    "base_color_linked": true
+   }
+  },
+  "Interpreter.joepal_crude_t-shirt_female": {
+   "nodes": [
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeTexImage",
+    "ShaderNodeTexImage"
+   ],
+   "principled": {
+    "roughness": 0.8999999761581421,
+    "subsurface_weight": 0.0,
+    "base_color_linked": false
+   }
+  },
+  "Interpreter.ponytail01": {
+   "nodes": [
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeTexImage",
+    "ShaderNodeTexImage"
+   ],
+   "principled": {
+    "roughness": 0.699999988079071,
+    "subsurface_weight": 0.0,
+    "base_color_linked": true
+   }
+  },
+  "Interpreter.teeth_base": {
+   "nodes": [
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeTexImage",
+    "ShaderNodeTexImage"
+   ],
+   "principled": {
+    "roughness": 0.20000000298023224,
+    "subsurface_weight": 0.0,
+    "base_color_linked": true
+   }
+  },
+  "Interpreter.toigo_wool_pants": {
+   "nodes": [
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeTexImage",
+    "ShaderNodeTexImage"
+   ],
+   "principled": {
+    "roughness": 0.8999999761581421,
+    "subsurface_weight": 0.0,
+    "base_color_linked": false
+   }
+  },
+  "Interpreter.tongue01": {
+   "nodes": [
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeTexImage",
+    "ShaderNodeTexImage"
+   ],
+   "principled": {
+    "roughness": 0.8039000034332275,
+    "subsurface_weight": 0.0,
+    "base_color_linked": true
+   }
+  }
+ },
+ "actions": [
+  {
+   "name": "breathe",
+   "frames": [
+    1.0,
+    251.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "breathe__Interpreter",
+   "frames": [
+    1.0,
+    251.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "breathe__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    251.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "breathe__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    251.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "breathe__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    251.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "breathe__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    251.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "breathe__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    251.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "breathe__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    251.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "carbon_dioxide_sign_2",
+   "frames": [
+    1.0,
+    136.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "carbon_dioxide_sign_2__Interpreter",
+   "frames": [
+    1.0,
+    136.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "carbon_dioxide_sign_2__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    136.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "carbon_dioxide_sign_2__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    136.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "carbon_dioxide_sign_2__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    136.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "carbon_dioxide_sign_2__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    136.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "carbon_dioxide_sign_2__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    136.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "carbon_dioxide_sign_2__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    136.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "computer",
+   "frames": [
+    1.0,
+    222.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "computer__Interpreter",
+   "frames": [
+    1.0,
+    222.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "computer__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    222.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "computer__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    222.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "computer__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    222.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "computer__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    222.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "computer__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    222.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "computer__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    222.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "electricity",
+   "frames": [
+    1.0,
+    196.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "electricity__Interpreter",
+   "frames": [
+    1.0,
+    196.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "electricity__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    196.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "electricity__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    196.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "electricity__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    196.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "electricity__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    196.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "electricity__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    196.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "electricity__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    196.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "energy",
+   "frames": [
+    1.0,
+    201.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "energy__Interpreter",
+   "frames": [
+    1.0,
+    201.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "energy__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    201.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "energy__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    201.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "energy__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    201.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "energy__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    201.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "energy__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    201.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "energy__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    201.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "food",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "food__Interpreter",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "food__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "food__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "food__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "food__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "food__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "food__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "grow_plants",
+   "frames": [
+    1.0,
+    237.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "grow_plants__Interpreter",
+   "frames": [
+    1.0,
+    237.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "grow_plants__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    237.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "grow_plants__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    237.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "grow_plants__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    237.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "grow_plants__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    237.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "grow_plants__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    237.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "grow_plants__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    237.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "idle",
+   "frames": [
+    1.0,
+    50.0
+   ],
+   "fcurves": 208
+  },
+  {
+   "name": "leaf",
+   "frames": [
+    1.0,
+    208.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "leaf__Interpreter",
+   "frames": [
+    1.0,
+    208.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "leaf__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    208.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "leaf__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    208.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "leaf__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    208.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "leaf__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    208.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "leaf__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    208.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "leaf__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    208.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "magnet",
+   "frames": [
+    1.0,
+    299.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "magnet__Interpreter",
+   "frames": [
+    1.0,
+    299.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "magnet__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    299.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "magnet__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    299.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "magnet__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    299.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "magnet__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    299.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "magnet__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    299.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "magnet__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    299.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "magnet_sign_2",
+   "frames": [
+    1.0,
+    165.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "magnet_sign_2__Interpreter",
+   "frames": [
+    1.0,
+    165.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "magnet_sign_2__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    165.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "magnet_sign_2__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    165.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "magnet_sign_2__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    165.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "magnet_sign_2__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    165.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "magnet_sign_2__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    165.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "magnet_sign_2__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    165.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "make",
+   "frames": [
+    1.0,
+    232.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "make__Interpreter",
+   "frames": [
+    1.0,
+    232.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "make__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    232.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "make__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    232.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "make__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    232.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "make__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    232.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "make__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    232.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "make__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    232.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "oxygen_sign_2",
+   "frames": [
+    1.0,
+    100.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "oxygen_sign_2__Interpreter",
+   "frames": [
+    1.0,
+    100.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "oxygen_sign_2__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    100.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "oxygen_sign_2__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    100.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "oxygen_sign_2__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    100.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "oxygen_sign_2__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    100.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "oxygen_sign_2__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    100.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "oxygen_sign_2__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    100.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "photosynthesis",
+   "frames": [
+    1.0,
+    814.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "photosynthesis__Interpreter",
+   "frames": [
+    1.0,
+    814.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "photosynthesis__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    814.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "photosynthesis__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    814.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "photosynthesis__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    814.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "photosynthesis__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    814.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "photosynthesis__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    814.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "photosynthesis__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    814.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "photosynthesis_process",
+   "frames": [
+    1.0,
+    711.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "photosynthesis_process__Interpreter",
+   "frames": [
+    1.0,
+    711.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "photosynthesis_process__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    711.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "photosynthesis_process__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    711.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "photosynthesis_process__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    711.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "photosynthesis_process__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    711.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "photosynthesis_process__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    711.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "photosynthesis_process__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    711.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "soil",
+   "frames": [
+    1.0,
+    318.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "soil__Interpreter",
+   "frames": [
+    1.0,
+    318.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "soil__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    318.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "soil__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    318.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "soil__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    318.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "soil__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    318.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "soil__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    318.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "soil__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    318.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "sugar",
+   "frames": [
+    1.0,
+    227.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "sugar__Interpreter",
+   "frames": [
+    1.0,
+    227.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "sugar__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    227.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "sugar__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    227.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "sugar__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    227.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "sugar__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    227.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "sugar__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    227.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "sugar__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    227.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "sun",
+   "frames": [
+    1.0,
+    169.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "sun__Interpreter",
+   "frames": [
+    1.0,
+    169.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "sun__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    169.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "sun__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    169.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "sun__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    169.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "sun__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    169.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "sun__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    169.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "sun__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    169.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "water",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 164
+  },
+  {
+   "name": "water__Interpreter",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 51
+  },
+  {
+   "name": "water__Interpreter.eyebrow010",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "water__Interpreter.eyelashes02",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 25
+  },
+  {
+   "name": "water__Interpreter.high-poly",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 8
+  },
+  {
+   "name": "water__Interpreter.ponytail01",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 24
+  },
+  {
+   "name": "water__Interpreter.teeth_base",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 4
+  },
+  {
+   "name": "water__Interpreter.tongue01",
+   "frames": [
+    1.0,
+    193.0
+   ],
+   "fcurves": 4
+  }
+ ],
+ "images": [
+  {
+   "name": "brown_eye.png",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "CrudeFemaleTshirtDiffuse.png",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "eyebrow010.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "eyelashes02.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "Pants_wool.png",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "ponytail01_black.png",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "Render Result",
+   "size": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "teeth.png",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "tongue01_diffuse.png",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "young_lightskinned_female_diffuse.png",
+   "size": [
+    2048,
+    2048
+   ]
+  }
+ ],
+ "cameras": [],
+ "lights": [],
+ "hair_curves": [],
+ "particle_systems": [],
+ "addons": [
+  "bl_ext.blender_org.cell_fracture",
+  "bl_ext.user_default.mpfb",
+  "bl_pkg",
+  "cycles",
+  "io_anim_bvh",
+  "io_curve_svg",
+  "io_mesh_uv_layout",
+  "io_scene_fbx",
+  "io_scene_gltf2",
+  "pose_library"
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "breathe": {
+  "english": "Breathe",
+  "frames": 126,
+  "seconds": 4.2
+ },
+ "carbon_dioxide_sign_2": {
+  "english": "Carbon dioxide (Sign 2)",
+  "frames": 68,
+  "seconds": 2.27
+ },
+ "computer": {
+  "english": "Computer",
+  "frames": 111,
+  "seconds": 3.7
+ },
+ "electricity": {
+  "english": "Electricity",
+  "frames": 98,
+  "seconds": 3.27
+ },
+ "energy": {
+  "english": "Energy",
+  "frames": 101,
+  "seconds": 3.37
+ },
+ "food": {
+  "english": "Food",
+  "frames": 97,
+  "seconds": 3.23
+ },
+ "grow_plants": {
+  "english": "Grow (plants)",
+  "frames": 119,
+  "seconds": 3.97
+ },
+ "leaf": {
+  "english": "Leaf",
+  "frames": 104,
+  "seconds": 3.47
+ },
+ "magnet": {
+  "english": "Magnet",
+  "frames": 150,
+  "seconds": 5.0
+ },
+ "magnet_sign_2": {
+  "english": "Magnet (Sign 2)",
+  "frames": 83,
+  "seconds": 2.77
+ },
+ "make": {
+  "english": "Make",
+  "frames": 116,
+  "seconds": 3.87
+ },
+ "oxygen_sign_2": {
+  "english": "Oxygen (Sign 2)",
+  "frames": 50,
+  "seconds": 1.67
+ },
+ "photosynthesis": {
+  "english": "Photosynthesis",
+  "frames": 407,
+  "seconds": 13.57
+ },
+ "soil": {
+  "english": "Soil",
+  "frames": 159,
+  "seconds": 5.3
+ },
+ "sugar": {
+  "english": "Sugar",
+  "frames": 114,
+  "seconds": 3.8
+ },
+ "sun": {
+  "english": "Sun",
+  "frames": 85,
+  "seconds": 2.83
+ },
+ "water": {
+  "english": "Water",
+  "frames": 97,
+  "seconds": 3.23
+ }
+}

@@ -1,0 +1,17 @@
+photosynthesis           fail  left handshape error median
+sun                      fail  right handshape error median
+soil                     fail  left wrist error median; left handshape error median; right handshape error median
+water                    pass  
+leaf                     pass  
+carbon_dioxide_sign_2    fail  left wrist error median; left wrist error p90; left peak height error; left handshape error median; right wrist error p90; right handshape error median
+food                     fail  right wrist error median; right handshape error median
+make                     fail  left handshape error median
+sugar                    fail  left wrist error median; right handshape error median
+energy                   fail  left wrist error median; left wrist error p90; left handshape error median
+oxygen_sign_2            fail  left wrist error median; left wrist error p90; left handshape error median
+breathe                  pass  
+grow_plants              fail  left handshape error median
+magnet                   fail  left handshape error median
+magnet_sign_2            pass  
+electricity              pass  
+computer                 fail  left handshape error median; right handshape error median

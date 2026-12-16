@@ -1,0 +1,136 @@
+=== magnet
+hand-frames: 142 replaced by WiLoR, 5 filled where MediaPipe lost the hand, 1 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/magnet_wilor.json
+Thumb overlap correction: left: 13 frames corrected, deepest 6.2 mm -> 0.9 mm, largest turn 10.7 deg, left over 1.0 mm max, 0 frames still over 2 mm; right: 48 frames corrected, deepest 7.6 mm -> 5.8 mm, largest turn 12.4 deg, left over 6.7 mm max, 6 frames still over 2 mm
+Signed joint limits: 8190 of 9568 hand keys limited (2783 by more than 10 deg; flex 500, side bend 6042, twist 7778)
+Finger joint limits: no frame needed limiting.
+Baked "magnet": 125 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 57, 'right_hand': 45, 'face': 0}
+=== magnet_sign_2
+hand-frames: 137 replaced by WiLoR, 1 filled where MediaPipe lost the hand, 0 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/magnet_sign_2_wilor.json
+Thumb overlap correction: left: 28 frames corrected, deepest 7.2 mm -> 0.6 mm, largest turn 22.1 deg, left over 6.3 mm max, 1 frames still over 2 mm; right: 23 frames corrected, deepest 8.3 mm -> 0.5 mm, largest turn 22.2 deg, left over 1.0 mm max, 0 frames still over 2 mm
+Signed joint limits: 4631 of 5280 hand keys limited (2088 by more than 10 deg; flex 237, side bend 3482, twist 4290)
+Finger joint limits: no frame needed limiting.
+Baked "magnet_sign_2": 69 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 0, 'right_hand': 0, 'face': 0}
+=== electricity
+hand-frames: 30 replaced by WiLoR, 8 filled where MediaPipe lost the hand, 0 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/electricity_wilor.json
+Thumb overlap correction: left: no overlap; right: 14 frames corrected, deepest 7.0 mm -> 4.8 mm, largest turn 19.6 deg, left over 4.8 mm max, 2 frames still over 2 mm
+Signed joint limits: 5243 of 6272 hand keys limited (841 by more than 10 deg; flex 236, side bend 3788, twist 5096)
+Finger joint limits: no frame needed limiting.
+Baked "electricity": 82 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 80, 'right_hand': 46, 'face': 0}
+=== computer
+hand-frames: 101 replaced by WiLoR, 10 filled where MediaPipe lost the hand, 1 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/computer_wilor.json
+Thumb overlap correction: left: 27 frames corrected, deepest 8.5 mm -> 0.5 mm, largest turn 20.9 deg, left over 5.9 mm max, 6 frames still over 2 mm; right: 21 frames corrected, deepest 7.7 mm -> 0.5 mm, largest turn 18.4 deg, left over 4.8 mm max, 1 frames still over 2 mm
+Signed joint limits: 6151 of 7104 hand keys limited (1826 by more than 10 deg; flex 479, side bend 4663, twist 5825)
+Finger joint limits applied 6 times (bone-frames); worst: left pinky2 asked 128.2 deg, allowed 115.0 deg. The tracking was impossible there; check those frames.
+Baked "computer": 93 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 37, 'right_hand': 37, 'face': 0}
+=== photosynthesis
+hand-frames: 435 replaced by WiLoR, 7 filled where MediaPipe lost the hand, 6 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/photosynthesis_wilor.json
+Thumb overlap correction: left: 65 frames corrected, deepest 8.4 mm -> 3.9 mm, largest turn 24.5 deg, left over 7.3 mm max, 15 frames still over 2 mm; right: 98 frames corrected, deepest 9.1 mm -> 0.8 mm, largest turn 24.9 deg, left over 7.9 mm max, 16 frames still over 2 mm
+Signed joint limits: 22432 of 26048 hand keys limited (7137 by more than 10 deg; flex 1835, side bend 17368, twist 21207)
+Finger joint limits applied 4 times (bone-frames); worst: right ring3 asked 142.5 deg, allowed 90.0 deg. The tracking was impossible there; check those frames.
+Baked "photosynthesis": 326 frames at 24.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 144, 'right_hand': 60, 'face': 0}
+=== leaf
+hand-frames: 62 replaced by WiLoR, 1 filled where MediaPipe lost the hand, 1 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/leaf_wilor.json
+Thumb overlap correction: left: no overlap; right: 47 frames corrected, deepest 8.3 mm -> 0.5 mm, largest turn 23.0 deg, left over 6.6 mm max, 21 frames still over 2 mm
+Signed joint limits: 5591 of 6656 hand keys limited (998 by more than 10 deg; flex 219, side bend 4269, twist 5423)
+Finger joint limits: no frame needed limiting.
+Baked "leaf": 87 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 87, 'right_hand': 23, 'face': 0}
+=== food
+hand-frames: 36 replaced by WiLoR, 4 filled where MediaPipe lost the hand, 0 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/food_wilor.json
+Thumb overlap correction: left: no overlap; right: 51 frames corrected, deepest 7.1 mm -> 0.6 mm, largest turn 19.6 deg, left over 5.9 mm max, 3 frames still over 2 mm
+Signed joint limits: 5224 of 6176 hand keys limited (828 by more than 10 deg; flex 49, side bend 3997, twist 5017)
+Finger joint limits: no frame needed limiting.
+Baked "food": 81 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 81, 'right_hand': 41, 'face': 0}
+=== make
+hand-frames: 81 replaced by WiLoR, 15 filled where MediaPipe lost the hand, 0 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/make_wilor.json
+Thumb overlap correction: left: 41 frames corrected, deepest 7.5 mm -> 0.9 mm, largest turn 24.4 deg, left over 6.4 mm max, 14 frames still over 2 mm; right: 36 frames corrected, deepest 8.6 mm -> 7.3 mm, largest turn 23.6 deg, left over 7.3 mm max, 8 frames still over 2 mm
+Signed joint limits: 6296 of 7424 hand keys limited (1553 by more than 10 deg; flex 58, side bend 4870, twist 6046)
+Finger joint limits: no frame needed limiting.
+Baked "make": 97 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 49, 'right_hand': 49, 'face': 0}
+=== sun
+hand-frames: 35 replaced by WiLoR, 10 filled where MediaPipe lost the hand, 0 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/sun_wilor.json
+Thumb overlap correction: left: no overlap; right: 6 frames corrected, deepest 5.2 mm -> 0.8 mm, largest turn 4.0 deg, left over 0.8 mm max, 0 frames still over 2 mm
+Signed joint limits: 4593 of 5408 hand keys limited (834 by more than 10 deg; flex 296, side bend 3262, twist 4411)
+Finger joint limits: no frame needed limiting.
+Baked "sun": 71 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 70, 'right_hand': 27, 'face': 0}
+=== water
+hand-frames: 37 replaced by WiLoR, 2 filled where MediaPipe lost the hand, 0 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/water_wilor.json
+Thumb overlap correction: left: no overlap; right: 5 frames corrected, deepest 4.8 mm -> 0.9 mm, largest turn 9.5 deg, left over 1.0 mm max, 0 frames still over 2 mm
+Signed joint limits: 5178 of 6176 hand keys limited (811 by more than 10 deg; flex 80, side bend 3696, twist 5018)
+Finger joint limits: no frame needed limiting.
+Baked "water": 81 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 81, 'right_hand': 42, 'face': 0}
+=== sugar
+hand-frames: 46 replaced by WiLoR, 2 filled where MediaPipe lost the hand, 0 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/sugar_wilor.json
+Thumb overlap correction: left: no overlap; right: 45 frames corrected, deepest 8.2 mm -> 0.6 mm, largest turn 17.6 deg, left over 5.8 mm max, 6 frames still over 2 mm
+Signed joint limits: 6065 of 7264 hand keys limited (820 by more than 10 deg; flex 180, side bend 4503, twist 5902)
+Finger joint limits: no frame needed limiting.
+Baked "sugar": 95 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 95, 'right_hand': 47, 'face': 0}
+=== carbon_dioxide_sign_2
+hand-frames: 74 replaced by WiLoR, 1 filled where MediaPipe lost the hand, 39 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/carbon_dioxide_sign_2_wilor.json
+Thumb overlap correction: left: no overlap; right: 24 frames corrected, deepest 8.0 mm -> 4.1 mm, largest turn 18.2 deg, left over 4.1 mm max, 2 frames still over 2 mm
+Signed joint limits: 3945 of 4352 hand keys limited (2122 by more than 10 deg; flex 492, side bend 3183, twist 3536)
+Finger joint limits: no frame needed limiting.
+Baked "carbon_dioxide_sign_2": 57 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 0, 'right_hand': 0, 'face': 0}
+=== oxygen_sign_2
+hand-frames: 82 replaced by WiLoR, 2 filled where MediaPipe lost the hand, 0 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/oxygen_sign_2_wilor.json
+Thumb overlap correction: left: no overlap; right: 32 frames corrected, deepest 7.2 mm -> 3.5 mm, largest turn 15.5 deg, left over 4.2 mm max, 5 frames still over 2 mm
+Signed joint limits: 2819 of 3200 hand keys limited (1186 by more than 10 deg; flex 180, side bend 2252, twist 2600)
+Finger joint limits: no frame needed limiting.
+Baked "oxygen_sign_2": 42 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 0, 'right_hand': 0, 'face': 0}
+=== soil
+hand-frames: 114 replaced by WiLoR, 6 filled where MediaPipe lost the hand, 0 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/soil_wilor.json
+Thumb overlap correction: left: 11 frames corrected, deepest 5.6 mm -> 0.6 mm, largest turn 6.2 deg, left over 1.0 mm max, 0 frames still over 2 mm; right: 25 frames corrected, deepest 8.2 mm -> 5.2 mm, largest turn 20.0 deg, left over 6.6 mm max, 5 frames still over 2 mm
+Signed joint limits: 8637 of 10176 hand keys limited (2098 by more than 10 deg; flex 1266, side bend 6511, twist 8293)
+Finger joint limits: no frame needed limiting.
+Baked "soil": 133 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 81, 'right_hand': 65, 'face': 0}
+=== energy
+hand-frames: 63 replaced by WiLoR, 6 filled where MediaPipe lost the hand, 1 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/energy_wilor.json
+Thumb overlap correction: left: 22 frames corrected, deepest 6.3 mm -> 0.7 mm, largest turn 14.9 deg, left over 5.4 mm max, 4 frames still over 2 mm; right: 28 frames corrected, deepest 7.5 mm -> 7.2 mm, largest turn 21.6 deg, left over 7.2 mm max, 16 frames still over 2 mm
+Signed joint limits: 5469 of 6432 hand keys limited (1174 by more than 10 deg; flex 55, side bend 4169, twist 5229)
+Finger joint limits: no frame needed limiting.
+Baked "energy": 84 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 50, 'right_hand': 48, 'face': 0}
+=== grow_plants
+hand-frames: 109 replaced by WiLoR, 3 filled where MediaPipe lost the hand, 1 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/grow_plants_wilor.json
+Thumb overlap correction: left: 26 frames corrected, deepest 7.1 mm -> 0.6 mm, largest turn 20.0 deg, left over 4.7 mm max, 6 frames still over 2 mm; right: 45 frames corrected, deepest 6.9 mm -> 1.0 mm, largest turn 15.7 deg, left over 4.8 mm max, 11 frames still over 2 mm
+Signed joint limits: 6533 of 7584 hand keys limited (2092 by more than 10 deg; flex 55, side bend 5276, twist 6162)
+Finger joint limits: no frame needed limiting.
+Baked "grow_plants": 99 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 41, 'right_hand': 44, 'face': 0}
+=== breathe
+hand-frames: 69 replaced by WiLoR, 8 filled where MediaPipe lost the hand, 0 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/breathe_wilor.json
+Thumb overlap correction: left: no overlap; right: 18 frames corrected, deepest 7.8 mm -> 5.2 mm, largest turn 19.7 deg, left over 6.0 mm max, 12 frames still over 2 mm
+Signed joint limits: 6732 of 8032 hand keys limited (1116 by more than 10 deg; flex 876, side bend 4852, twist 6526)
+Finger joint limits: no frame needed limiting.
+Baked "breathe": 105 frames at 25.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 100, 'right_hand': 33, 'face': 0}
+=== photosynthesis_process
+hand-frames: 435 replaced by WiLoR, 6 filled where MediaPipe lost the hand, 3 kept from MediaPipe (WiLoR found none) -> pipeline/work/motion/photosynthesis_process_wilor.json
+Thumb overlap correction: left: 65 frames corrected, deepest 8.4 mm -> 0.7 mm, largest turn 24.9 deg, left over 7.7 mm max, 16 frames still over 2 mm; right: 97 frames corrected, deepest 8.6 mm -> 0.7 mm, largest turn 25.0 deg, left over 7.6 mm max, 15 frames still over 2 mm
+Signed joint limits: 19790 of 22752 hand keys limited (7057 by more than 10 deg; flex 1779, side bend 15549, twist 18536)
+Finger joint limits applied 2 times (bone-frames); worst: right pinky3 asked 116.8 deg, allowed 90.0 deg. The tracking was impossible there; check those frames.
+Baked "photosynthesis_process": 285 frames at 24.00 fps, 141 face shape keys. Untracked frames left unkeyed: {'left_hand': 107, 'right_hand': 19, 'face': 0}
+idle                     keys     64 clamped    52 >1deg    16 >10deg    0 (flex 0, spread 36, twist 52) max change 5.26 deg
+saved /Users/nikitha/Desktop/ISL-STEM-Bridge/isl_avatar/avatar/avatar_v3.blend
+magnet                   largest step   30.2 ->  21.4 deg/frame; re-clamped 5561 keys (max change 0.04 deg)
+magnet_sign_2            largest step   17.3 ->   7.5 deg/frame; re-clamped 3001 keys (max change 0.0 deg)
+electricity              largest step   26.0 ->  20.6 deg/frame; re-clamped 3540 keys (max change 0.02 deg)
+computer                 largest step   93.0 ->  77.3 deg/frame; re-clamped 4054 keys (max change 0.4 deg)
+photosynthesis           largest step   78.0 ->  27.2 deg/frame; re-clamped 15959 keys (max change 0.22 deg)
+leaf                     largest step   21.9 ->  17.8 deg/frame; re-clamped 4023 keys (max change 0.12 deg)
+food                     largest step   25.8 ->  19.1 deg/frame; re-clamped 3671 keys (max change 0.09 deg)
+make                     largest step   44.0 ->  23.8 deg/frame; re-clamped 4406 keys (max change 0.15 deg)
+sun                      largest step   23.2 ->  16.9 deg/frame; re-clamped 3090 keys (max change 0.32 deg)
+water                    largest step   33.9 ->  22.2 deg/frame; re-clamped 3541 keys (max change 0.07 deg)
+sugar                    largest step   26.0 ->  21.6 deg/frame; re-clamped 4309 keys (max change 0.07 deg)
+carbon_dioxide_sign_2    largest step   35.4 ->  22.0 deg/frame; re-clamped 2710 keys (max change 0.58 deg)
+oxygen_sign_2            largest step   22.7 ->  10.8 deg/frame; re-clamped 1868 keys (max change 0.01 deg)
+soil                     largest step   44.6 ->  24.4 deg/frame; re-clamped 5932 keys (max change 4.19 deg)
+energy                   largest step   30.6 ->  19.2 deg/frame; re-clamped 3701 keys (max change 0.21 deg)
+grow_plants              largest step   27.6 ->  21.2 deg/frame; re-clamped 4693 keys (max change 0.04 deg)
+breathe                  largest step   39.9 ->  22.8 deg/frame; re-clamped 4568 keys (max change 0.66 deg)
+photosynthesis_process   largest step   56.4 ->  24.4 deg/frame; re-clamped 13949 keys (max change 0.23 deg)
+saved avatar_v3.blend
+re-roll check (4064 bone-frames): bone tips moved at most 0.000 mm
+re-rolled 32 bones; axes written to hinge_axes_rolled.json
+constraints: 32 limit, 8 DIP coupling (muted)
+constraint effect on 52192 bone-frames: median 0.00 deg, p99 6.89, max 8.54; over 2 deg: 4086
+saved avatar_v3.blend
+exported /Users/nikitha/Desktop/ISL-STEM-Bridge/isl_avatar/avatar/avatar_v3.glb (32 constraints muted for export)
+wrote reports/motion/after.json

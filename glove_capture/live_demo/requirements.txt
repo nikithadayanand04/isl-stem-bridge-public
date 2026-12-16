@@ -1,0 +1,6 @@
+# Live demo server (install into the project env: isl_avatar/.venv/bin/pip install -r glove_capture/live_demo/requirements.txt)
+fastapi==0.115.6
+uvicorn==0.34.0
+websockets==14.1
+pyserial==3.5
+# already in isl_avatar/requirements.txt: mediapipe==0.10.14 (needs mp.solutions.holistic), opencv, numpy
