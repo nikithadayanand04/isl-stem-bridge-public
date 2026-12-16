@@ -1,0 +1,125 @@
+/* Look of the page (17 Dec 2026, from the team's mock-up): light page, white top bar, teal title band
+   with breadcrumb, white rounded cards with soft shadows, teal pills. Loaded after player.css and
+   scenes.css; only appearance changes here, never behaviour. Always light (the mock-up has no dark mode). */
+
+:root, :root:root {
+  --bg: #eef3f2;
+  --panel: #ffffff;
+  --ink: #12302d;
+  --quiet: #557370;
+  --line: #d9e6e3;
+  --accent: #0f5c57;
+  --accent-ink: #ffffff;
+  --soft: #dcefeb;
+  --good: #1b7a55;
+  --good-bg: #e2f4ec;
+  --gap: #8a4b14;
+  --gap-bg: #fdf0e1;
+  --stage: #e6ecea;
+  --radius: 22px;
+  --shadow: 0 10px 30px rgba(15, 60, 56, .10), 0 2px 6px rgba(15, 60, 56, .06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:root {
+    --bg: #eef3f2; --panel: #ffffff; --ink: #12302d; --quiet: #557370; --line: #d9e6e3;
+    --accent: #0f5c57; --accent-ink: #ffffff; --soft: #dcefeb; --good: #1b7a55; --good-bg: #e2f4ec;
+    --gap: #8a4b14; --gap-bg: #fdf0e1; --stage: #e6ecea;
+  }
+}
+body { background: var(--bg); color: var(--ink); }
+
+/* ---------- top bar ---------- */
+.appbar { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 9; }
+.appbar-inner { max-width: 1320px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 20px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; color: var(--ink); white-space: nowrap; }
+.brand svg { width: 34px; height: 34px; color: var(--accent); }
+.appbar .tabs { margin-left: auto; background: none; border: 0; padding: 0; gap: 6px; }
+.appbar .tabs a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px;
+  color: var(--ink); font-weight: 700; font-size: 16px;
+}
+.appbar .tabs a svg { width: 20px; height: 20px; }
+.appbar .tabs a:hover { background: var(--soft); }
+.appbar .tabs a[aria-current="page"] { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(15, 92, 87, .3); }
+
+/* ---------- teal title band ---------- */
+.hero {
+  background: linear-gradient(180deg, #0f4b48 0%, #155e59 55%, #2b7a72 100%);
+  color: #fff; padding: 14px 0 16px;
+}
+.hero-inner { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+.crumbs { margin: 0 0 8px; font-size: 15px; color: #cfe6e2; display: flex; gap: 8px; }
+.crumbs span:last-child { color: #fff; }
+.hero-title { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.hero-icon { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: rgba(255, 255, 255, .12); }
+.hero-icon svg { width: 30px; height: 30px; color: #9fe3c9; }
+.hero h1 { font-size: 30px; color: #fff; }
+.hero .draft-badge { background: #fff2d6; color: #7a4f00; }
+.subject-pill {
+  margin-left: auto; padding: 7px 16px; border-radius: 999px; font-weight: 700; font-size: 15px;
+  border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .08);
+}
+.hero .chapters { max-width: none; padding: 14px 0 0; }
+.hero .chapters button { background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .22); }
+.hero .chapters button:hover { border-color: #fff; }
+.hero .chapters button i { background: rgba(255, 255, 255, .18); color: #fff; }
+.hero .chapters button.done i { background: #3fbf8a; color: #fff; }
+.hero .chapters button[aria-current="step"] { background: #fff; color: var(--accent); border-color: #fff; }
+.hero .chapters button[aria-current="step"] i { background: var(--accent); color: #fff; }
+
+/* ---------- cards ---------- */
+.lesson-page { max-width: 1320px; padding: 18px 24px 32px; }
+.stage-row { gap: 20px; }
+.stage { border-radius: var(--radius); box-shadow: var(--shadow); background: #fff; border: 4px solid #fff; }
+.picture, .sheet { border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.video-mode #sign-frame { background: #0f2b29; padding-bottom: 50px; }
+.video-mode #sign-video { border-radius: 18px 18px 0 0; }
+.video-mode #sign-frame .cue { bottom: 11px; background: rgba(255, 255, 255, .14); color: #fff; }
+.frame.on { box-shadow: 0 0 0 4px #f4b400, var(--shadow); }
+.gloss span { background: var(--accent); }
+.video-mode .gloss { bottom: 11px; }
+.bigplay { background: var(--accent); }
+
+/* ---------- controls bar ---------- */
+.controls-bar { margin-top: 18px; padding: 12px 14px; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.transport button { border-radius: 999px; background: var(--soft); color: var(--accent); min-width: 48px; }
+.transport .play { background: var(--accent); color: #fff; padding: 8px 26px; }
+.transport .secondary { background: #fff; color: var(--accent); border: 2px solid var(--soft); }
+.seg { border: 0; background: var(--soft); border-radius: 999px; padding: 3px; }
+.seg button { border-radius: 999px; min-height: 36px; padding: 0 14px; color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+/* checkboxes as switches */
+.switch { gap: 10px; cursor: pointer; }
+.switch input {
+  appearance: none; -webkit-appearance: none; margin: 0; width: 46px; height: 26px; border-radius: 999px;
+  background: #cfdcd9; position: relative; cursor: pointer; transition: background .2s; flex: none;
+}
+.switch input::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s;
+}
+.switch input:checked { background: #1f8a6a; }
+.switch input:checked::after { transform: translateX(20px); }
+.switch input:focus-visible { outline: 3px solid #f4b400; outline-offset: 2px; }
+
+/* ---------- lesson text ---------- */
+.lesson { margin-top: 18px; padding: 16px 20px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.lesson-part { color: var(--accent); }
+.isl-status.available { color: #165f45; }
+
+@media (max-width: 860px) {
+  .appbar-inner { flex-wrap: wrap; padding: 10px 16px; }
+  .appbar .tabs { margin-left: 0; overflow-x: auto; }
+  .appbar .tabs a { padding: 8px 12px; font-size: 15px; }
+  .hero-inner { padding: 0 16px; }
+  .hero h1 { font-size: 22px; }
+  .subject-pill { display: none; }
+  .lesson-page { padding: 14px 16px 24px; }
+}
+
+/* Sign buttons and word cards in teal (were purple in scenes.css) */
+.concept-sign, .word-card button { background: var(--accent); border-radius: 999px; }
+.word-card { border-radius: 16px; }
+.word-card.signed { border-color: #7cc3b4; }

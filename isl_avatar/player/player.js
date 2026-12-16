@@ -23,7 +23,13 @@ const ROOT = '../';                       // registry paths are relative to the 
 // Always the current bake (the browser would otherwise keep an old copy without new signs).
 // ?avatar=v3 loads the motion-pipeline bake (anatomical finger limits, smoothing) for review;
 // the default stays avatar.glb until an interpreter has compared the two.
-const AVATAR_FILE = new URLSearchParams(location.search).get('avatar') === 'v3' ? 'avatar_v3.glb' : 'avatar.glb';
+const AVATAR_PARAM = new URLSearchParams(location.search).get('avatar');
+const AVATAR_FILE = AVATAR_PARAM === 'v3' ? 'avatar_v3.glb' : 'avatar.glb';
+// Default: Divya's signing videos (sign_videos/index.json, Gemini Omni copies of ISLRTC videos, Draft).
+// ?avatar=3d (or ?avatar=v3) plays the Blender avatar instead.
+const VIDEO_MODE = !['3d', 'v3'].includes(AVATAR_PARAM);
+let signVideos = {};                      // sign_id -> {file, seconds, copies_islrtc, status}
+const IDLE_VIDEO = 'water';               // its first frame is the signer standing still
 const AVATAR_URL = ROOT + 'avatar/' + AVATAR_FILE + '?t=' + Date.now();
 const LESSON_URL = 'lessons/photosynthesis.json';
 const IDLE_CLIP = 'idle';                 // a real signer's neutral standing pose
@@ -259,6 +265,7 @@ const bySign = new Map();       // sign_id -> registry entry
 
 // Real ISLRTC motion that passed extraction QC and retargeting. Not yet interpreter-verified = draft.
 function canPlay(id) {
+  if (VIDEO_MODE) return Boolean(id && signVideos[id]);
   const st = bySign.get(id)?.stages;
   return Boolean(id && clips.has(id) && st && st.motion_extraction_passed && st.retargeting_passed);
 }
@@ -382,7 +389,9 @@ function islStatus(s) {
   if (!REVIEW) {                         // students: only a short line when a real ISL explanation plays
     el.hidden = !(s.isl.status === 'available' && canPlay(s.isl.sign));
     el.className = 'isl-status available';
-    el.textContent = 'ISL explanation by ISLRTC (Indian Sign Language Research and Training Centre)';
+    el.textContent = VIDEO_MODE
+      ? 'ISL signing video made to copy the ISLRTC (Indian Sign Language Research and Training Centre) sign. Draft: not yet checked by an interpreter.'
+      : 'ISL explanation by ISLRTC (Indian Sign Language Research and Training Centre)';
     return;
   }
   if (s.isl.status === 'available' && canPlay(s.isl.sign)) {
@@ -503,15 +512,76 @@ async function performSign(id, token) {
   showReference(id);
   cue('signs');
   setGloss(glossFor(id));
-  play(id, { once: true });
-  const ms = ((signSeconds(id) + SIGN_FADE) * 1000) / speed() + 200;
-  const ok = await wait(ms, token);
+  let ms, ok;
+  if (VIDEO_MODE) {
+    ms = (signVideos[id].seconds * 1000) / speed() + 400;
+    playVideo(id);
+    ok = await wait(ms, token);
+  } else {
+    play(id, { once: true });
+    ms = ((signSeconds(id) + SIGN_FADE) * 1000) / speed() + 200;
+    ok = await wait(ms, token);
+  }
   setGloss('');
   cue(null);
   if (!ok) return null;
   if (view === 'lesson') render();
-  playIdle();
+  if (!VIDEO_MODE) playIdle();
   return ms;
+}
+
+// Video mode: the sign's video plays once and stops on its last frame (the signer at rest).
+function playVideo(id) {
+  const v = $('sign-video');
+  const src = signVideos[id].file;
+  if (!v.src.endsWith(src)) v.src = src;
+  v.playbackRate = speed();
+  v.currentTime = 0;
+  v.play().catch(() => {});
+}
+
+function showIdleVideo() {
+  const v = $('sign-video');
+  if (!signVideos[IDLE_VIDEO]) return;
+  v.src = signVideos[IDLE_VIDEO].file;
+  v.addEventListener('loadeddata', () => { v.currentTime = 0; }, { once: true });
+}
+
+// ---------- film tab ----------
+// Abhigna's film plays unchanged; beside it, the sign video for what is on screen plays at the same
+// moment (media/film_signs.json, one word at a time, never a sentence).
+let filmSigns = [];
+let filmCurrent = null;
+function syncFilmSign() {
+  const film = $('film-video'), sv = $('film-sign');
+  if (!$('film-signs-on').checked) return;
+  const t = film.currentTime;
+  const e = filmSigns.find((x) => t >= x.start && t < x.end + 0.3) || null;
+  if (e !== filmCurrent) {
+    filmCurrent = e;
+    $('film-word').textContent = e ? e.word : '';
+    if (e && signVideos[e.sign]) {
+      sv.src = signVideos[e.sign].file;
+      sv.currentTime = Math.max(0, t - e.start);
+    }
+  }
+  if (!e) { sv.pause(); return; }
+  if (Math.abs(sv.currentTime - (t - e.start)) > 0.35) sv.currentTime = Math.max(0, t - e.start);
+  sv.playbackRate = film.playbackRate;
+  if (film.paused) sv.pause(); else sv.play().catch(() => {});
+}
+async function setupFilm() {
+  try { filmSigns = (await (await fetch('media/film_signs.json', { cache: 'no-store' })).json()).events; } catch { filmSigns = []; }
+  if (!Object.keys(signVideos).length) {
+    try { signVideos = (await (await fetch('sign_videos/index.json', { cache: 'no-store' })).json()).signs; } catch { signVideos = {}; }
+  }
+  const film = $('film-video');
+  for (const ev of ['timeupdate', 'play', 'pause', 'seeked', 'ratechange']) film.addEventListener(ev, syncFilmSign);
+  $('film-signs-on').addEventListener('change', (e) => {
+    $('view-film').classList.toggle('no-signs', !e.target.checked);
+    if (!e.target.checked) $('film-sign').pause(); else { filmCurrent = undefined; syncFilmSign(); }
+  });
+  if (signVideos.water) $('film-sign').src = signVideos.water.file;
 }
 
 // One vocabulary sign, on request.
@@ -600,7 +670,7 @@ function stop() {
   stopNarration();
   setGloss('');
   cue(null);
-  playIdle();
+  if (VIDEO_MODE) $('sign-video').pause(); else playIdle();
 }
 
 function step(dir) {
@@ -641,13 +711,15 @@ $('speed-seg').addEventListener('click', (e) => { const b = e.target.closest('bu
 
 // ---------- tabs: Lesson / Signs / Quiz ----------
 function setView(v) {
-  if (!['lesson', 'signs', 'quiz'].includes(v)) v = 'lesson';
+  if (!['lesson', 'signs', 'quiz', 'film'].includes(v)) v = 'lesson';
   if (v !== view) stop();
   view = v;
   document.body.dataset.view = v;
   $('picture-frame').hidden = v !== 'lesson';
   $('view-signs').hidden = v !== 'signs';
   $('view-quiz').hidden = v !== 'quiz';
+  $('view-film').hidden = v !== 'film';
+  if (v !== 'film') { $('film-video').pause(); $('film-sign').pause(); }
   for (const a of document.querySelectorAll('.tabs a')) {
     if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
@@ -736,9 +808,17 @@ window.addEventListener('keydown', (e) => {
 // ---------- start ----------
 
 async function main() {
-  resize();
-  loop();
-  await loadAvatar();
+  if (VIDEO_MODE) {
+    document.body.classList.add('video-mode');
+    try { signVideos = (await (await fetch('sign_videos/index.json', { cache: 'no-store' })).json()).signs; } catch { signVideos = {}; }
+    $('draft-note').title = 'These signing videos were made with an AI video tool to copy real ISLRTC Indian Sign Language ' +
+      'recordings, one word at a time. An ISL interpreter has not yet checked them.';
+    showIdleVideo();
+  } else {
+    resize();
+    loop();
+    await loadAvatar();
+  }
   try {
     const registry = await (await fetch('registry.json', { cache: 'no-store' })).json();
     registry.signs.forEach((s) => bySign.set(s.sign_id, s));
@@ -748,6 +828,7 @@ async function main() {
     $('lesson-caption').textContent = 'Lesson data not found: run tools/check_registry.py';
     return;
   }
+  await setupFilm();
   $('lesson-title').textContent = lesson.title;
   $('lesson-note').textContent = lesson.language_rule;
   const used = lesson.sections.flatMap((s) => [s.isl?.sign, s.concept?.sign, ...(s.key_terms || []), ...(s.terms || []).map((x) => x.sign)])

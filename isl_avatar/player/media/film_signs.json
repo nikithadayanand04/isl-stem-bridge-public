@@ -1,0 +1,103 @@
+{
+ "_about": "When each sign video plays beside the photosynthesis film (same times as film/tools/add_isl_signs.py).",
+ "events": [
+  {
+   "sign": "sun",
+   "word": "Sun",
+   "start": 17.8,
+   "end": 21.83,
+   "scene": "03 The sun"
+  },
+  {
+   "sign": "energy",
+   "word": "Energy",
+   "start": 22.9,
+   "end": 26.93,
+   "scene": "03 The sun"
+  },
+  {
+   "sign": "soil",
+   "word": "Soil",
+   "start": 28.0,
+   "end": 32.03,
+   "scene": "04 The soil"
+  },
+  {
+   "sign": "water",
+   "word": "Water",
+   "start": 35.6,
+   "end": 39.63,
+   "scene": "05 Water travels up"
+  },
+  {
+   "sign": "leaf",
+   "word": "Leaf",
+   "start": 44.3,
+   "end": 48.33,
+   "scene": "06 The leaf"
+  },
+  {
+   "sign": "chlorophyll",
+   "word": "Chlorophyll",
+   "start": 52.1,
+   "end": 56.13,
+   "scene": "07 Chlorophyll"
+  },
+  {
+   "sign": "carbon_dioxide_sign_2",
+   "word": "Carbon dioxide",
+   "start": 60.5,
+   "end": 64.53,
+   "scene": "08 Carbon dioxide enters"
+  },
+  {
+   "sign": "food",
+   "word": "Food",
+   "start": 68.6,
+   "end": 72.63,
+   "scene": "09 Making food"
+  },
+  {
+   "sign": "make",
+   "word": "Make",
+   "start": 73.7,
+   "end": 77.73,
+   "scene": "09 Making food"
+  },
+  {
+   "sign": "photosynthesis",
+   "word": "Photosynthesis",
+   "start": 78.8,
+   "end": 91.66,
+   "scene": "10 How it works: diagram"
+  },
+  {
+   "sign": "oxygen_sign_2",
+   "word": "Oxygen",
+   "start": 92.7,
+   "end": 96.73,
+   "scene": "11 Oxygen is released"
+  },
+  {
+   "sign": "grow_plants",
+   "word": "Grow (plants)",
+   "start": 100.4,
+   "end": 104.43,
+   "scene": "12 The plant grows"
+  },
+  {
+   "sign": "sugar",
+   "word": "Sugar",
+   "start": 122.0,
+   "end": 126.03,
+   "scene": "14 Recap"
+  },
+  {
+   "sign": "breathe",
+   "word": "Breathe",
+   "start": 127.1,
+   "end": 131.13,
+   "scene": "14 Recap"
+  }
+ ]
+}

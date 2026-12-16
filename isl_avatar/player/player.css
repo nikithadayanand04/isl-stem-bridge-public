@@ -82,6 +82,11 @@ h1 { margin: 0; font-size: 24px; line-height: 1.25; }
 /* The canvas fills the stage but never sizes it (its drawing size would otherwise grow the row
    on every resize: a feedback loop, 20 Nov 2026). The row height comes from the picture. */
 #avatar { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* Video mode (default): Divya's signing videos instead of the 3D avatar. The backdrop matches the
+   videos' own cream background so portrait and landscape clips sit cleanly in the stage. */
+#sign-video { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: rgb(238, 232, 216); }
+.video-mode #avatar { display: none; }
+.video-mode #sign-video { display: block; }
 .overlay {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 6px; padding: 24px; text-align: center; color: var(--quiet);
@@ -226,3 +231,28 @@ body[data-view="quiz"] .controls-bar, body[data-view="quiz"] .lesson { display: 
 .qmsg.good { color: var(--good); } .qmsg.bad { color: #cc3f2b; }
 .qnext { margin-top: 10px; font-weight: 700; font-size: 16px; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 10px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
 #qsign { margin: 4px 0 0; }
+
+/* Video mode: the signing videos are 16:9; each is shown whole (never cropped, nothing drawn over it)
+   in a 16:9 box. The "watch the signs" cue and the word sit in a strip under the video.
+   Portrait clips sit centred on the same cream backdrop. */
+.video-mode .stage-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.video-mode #sign-frame { height: auto; min-height: 0; padding-bottom: 46px; }
+.video-mode #sign-video { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.video-mode #sign-frame .cue { top: auto; bottom: 9px; left: 10px; }
+.video-mode .gloss { top: auto; bottom: 9px; left: auto; right: 10px; text-align: right; }
+@media (max-width: 860px) {
+  .video-mode .stage-row { grid-template-columns: 1fr; }
+  .video-mode #sign-frame { height: auto; }
+}
+
+/* Film tab: Abhigna's photosynthesis film, a second way to learn (the lesson is unchanged). */
+body[data-view="film"] #section-nav, body[data-view="film"] .stage-row, body[data-view="film"] .controls-bar, body[data-view="film"] .lesson { display: none; }
+.film-sheet { max-height: none; }
+.film-sheet video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; }
+.film-credit { margin: 8px 0 0; font-size: 13px; color: var(--quiet); }
+.film-row { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 12px; align-items: start; margin-bottom: 8px; }
+.film-signer video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: rgb(238, 232, 216); border-radius: 12px; }
+.film-word { margin: 6px 0 0; min-height: 1.4em; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.film-sheet.no-signs .film-row { grid-template-columns: 1fr; }
+.film-sheet.no-signs .film-signer { display: none; }
+@media (max-width: 860px) { .film-row { grid-template-columns: 1fr; } }

@@ -598,16 +598,39 @@ def frozen(name, st, blur, dark):
 
 @lru_cache(None)
 def chloroplast_sprite():
+    """The diagram's leaf (17 Dec 2026: a leaf shape instead of a chloroplast oval, same box, so the
+    streams still meet its edges): pointed tip on the right (where glucose leaves), stalk on the left,
+    midrib, side veins and a few small chloroplasts inside, where the food is made."""
     S = 2
     w, h = 520, 330
     img = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.ellipse([10 * S, 10 * S, (w - 10) * S, (h - 10) * S], fill=(46, 120, 52, 235), outline=(150, 230, 140, 255), width=6 * S)
-    d.ellipse([34 * S, 34 * S, (w - 34) * S, (h - 34) * S], fill=(62, 150, 64, 235))
-    for cx, cy in [(150, 130), (250, 190), (350, 130), (200, 230), (330, 240), (420, 175), (110, 200)]:
-        for k in range(4):
-            yk = cy - 18 + k * 12
-            d.ellipse([(cx - 34) * S, (yk - 6) * S, (cx + 34) * S, (yk + 6) * S], fill=(34, 96, 40, 255), outline=(120, 200, 110, 255), width=2 * S)
+
+    def bez(p0, p1, p2, p3, n=60):
+        return [((1 - u) ** 3 * p0[0] + 3 * (1 - u) ** 2 * u * p1[0] + 3 * (1 - u) * u * u * p2[0] + u ** 3 * p3[0],
+                 (1 - u) ** 3 * p0[1] + 3 * (1 - u) ** 2 * u * p1[1] + 3 * (1 - u) * u * u * p2[1] + u ** 3 * p3[1])
+                for u in (i / n for i in range(n + 1))]
+    base, tip = (58, 168), (506, 158)
+    upper = bez(base, (95, 40), (330, -10), tip)
+    lower = bez(tip, (340, 330), (110, 300), base)
+    sc = lambda pts: [(x * S, y * S) for x, y in pts]
+    # stalk
+    d.line(sc([(8, 214), (34, 192), (base[0] + 4, base[1])]), fill=(70, 130, 50, 255), width=9 * S, joint="curve")
+    # blade: dark rim, lighter upper half
+    d.polygon(sc(upper + lower[1:]), fill=(48, 128, 52, 240), outline=(160, 232, 140, 255), width=5 * S)
+    mid = [(x, y) for x, y in bez(base, (200, 150), (360, 150), tip)]
+    d.polygon(sc(upper + mid[::-1]), fill=(66, 156, 62, 235))
+    # chloroplasts (small, inside the leaf)
+    for cx, cy in [(150, 120), (240, 95), (330, 110), (410, 135), (175, 215), (265, 235), (355, 215), (430, 185)]:
+        d.ellipse([(cx - 17) * S, (cy - 8) * S, (cx + 17) * S, (cy + 8) * S], fill=(30, 92, 36, 220), outline=(110, 190, 100, 200), width=2 * S)
+    # midrib and side veins
+    d.line(sc(mid), fill=(200, 240, 170, 255), width=5 * S, joint="curve")
+    for k, ux in enumerate([0.18, 0.32, 0.46, 0.60, 0.74]):
+        x0, y0 = mid[int(ux * 60)]
+        for sgn in (-1, 1):
+            L = 92 - k * 12
+            d.line(sc(bez((x0, y0), (x0 + 0.35 * L, y0 + sgn * 0.45 * L), (x0 + 0.7 * L, y0 + sgn * 0.75 * L), (x0 + L, y0 + sgn * 0.85 * L), 20)),
+                   fill=(180, 228, 150, 230), width=3 * S, joint="curve")
     img = img.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.6))
     return Sprite(np.array(img), 0, 0)
 
@@ -654,7 +677,7 @@ def s10(t):
     k = 1.5 * z
     Mb = np.float32([[k, 0, W / 2 - k * 640], [0, k, H / 2 - k * 360]])
     img = cv2.warpAffine(bg, Mb, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) * VIGNETTE
-    C = (700, 470)                                   # chloroplast centre
+    C = (700, 470)                                   # leaf centre (chloroplasts inside it)
     cs = chloroplast_sprite()
     breath = 1 + 0.015 * math.sin(t * 2)
     blit(img, cs, C[0] - cs.w / 2, C[1] - cs.h / 2, env(t, 0.3, 15.5, 1.0, 0.5) * 0.95, "chloroplast")

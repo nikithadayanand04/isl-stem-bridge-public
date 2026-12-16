@@ -1,0 +1,103 @@
+{
+ "_about": "Signing videos made with Gemini Omni by Divya Sree N (17 Dec 2026), each copying one ISLRTC dictionary video, one word at a time. All Draft: an ISL interpreter has not checked them. The website plays these instead of the 3D avatar (add ?avatar=3d for the Blender avatar).",
+ "signs": {
+  "sun": {
+   "file": "sign_videos/sun.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Sun.mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "energy": {
+   "file": "sign_videos/energy.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Energy_(Sign).mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "soil": {
+   "file": "sign_videos/soil.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Soil.mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "water": {
+   "file": "sign_videos/water.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Water.mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "leaf": {
+   "file": "sign_videos/leaf.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Leaf.mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "chlorophyll": {
+   "file": "sign_videos/chlorophyll.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Chlorophyll.mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "carbon_dioxide_sign_2": {
+   "file": "sign_videos/carbon_dioxide_sign_2.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Carbon_Dioxide_(Sign_2).mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "food": {
+   "file": "sign_videos/food.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Food.mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "make": {
+   "file": "sign_videos/make.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Make.mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "photosynthesis": {
+   "file": "sign_videos/photosynthesis.mp4",
+   "seconds": 12.86,
+   "copies_islrtc": "references/dict_Photosynthesis.mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "oxygen_sign_2": {
+   "file": "sign_videos/oxygen_sign_2.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Oxygen_(Sign_2).mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "grow_plants": {
+   "file": "sign_videos/grow_plants.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Grow_(Plants).mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "sugar": {
+   "file": "sign_videos/sugar.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Sugar.mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  },
+  "breathe": {
+   "file": "sign_videos/breathe.mp4",
+   "seconds": 4.03,
+   "copies_islrtc": "references/dict_Breathe.mp4",
+   "made_by": "Divya Sree N (Gemini Omni)",
+   "status": "Draft"
+  }
+ }
+}
