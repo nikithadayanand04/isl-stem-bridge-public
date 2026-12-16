@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Real-Time OpenCV + 3D Sign Avatar (v5)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; height: 100vh; overflow: hidden;
+      display: flex; background: #0f172a; color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .pane {
+      position: relative; width: 50%; height: 100vh;
+      display: flex; flex-direction: column;
+    }
+    #leftPane {
+      background: #090d16;
+      border-right: 2px solid #1e293b;
+      padding: 16px;
+      gap: 12px;
+    }
+    #rightPane {
+      background: #1e2433;
+      overflow: hidden;
+    }
+    .pane-header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(15, 23, 42, 0.88); padding: 10px 14px;
+      border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
+      font-size: 13px; font-weight: 600; z-index: 10;
+    }
+    .dot {
+      display: inline-block; width: 9px; height: 9px;
+      border-radius: 50%; margin-right: 6px; background: #ef4444;
+    }
+    .dot.ok { background: #22c55e; }
+    #cvContainer {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      border-radius: 12px; overflow: hidden;
+      background: #020617; border: 1px solid #1e293b;
+    }
+    #cvStream {
+      width: 100%; height: 100%; object-fit: contain;
+    }
+    #rightHud {
+      position: absolute; top: 16px; left: 16px; right: 16px; z-index: 10;
+      pointer-events: none;
+    }
+    #rightHud > * { pointer-events: auto; }
+    #status {
+      color: #93c5fd; font-family: monospace; font-size: 11px;
+      margin-top: 6px; background: rgba(15, 23, 42, 0.82);
+      padding: 6px 10px; border-radius: 6px; display: inline-block;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    button {
+      background: #2563eb; color: white; border: none; padding: 6px 10px;
+      border-radius: 6px; cursor: pointer; font-size: 11px;
+    }
+    button:hover { background: #1d4ed8; }
+    button.live { background: #059669; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="leftPane" class="pane">
+    <div class="pane-header">
+      <span>OpenCV + MediaPipe Tracking (v2)</span>
+      <span><span id="espDot" class="dot"></span>ESP32: <span id="espText">Vision Only</span></span>
+    </div>
+    <div id="cvContainer">
+      <img id="cvStream" src="/video_feed" alt="OpenCV Webcam Feed" />
+    </div>
+  </div>
+
+  <div id="rightPane" class="pane">
+    <div id="rightHud">
+      <div class="pane-header">
+        <span>3D Sign Language Avatar</span>
+        <span><span id="wsDot" class="dot"></span>WS: <span id="wsText">Connecting...</span></span>
+      </div>
+      <div id="status">Loading 3D avatar...</div>
+      <div class="btns" id="clipButtons">
+        <button class="live" onclick="setLiveMode()">Live OpenCV Tracking</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const container = document.getElementById('rightPane');
+    const statusEl = document.getElementById('status');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1e2433);
+
+    const camera = new THREE.PerspectiveCamera(35, container.clientWidth / container.clientHeight, 0.01, 1000);
+    camera.position.set(0, 1.38, 1.15);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.localClippingEnabled = true;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1.35, 0);
+    controls.update();
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.3));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x475569, 1.5));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    dirLight.position.set(1.5, 2.5, 3.0);
+    scene.add(dirLight);
+
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/');
+
+    const loader = new GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
+
+    const waistClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.95);
+
+    const bones = {};
+    const restQuats = {};
+    const restWorldQuats = {};
+    const boneDirs = {};
+    const handRestBases = {}; // Stores each hand's 3D orthonormal rest frame
+    const morphMeshes = [];
+    let bonePrefix = 'mixamorig';
+    let mixer = null;
+    const actions = {};
+    let liveMode = true;
+
+    loader.load(
+      '/avatar.glb?v=' + Date.now(),
+      (gltf) => {
+        const model = gltf.scene;
+
+        model.traverse((obj) => {
+          if (obj.isMesh) {
+            obj.frustumCulled = false;
+            if (obj.material) {
+              const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+              materials.forEach((mat) => {
+                mat.clippingPlanes = [waistClipPlane];
+                const name = (obj.name + ' ' + (mat.name || '')).toLowerCase();
+
+                if (name.includes('hair') || name.includes('lash') || name.includes('brow')) {
+                  mat.side = THREE.DoubleSide;
+                  mat.alphaTest = 0.4;
+                  mat.depthWrite = true;
+                } else {
+                  mat.transparent = false;
+                  mat.opacity = 1.0;
+                  mat.depthWrite = true;
+                  mat.depthTest = true;
+                  mat.alphaTest = 0;
+                  mat.blending = THREE.NormalBlending;
+                }
+                mat.needsUpdate = true;
+              });
+            }
+          }
+          if (obj.isBone) {
+            bones[obj.name] = obj;
+            restQuats[obj.name] = obj.quaternion.clone();
+            if (obj.name.endsWith('RightArm')) {
+              bonePrefix = obj.name.replace('RightArm', '');
+            }
+          }
+          if (obj.isMesh && obj.morphTargetDictionary) {
+            morphMeshes.push(obj);
+          }
+        });
+
+        scene.add(model);
+        model.updateMatrixWorld(true);
+
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z);
+
+        if (maxDim > 0.01 && isFinite(maxDim)) {
+          const scale = 1.75 / maxDim;
+          model.scale.setScalar(scale);
+          model.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+        }
+
+        model.updateMatrixWorld(true);
+
+        Object.entries(bones).forEach(([name, bone]) => {
+          const wq = new THREE.Quaternion();
+          bone.getWorldQuaternion(wq);
+          restWorldQuats[name] = wq;
+
+          const childBone = bone.children.find(c => c.isBone);
+          if (childBone) {
+            boneDirs[name] = childBone.position.clone().normalize();
+          } else {
+            boneDirs[name] = new THREE.Vector3(0, 1, 0);
+          }
+        });
+
+        computeCurlAxes(gltf.animations.find((c) => c.name === 'idle'));
+        computeHandRestBases();
+
+        statusEl.textContent = `Ready (v2: Full Upper Body + 3D Wrist + Expressions) | Bones: ${Object.keys(bones).length}`;
+
+        if (gltf.animations.length > 0) {
+          mixer = new THREE.AnimationMixer(model);
+          const btnBox = document.getElementById('clipButtons');
+          gltf.animations.forEach((clip) => {
+            actions[clip.name] = mixer.clipAction(clip);
+            const btn = document.createElement('button');
+            btn.textContent = clip.name;
+            btn.onclick = () => {
+              liveMode = false;
+              Object.values(actions).forEach(a => a.stop());
+              actions[clip.name].reset().play();
+            };
+            btnBox.appendChild(btn);
+          });
+        }
+      },
+      undefined,
+      (err) => {
+        statusEl.textContent = `Error: ${err.message || err}`;
+      }
+    );
+
+    window.setLiveMode = () => {
+      liveMode = true;
+      Object.values(actions).forEach(a => a.stop());
+      Object.keys(bones).forEach(name => bones[name].quaternion.copy(restQuats[name]));
+      wristState.RightHand = null; wristState.LeftHand = null;
+    };
+
+    // Build an orthonormal 3D basis quaternion from Forward (wrist->middle) & Across (index->pinky)
+    function makeHandBasisQuat(forwardVec, acrossVec, palmNormalHint) {
+      const y = forwardVec.clone().normalize();
+      // Orthogonalize acrossVec against forwardVec
+      const x = acrossVec.clone().sub(y.clone().multiplyScalar(acrossVec.dot(y))).normalize();
+      const z = new THREE.Vector3().crossVectors(x, y).normalize();
+
+      // Ensure Z always points out of the back of the hand (consistent handedness)
+      if (palmNormalHint && z.dot(palmNormalHint) < 0) {
+        x.negate();
+        z.negate();
+      }
+
+      const m = new THREE.Matrix4().makeBasis(x, y, z);
+      return new THREE.Quaternion().setFromRotationMatrix(m).normalize();
+    }
+
+    // Record each hand's exact rest-pose 3D orientation from its actual bone positions
+    function computeHandRestBases() {
+      ['RightHand', 'LeftHand'].forEach((side) => {
+        const hand = bones[bonePrefix + side];
+        const idx1 = bones[bonePrefix + side + 'Index1'];
+        const mid1 = bones[bonePrefix + side + 'Middle1'];
+        const pinky1 = bones[bonePrefix + side + 'Pinky1'];
+        if (!hand || !idx1 || !mid1 || !pinky1) return;
+
+        const pWrist = hand.getWorldPosition(new THREE.Vector3());
+        const pIdx = idx1.getWorldPosition(new THREE.Vector3());
+        const pMid = mid1.getWorldPosition(new THREE.Vector3());
+        const pPinky = pinky1.getWorldPosition(new THREE.Vector3());
+
+        const fwd = pMid.clone().sub(pWrist).normalize();
+        const across = pPinky.clone().sub(pIdx).normalize();
+        // In T-pose, palms face down (-Y), so back of hand faces +Y
+        const backOfHand = new THREE.Vector3(0, 1, 0);
+
+        const basisWorldQuat = makeHandBasisQuat(fwd, across, backOfHand);
+        handRestBases[side] = {
+          basisWorldQuat,
+          boneWorldQuat: restWorldQuats[bonePrefix + side].clone()
+        };
+      });
+    }
+
+    function aimBoneWorld(shortName, targetWorldDir, smooth = 0.28, rollAngle = 0) {
+      const fullName = bonePrefix + shortName;
+      const bone = bones[fullName];
+      const parent = bone?.parent;
+      if (!bone || !parent) return;
+
+      parent.updateWorldMatrix(true, false);
+      const parentWorldQuat = new THREE.Quaternion();
+      parent.getWorldQuaternion(parentWorldQuat);
+
+      const restLocalDir = boneDirs[fullName] || new THREE.Vector3(0, 1, 0);
+      const restWorldDir = restLocalDir.clone().applyQuaternion(restWorldQuats[fullName]).normalize();
+
+      const worldSwing = new THREE.Quaternion().setFromUnitVectors(restWorldDir, targetWorldDir.clone().normalize());
+      const targetWorldQuat = worldSwing.multiply(restWorldQuats[fullName]).normalize();
+
+      const targetLocalQuat = parentWorldQuat.clone().invert().multiply(targetWorldQuat).normalize();
+
+      if (rollAngle !== 0) {
+        const rollQuat = new THREE.Quaternion().setFromAxisAngle(restLocalDir, rollAngle);
+        targetLocalQuat.multiply(rollQuat);
+      }
+
+      bone.quaternion.slerp(targetLocalQuat, smooth);
+    }
+
+    function rotateBoneLocal(shortName, x, y, z, lerp = 0.28) {
+      const fullName = bonePrefix + shortName;
+      const bone = bones[fullName];
+      const rest = restQuats[fullName];
+      if (!bone || !rest) return;
+      const offset = new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z, 'XYZ'));
+      const target = rest.clone().multiply(offset);
+      bone.quaternion.slerp(target, lerp);
+    }
+
+    function setBlendshape(name, value) {
+      for (const mesh of morphMeshes) {
+        const idx = mesh.morphTargetDictionary[name];
+        if (idx !== undefined) {
+          mesh.morphTargetInfluences[idx] = THREE.MathUtils.lerp(mesh.morphTargetInfluences[idx], value, 0.3);
+        }
+      }
+    }
+
+    function mpVec(a, b, zScale = 0.14, forwardBias = 0.06, xScale = 1.333) {
+      return new THREE.Vector3(
+        (b[0] - a[0]) * xScale,
+        -(b[1] - a[1]),
+        -(b[2] - a[2]) * zScale + forwardBias
+      ).normalize();
+    }
+
+    // Smooth 21 hand landmarks over time to eliminate wrist jitter
+    const smoothHands = { RightHand: null, LeftHand: null };
+    function getSmoothedHand(handKey, rawLm, alpha = 0.45) {
+      if (!rawLm || rawLm.length < 21) return null;
+      if (!smoothHands[handKey]) {
+        smoothHands[handKey] = rawLm.map(pt => [...pt]);
+      } else {
+        for (let i = 0; i < 21; i++) {
+          smoothHands[handKey][i][0] = THREE.MathUtils.lerp(smoothHands[handKey][i][0], rawLm[i][0], alpha);
+          smoothHands[handKey][i][1] = THREE.MathUtils.lerp(smoothHands[handKey][i][1], rawLm[i][1], alpha);
+          smoothHands[handKey][i][2] = THREE.MathUtils.lerp(smoothHands[handKey][i][2], rawLm[i][2], alpha);
+        }
+      }
+      return smoothHands[handKey];
+    }
+
+    // Full 3-DOF wrist + forearm twist from MediaPipe 3D hand landmarks.
+    // The caller aims the forearm with smooth = 1 first, so foreBone.quaternion is the clean, un-twisted
+    // aim. The twist is then solved from scratch every frame (no accumulation) and only the final result
+    // is smoothed, using wristState as the smoothing memory.
+    const wristState = {};
+
+    function resyncWrist(side) {
+      const foreBone = bones[bonePrefix + (side === 'RightHand' ? 'RightForeArm' : 'LeftForeArm')];
+      const handBone = bones[bonePrefix + side];
+      if (foreBone && handBone) wristState[side] = { fore: foreBone.quaternion.clone(), hand: handBone.quaternion.clone() };
+    }
+
+    function apply3DWristOrientation(side, handLm, smooth = 0.35) {
+      const restInfo = handRestBases[side];
+      const handBone = bones[bonePrefix + side];
+      const foreName = bonePrefix + (side === 'RightHand' ? 'RightForeArm' : 'LeftForeArm');
+      const foreBone = bones[foreName];
+      if (!restInfo || !handBone || !foreBone || !handLm || handLm.length < 21) return;
+      if (!wristState[side]) resyncWrist(side);
+
+      const isRight = side === 'RightHand';
+      const toWorld = (p) => new THREE.Vector3(p[0] * 1.333, -p[1], -p[2] * 0.55);
+      const pW = toWorld(handLm[0]);
+      const pI = toWorld(handLm[5]);
+      const pM = toWorld(handLm[9]);
+      const pP = toWorld(handLm[17]);
+
+      const fwd = pM.clone().sub(pW).normalize();
+      const across = pP.clone().sub(pI).normalize();
+      const backOfHand = isRight
+        ? new THREE.Vector3().crossVectors(across, fwd).normalize()
+        : new THREE.Vector3().crossVectors(fwd, across).normalize();
+
+      const liveBasisQuat = makeHandBasisQuat(fwd, across, backOfHand);
+      const deltaWorldQuat = liveBasisQuat.clone().multiply(restInfo.basisWorldQuat.clone().invert()).normalize();
+      const targetHandWorldQuat = deltaWorldQuat.multiply(restInfo.boneWorldQuat).normalize();
+
+      // forearm world orientation WITHOUT any twist (caller just aimed it)
+      foreBone.updateWorldMatrix(true, false);
+      const foreWorld0 = new THREE.Quaternion();
+      foreBone.getWorldQuaternion(foreWorld0);
+      const foreLocal0 = foreBone.quaternion.clone();
+
+      // hand rotation needed relative to the un-twisted forearm, as an extra rotation on top of rest
+      const restHandLocal = restQuats[bonePrefix + side];
+      const H = foreWorld0.clone().invert().multiply(targetHandWorldQuat).normalize();
+      const E = H.clone().multiply(restHandLocal.clone().invert()).normalize();
+
+      // swing-twist: part of E that is a rotation about the forearm's own axis
+      const u = (boneDirs[foreName] || new THREE.Vector3(0, 1, 0)).clone().normalize();
+      const proj = E.x * u.x + E.y * u.y + E.z * u.z;
+      let twistAngle = 2 * Math.atan2(proj, E.w);
+      if (twistAngle > Math.PI) twistAngle -= 2 * Math.PI;
+      if (twistAngle < -Math.PI) twistAngle += 2 * Math.PI;
+
+      // forearm takes 65% of the twist, the wrist the rest
+      const foreTwist = THREE.MathUtils.clamp(twistAngle * 0.65, -2.2, 2.2);
+      const twistQuat = new THREE.Quaternion().setFromAxisAngle(u, foreTwist);
+      const newFore = foreLocal0.clone().multiply(twistQuat);
+
+      // hand local so that the hand still lands exactly on the tracked orientation
+      const newHand = twistQuat.clone().invert().multiply(H).normalize();
+
+      // keep the wrist from folding the mesh (> ~85 deg away from rest)
+      const angleFromRest = restHandLocal.angleTo(newHand);
+      if (angleFromRest > 1.48) newHand.slerp(restHandLocal, 1.0 - (1.48 / angleFromRest));
+
+      const st = wristState[side];
+      st.fore.slerp(newFore, smooth);
+      st.hand.slerp(newHand, smooth);
+      foreBone.quaternion.copy(st.fore);
+      handBone.quaternion.copy(st.hand);
+    }
+
+    const smoothPose = {};
+    function getSmoothedLandmark(pose, key, alpha = 0.35) {
+      if (!pose || !pose[key]) return null;
+      if (!smoothPose[key]) {
+        smoothPose[key] = [...pose[key]];
+      } else {
+        for (let i = 0; i < 3; i++) {
+          smoothPose[key][i] = THREE.MathUtils.lerp(smoothPose[key][i], pose[key][i], alpha);
+        }
+      }
+      return smoothPose[key];
+    }
+
+    function getVisionCurls(lm) {
+      if (!lm || lm.length < 21) return [0, 0, 0, 0, 0];
+      const dist = (a, b) => Math.hypot(lm[a][0] - lm[b][0], lm[a][1] - lm[b][1], lm[a][2] - lm[b][2]);
+      const palmSize = dist(0, 9) || 0.1;
+
+      const fingerIndices = [
+        [2, 3, 4],
+        [5, 6, 8],
+        [9, 10, 12],
+        [13, 14, 16],
+        [17, 18, 20],
+      ];
+
+      return fingerIndices.map(([mcp, pip, tip], idx) => {
+        if (idx === 0) {
+          // Thumb "out to the side" (the L shape): how far the thumb points toward the index side of the
+          // hand, away from the little finger. A thumb folded across the palm points the other way, so a
+          // fist is never mistaken for an L.
+          const radial = [lm[5][0] - lm[17][0], lm[5][1] - lm[17][1], lm[5][2] - lm[17][2]];   // pinky -> index
+          const radialLen = Math.hypot(radial[0], radial[1], radial[2]) || 0.1;
+          const thumbVec = [lm[4][0] - lm[1][0], lm[4][1] - lm[1][1], lm[4][2] - lm[1][2]];    // thumb base -> tip
+          const outward = (thumbVec[0] * radial[0] + thumbVec[1] * radial[1] + thumbVec[2] * radial[2]) /
+                          (radialLen * palmSize);
+          const thumbLen = dist(2, 3) + dist(3, 4);
+          const straightness = dist(2, 4) / (thumbLen || 0.01);
+
+          if (outward > 0.42 && straightness > 0.80) {
+            const ext = THREE.MathUtils.clamp((outward - 0.42) / 0.30, 0, 1);
+            return -0.85 * ext;
+          }
+          const spreadPinky = dist(4, 17) / palmSize;
+          return THREE.MathUtils.clamp((0.95 - spreadPinky) * 1.8, 0, 1);
+        }
+        const tipToWrist = dist(tip, 0);
+        const pipToWrist = dist(pip, 0);
+        const ratio = tipToWrist / (pipToWrist || 0.01);
+        return THREE.MathUtils.clamp((1.20 - ratio) * 2.2, 0, 1);
+      });
+    }
+
+    // ---- Finger curl axes -------------------------------------------------------------
+    // curlAxes[bone]: bone-local axis; a POSITIVE rotation about it folds that joint toward the palm.
+    // The hinge of the 4 fingers is the knuckle line (index -> pinky). The fold direction is read from the
+    // rig's own relaxed 'idle' pose, so it is correct for this skeleton instead of being guessed.
+    const curlAxes = {};
+    const thumbAbductAxes = {};
+
+    function computeCurlAxes(idleClip) {
+      ['RightHand', 'LeftHand'].forEach((side) => {
+        const P = (n) => {
+          const b = bones[bonePrefix + side + n];
+          return b ? b.getWorldPosition(new THREE.Vector3()) : null;
+        };
+        const i1 = P('Index1'), i2 = P('Index2'), p1 = P('Pinky1');
+        const m1 = P('Middle1'), m3 = P('Middle3');
+        const th1 = P('Thumb1'), th2 = P('Thumb2'), th3 = P('Thumb3');
+        if (!i1 || !i2 || !p1 || !m1 || !m3) return;
+
+        const localOf = (name, worldAxis) =>
+          worldAxis.clone().applyQuaternion(restWorldQuats[name].clone().invert()).normalize();
+
+        const across = p1.clone().sub(i1).normalize();      // index -> pinky (knuckle line)
+
+        // Which way is "toward the palm"? The rig's idle pose curls the fingers slightly toward the palm.
+        let sign = side === 'RightHand' ? -1 : 1;           // fallback measured on this avatar
+        const idxName = bonePrefix + side + 'Index1';
+        const tr = idleClip && idleClip.tracks.find((t) => t.name === idxName + '.quaternion');
+        if (tr && restQuats[idxName]) {
+          const idleQ = new THREE.Quaternion(tr.values[0], tr.values[1], tr.values[2], tr.values[3]);
+          const d = restQuats[idxName].clone().invert().multiply(idleQ);
+          const ax = localOf(idxName, across);
+          const p = (d.x * ax.x + d.y * ax.y + d.z * ax.z) * (d.w < 0 ? -1 : 1);
+          if (Math.abs(p) > 1e-3) sign = p >= 0 ? 1 : -1;
+        }
+        const hinge = across.clone().multiplyScalar(sign);
+
+        ['Index', 'Middle', 'Ring', 'Pinky'].forEach((f) => {
+          for (let s = 1; s <= 3; s++) {
+            const name = `${bonePrefix}${side}${f}${s}`;
+            if (bones[name]) curlAxes[name] = localOf(name, hinge);
+          }
+        });
+
+        // Direction the fingertips travel when curling = palm side (world space).
+        const palmDir = new THREE.Vector3().crossVectors(hinge, m3.clone().sub(m1)).normalize();
+
+        if (!th1 || !th2 || !th3) return;
+
+        // Thumb flexion folds across the palm toward the little-finger side (a bit toward the palm too).
+        const flexTarget = across.clone().add(palmDir.clone().multiplyScalar(0.25)).normalize();
+        const dir1 = th2.clone().sub(th1).normalize();
+        const dir2 = th3.clone().sub(th2).normalize();
+        const flex1 = new THREE.Vector3().crossVectors(dir1, flexTarget).normalize();
+        const flex2 = new THREE.Vector3().crossVectors(dir2, flexTarget).normalize();
+        curlAxes[`${bonePrefix}${side}Thumb1`] = localOf(`${bonePrefix}${side}Thumb1`, flex1);
+        curlAxes[`${bonePrefix}${side}Thumb2`] = localOf(`${bonePrefix}${side}Thumb2`, flex2);
+        curlAxes[`${bonePrefix}${side}Thumb3`] = localOf(`${bonePrefix}${side}Thumb3`, flex2);
+
+        // Thumb extension ("L" shape): swing the thumb away from the index finger, inside the palm plane.
+        const idxDir = i2.clone().sub(i1).normalize();
+        const abduct = palmDir.clone();
+        const probe = dir1.clone().applyAxisAngle(abduct, 0.2);
+        if (probe.angleTo(idxDir) < dir1.angleTo(idxDir)) abduct.negate();
+        thumbAbductAxes[`${bonePrefix}${side}Thumb1`] = localOf(`${bonePrefix}${side}Thumb1`, abduct);
+      });
+    }
+
+    function curlBone(fullName, angle, lerp = 0.3) {
+      const bone = bones[fullName];
+      const rest = restQuats[fullName];
+      const axis = curlAxes[fullName];
+      if (!bone || !rest || !axis) return;
+      const offset = new THREE.Quaternion().setFromAxisAngle(axis, angle);
+      bone.quaternion.slerp(rest.clone().multiply(offset), lerp);
+    }
+
+    // Smooth the curl values per finger so detection noise doesn't make the fingers twitch
+    const curlSmooth = { RightHand: [0, 0, 0, 0, 0], LeftHand: [0, 0, 0, 0, 0] };
+
+    function applyFingerCurl(handSide, flexArray, bendLerp = 0.35) {
+      const fingerNames = ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky'];
+      fingerNames.forEach((finger, i) => {
+        const target = flexArray[i] || 0;
+        const prev = curlSmooth[handSide][i];
+        const raw = Math.abs(target - prev) < 0.015 ? prev : prev + (target - prev) * 0.5;
+        curlSmooth[handSide][i] = raw;
+        const base = bonePrefix + handSide + finger;
+
+        if (finger === 'Thumb') {
+          const c = THREE.MathUtils.clamp(raw, -0.85, 1);
+          const bone1 = bones[base + '1'];
+          const rest1 = restQuats[base + '1'];
+          const curlAxis1 = curlAxes[base + '1'];
+          const abductAxis1 = thumbAbductAxes[base + '1'];
+
+          if (bone1 && rest1 && curlAxis1) {
+            const target1 = rest1.clone();
+            if (c > 0) {
+              target1.multiply(new THREE.Quaternion().setFromAxisAngle(curlAxis1, c * 0.55));
+            } else if (abductAxis1) {
+              target1.multiply(new THREE.Quaternion().setFromAxisAngle(abductAxis1, Math.abs(c) * 0.92));
+            }
+            bone1.quaternion.slerp(target1, bendLerp);
+          }
+          // joints 2 & 3 only fold; never bend backwards when the thumb is extended
+          const a23 = Math.max(c * 0.70, -0.12);
+          curlBone(base + '2', a23, bendLerp);
+          curlBone(base + '3', a23, bendLerp);
+        } else {
+          const c = THREE.MathUtils.clamp(raw, 0, 1);
+          curlBone(base + '1', c * 1.35, bendLerp);
+          curlBone(base + '2', c * 1.60, bendLerp);
+          curlBone(base + '3', c * 1.15, bendLerp);
+        }
+      });
+    }
+
+    function enforceHandSeparation(minHandDist = 0.13) {
+      const rHand = bones[bonePrefix + 'RightHand'];
+      const lHand = bones[bonePrefix + 'LeftHand'];
+      const rFore = bones[bonePrefix + 'RightForeArm'];
+      const lFore = bones[bonePrefix + 'LeftForeArm'];
+      if (!rHand || !lHand || !rFore || !lFore) return;
+
+      rHand.updateWorldMatrix(true, false);
+      lHand.updateWorldMatrix(true, false);
+
+      const rPos = rHand.getWorldPosition(new THREE.Vector3());
+      const lPos = lHand.getWorldPosition(new THREE.Vector3());
+      const dist = rPos.distanceTo(lPos);
+
+      if (dist < minHandDist) {
+        const overlap = minHandDist - dist;
+        const pushAngle = THREE.MathUtils.clamp(overlap * 2.6, 0, 0.42);
+        const rOut = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -pushAngle);
+        const lOut = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), pushAngle);
+        rFore.quaternion.premultiply(rOut);
+        lFore.quaternion.premultiply(lOut);
+      }
+    }
+
+    let lastRightCurls = [0, 0, 0, 0, 0];
+    let lastLeftCurls = [0, 0, 0, 0, 0];
+
+    const ws = new WebSocket(`ws://${location.host}/ws`);
+    ws.onopen = () => {
+      document.getElementById('wsDot').classList.add('ok');
+      document.getElementById('wsText').textContent = 'Connected';
+    };
+    ws.onclose = () => {
+      document.getElementById('wsDot').classList.remove('ok');
+      document.getElementById('wsText').textContent = 'Disconnected';
+    };
+
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      const espOk = data.esp32?.connected;
+      const useEspReadings = espOk && data.esp32?.use_readings;
+
+      document.getElementById('espDot').classList.toggle('ok', espOk);
+      document.getElementById('espText').textContent = espOk
+        ? (useEspReadings ? 'Connected (Active)' : 'Connected')
+        : 'Vision Only';
+
+      if (!liveMode || Object.keys(bones).length === 0) return;
+
+      const pose = data.vision?.pose;
+      const head = data.vision?.head || { yaw: 0, pitch: 0, roll: 0 };
+      const rightHandLm = getSmoothedHand('RightHand', data.vision?.right_hand);
+      const leftHandLm = getSmoothedHand('LeftHand', data.vision?.left_hand);
+
+      const sLeft  = getSmoothedLandmark(pose, '11');
+      const eLeft  = getSmoothedLandmark(pose, '13');
+      const wLeft  = getSmoothedLandmark(pose, '15');
+
+      const sRight = getSmoothedLandmark(pose, '12');
+      const eRight = getSmoothedLandmark(pose, '14');
+      const wRight = getSmoothedLandmark(pose, '16');
+
+      const hLeft  = getSmoothedLandmark(pose, '23');
+      const hRight = getSmoothedLandmark(pose, '24');
+
+      // 1. Torso Lean, Twist & Bow
+      let spinePitch = 0;
+      let spineYaw = 0;
+      let spineRoll = 0;
+
+      if (sLeft && sRight) {
+        const shoulderTilt = (sRight[1] - sLeft[1]) * 0.9;
+        const shoulderTwist = THREE.MathUtils.clamp((sRight[2] - sLeft[2]) * 1.4, -0.45, 0.45);
+        spineRoll = shoulderTilt;
+        spineYaw = shoulderTwist;
+
+        if (hLeft && hRight) {
+          const midShoulderX = 0.5 * (sLeft[0] + sRight[0]);
+          const midHipX = 0.5 * (hLeft[0] + hRight[0]);
+          const sideLean = THREE.MathUtils.clamp((midHipX - midShoulderX) * 1.8, -0.4, 0.4);
+          spineRoll += sideLean * 0.6;
+
+          const midShoulderZ = 0.5 * (sLeft[2] + sRight[2]);
+          const midHipZ = 0.5 * (hLeft[2] + hRight[2]);
+          spinePitch = THREE.MathUtils.clamp((midHipZ - midShoulderZ) * 0.9, -0.25, 0.45);
+        }
+
+        rotateBoneLocal('Spine1', spinePitch * 0.5, spineYaw * 0.5, spineRoll * 0.45, 0.22);
+        rotateBoneLocal('Spine2', spinePitch * 0.5, spineYaw * 0.5, spineRoll * 0.45, 0.22);
+      }
+
+      // 2. Neck & Head Orientation
+      const headPitch = THREE.MathUtils.clamp(head.pitch - spinePitch * 0.5, -0.7, 0.7);
+      const headYaw   = THREE.MathUtils.clamp(head.yaw - spineYaw * 0.5, -0.95, 0.95);
+      const headRoll  = THREE.MathUtils.clamp(-head.roll - spineRoll * 0.4, -0.65, 0.65);
+
+      rotateBoneLocal('Neck', headPitch * 0.40, headYaw * 0.40, headRoll * 0.40, 0.28);
+      rotateBoneLocal('Head', headPitch * 0.60, headYaw * 0.60, headRoll * 0.60, 0.30);
+
+      // 3. Upper Arm & Forearm Aiming + Full 3D Wrist Orientation
+      if (sRight && eRight) {
+        aimBoneWorld('RightArm', mpVec(sRight, eRight, 0.12, 0.10, 1.333), 0.28);
+        if (wRight) {
+          const foreDir = mpVec(eRight, wRight, 0.14, 0.05, 1.333);
+          aimBoneWorld('RightForeArm', foreDir, rightHandLm ? 1 : 0.32, 0);
+          if (rightHandLm) {
+            apply3DWristOrientation('RightHand', rightHandLm, 0.38);
+          } else {
+            rotateBoneLocal('RightHand', -0.2, 0, 0, 0.25);
+            wristState.RightHand = null;
+          }
+        }
+      }
+
+      if (sLeft && eLeft) {
+        aimBoneWorld('LeftArm', mpVec(sLeft, eLeft, 0.12, 0.10, 1.333), 0.28);
+        if (wLeft) {
+          const foreDir = mpVec(eLeft, wLeft, 0.14, 0.05, 1.333);
+          aimBoneWorld('LeftForeArm', foreDir, leftHandLm ? 1 : 0.32, 0);
+          if (leftHandLm) {
+            apply3DWristOrientation('LeftHand', leftHandLm, 0.38);
+          } else {
+            rotateBoneLocal('LeftHand', -0.2, 0, 0, 0.25);
+            wristState.LeftHand = null;
+          }
+        }
+      }
+
+      enforceHandSeparation(0.13);
+
+      if (useEspReadings) {
+        lastRightCurls = data.esp32.right_flex;
+        lastLeftCurls = data.esp32.left_flex;
+      } else {
+        if (rightHandLm) lastRightCurls = getVisionCurls(rightHandLm);
+        if (leftHandLm) lastLeftCurls = getVisionCurls(leftHandLm);
+      }
+
+      applyFingerCurl('RightHand', lastRightCurls);
+      applyFingerCurl('LeftHand', lastLeftCurls);
+
+      const bs = data.vision?.blendshapes || {};
+      Object.entries(bs).forEach(([key, val]) => setBlendshape(key, val));
+    };
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      if (mixer && !liveMode) mixer.update(clock.getDelta());
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+  </script>
+</body>
+</html>
+
