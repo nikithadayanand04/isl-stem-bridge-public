@@ -118,3 +118,39 @@ added there, make that window smaller for this scene.
   inside the ISL area, where a signer would cover them.
 - The English is a draft for the interpreter. Every sign added later stays **Draft** until an ISL
   interpreter approves it.
+
+## Second version with ISL sign cards (17 Dec 2026)
+
+`film/output/FINAL_PHOTOSYNTHESIS_VIDEO_WITH_ISL.mp4`, made by `film/tools/add_isl_signs.py` from the
+unchanged `FINAL_PHOTOSYNTHESIS_VIDEO.mp4` (same picture and sound; the first version stays as it is).
+Divya's 14 Gemini Omni sign clips (copied unchanged to `film/assets/divya_signs/`) play one word at a
+time in the ISL window (right side), beside the matching picture, each labelled with its English word and
+"DRAFT: awaiting interpreter check". Cards never overlap (at least 0.7 s apart), so no signs are chained
+into a sentence.
+
+| Time (s) | Sign | Scene | ISLRTC source to compare |
+| --- | --- | --- | --- |
+| 17.8 | Sun | 03 The sun | dict_Sun |
+| 22.9 | Energy | 03 The sun | dict_Energy_(Sign) |
+| 28.0 | Soil | 04 The soil | dict_Soil |
+| 35.6 | Water | 05 Water | dict_Water |
+| 44.3 | Leaf | 06 The leaf | dict_Leaf |
+| 52.1 | Chlorophyll | 07 Chlorophyll | dict_Chlorophyll |
+| 60.5 | Carbon dioxide | 08 Carbon dioxide | dict_Carbon_Dioxide_(Sign_2) |
+| 68.6 | Food | 09 Making food | dict_Food |
+| 73.7 | Make | 09 Making food | dict_Make |
+| 78.8 | Photosynthesis | 10 Diagram | dict_Photosynthesis |
+| 92.7 | Oxygen | 11 Oxygen | dict_Oxygen_(Sign_2) |
+| 100.4 | Grow (plants) | 12 The plant grows | dict_Grow_(Plants) |
+| 122.0 | Sugar | 14 Recap | dict_Sugar |
+| 127.1 | Breathe | 14 Recap | dict_Breathe |
+
+Side-by-side review sheets (ISLRTC row above, Omni row below) are in `local_only/divya_sign_review/`
+(not pushed: they show ISLRTC frames). First look by eye, not an ISL judgement:
+- close to the ISLRTC movement: food, make, sugar, water;
+- visibly different: sun (hand stops at face height; ISLRTC raises it above the head), energy (ends with an
+  open raised hand; ISLRTC stays at the chest), oxygen (O-hand at the chest; ISLRTC near the face);
+  carbon dioxide shows a drawn "2" text artefact next to the hand;
+- unsure: soil, leaf, chlorophyll, photosynthesis, grow (plants), breathe.
+An ISL interpreter must approve or replace every clip before students see this version.
+The photosynthesis clip has a small generator mark in its bottom-right corner (as the Flow clips do).
