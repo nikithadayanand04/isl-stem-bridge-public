@@ -1,7 +1,7 @@
 // Photosynthesis lesson player.
 //
-// The lesson follows a fixed structure (lessons/photosynthesis.json): introduction, the big
-// idea, six animated steps, key words, recap. Each section has a diagram scene, a caption with
+// The lesson follows a fixed structure (lessons/photosynthesis.json): the complete process (ISL
+// video + animation together), one chapter per idea, key words, recap. Each section has a diagram scene, a caption with
 // the important words highlighted, and an ISL slot.
 //
 // Safety and language rules
@@ -18,6 +18,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { showScene, setBeat, showGallery } from './scenes.js?v=6';
 import { ICONS } from './icons.js?v=3';
+import { SyncPlayer, lightStage, fmt } from './process.js?v=6';
 
 const ROOT = '../';                       // registry paths are relative to the project root
 // Always the current bake (the browser would otherwise keep an old copy without new signs).
@@ -29,6 +30,11 @@ const AVATAR_FILE = AVATAR_PARAM === 'v3' ? 'avatar_v3.glb' : 'avatar.glb';
 // ?avatar=3d (or ?avatar=v3) plays the Blender avatar instead.
 const VIDEO_MODE = !['3d', 'v3'].includes(AVATAR_PARAM);
 let signVideos = {};                      // sign_id -> {file, seconds, copies_islrtc, status}
+// One source of truth for signs (media/sign_reference.json, measured 18 Dec 2026): which word signs
+// really appear in the complete-process video, where, and which part of the take to play. The
+// lesson chapter, the dictionary and the complete video all show the same take for these words.
+let signRef = { words: {}, not_in_complete_video: {} };
+const refBySign = (id) => Object.values(signRef.words).find((w) => w.sign === id) || null;
 const IDLE_VIDEO = 'water';               // its first frame is the signer standing still
 const AVATAR_URL = ROOT + 'avatar/' + AVATAR_FILE + '?t=' + Date.now();
 const LESSON_URL = 'lessons/photosynthesis.json';
@@ -428,6 +434,16 @@ function wordCard(id, activeSign, onSign) {
     text.append(el);
   }
   card.append(text);
+  const ref = signed ? refBySign(g.sign) : null;
+  if (ref) {
+    const note = Object.assign(document.createElement('small'), { className: 'w-same' });
+    note.textContent = `Same sign as in the complete video (${fmt(ref.complete_video[0])})`;
+    text.append(note);
+  } else if (signed && REVIEW && signRef.not_in_complete_video?.[g.sign]) {
+    const note = Object.assign(document.createElement('small'), { className: 'w-nosign' });
+    note.textContent = 'Not in the complete video: ISLRTC copy, needs interpreter check';
+    text.append(note);
+  }
   if (signed) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -474,6 +490,8 @@ function renderSteps(s) {
 function render(activeSign = null) {
   const s = section();
   renderNav();
+  renderProcess(s);
+  if (s.kind === 'process') { store.set('chapter', index); return; }
   const svg = $('diagram');
   const step = s.beats?.[beat - 1];
   if (step?.gallery) showGallery(svg, `${s.id}.${beat}`, step.gallery);   // examples
@@ -514,7 +532,8 @@ async function performSign(id, token) {
   setGloss(glossFor(id));
   let ms, ok;
   if (VIDEO_MODE) {
-    ms = (signVideos[id].seconds * 1000) / speed() + 400;
+    const r = refBySign(id);
+    ms = ((r ? r.play[1] - r.play[0] : signVideos[id].seconds) * 1000) / speed() + 400;
     playVideo(id);
     ok = await wait(ms, token);
   } else {
@@ -536,7 +555,7 @@ function playVideo(id) {
   const src = signVideos[id].file;
   if (!v.src.endsWith(src)) v.src = src;
   v.playbackRate = speed();
-  v.currentTime = 0;
+  v.currentTime = refBySign(id)?.play[0] ?? 0;      // skip only the still frames before the sign
   v.play().catch(() => {});
 }
 
@@ -547,41 +566,130 @@ function showIdleVideo() {
   v.addEventListener('loadeddata', () => { v.currentTime = 0; }, { once: true });
 }
 
-// ---------- film tab ----------
-// Abhigna's film plays unchanged; beside it, the sign video for what is on screen plays at the same
-// moment (media/film_signs.json, one word at a time, never a sentence).
-let filmSigns = [];
-let filmCurrent = null;
-function syncFilmSign() {
-  const film = $('film-video'), sv = $('film-sign');
-  if (!$('film-signs-on').checked) return;
-  const t = film.currentTime;
-  const e = filmSigns.find((x) => t >= x.start && t < x.end + 0.3) || null;
-  if (e !== filmCurrent) {
-    filmCurrent = e;
-    $('film-word').textContent = e ? e.word : '';
-    if (e && signVideos[e.sign]) {
-      sv.src = signVideos[e.sign].file;
-      sv.currentTime = Math.max(0, t - e.start);
-    }
-  }
-  if (!e) { sv.pause(); return; }
-  if (Math.abs(sv.currentTime - (t - e.start)) > 0.35) sv.currentTime = Math.max(0, t - e.start);
-  sv.playbackRate = film.playbackRate;
-  if (film.paused) sv.pause(); else sv.play().catch(() => {});
+// ---------- complete process: ISL video + animation on one clock (process.js) ----------
+// One SyncPlayer and one pair of <video> elements. On the complete-process chapter they play the
+// whole explanation; in a component chapter (Sun, Water, ...) the same block moves into that chapter
+// and plays only its own part. Changing chapter or tab always pauses it first.
+let sync = null;
+let syncMap = null;
+let syncChapter = null;                   // the section id the block is set up for
+let syncSeen = new Set();                 // stages already watched (ticks on the stage buttons)
+const STAGE_ORDER = ['intro', 'plant', 'sun', 'soil', 'water', 'leaf', 'chlorophyll', 'co2', 'food', 'oxygen', 'growth', 'light', 'end'];
+
+async function setupProcess() {
+  try { syncMap = await (await fetch('media/process_sync.json', { cache: 'no-store' })).json(); } catch { syncMap = null; }
+  if (!syncMap) return;
+  try { signRef = await (await fetch('media/sign_reference.json', { cache: 'no-store' })).json(); } catch { /* keep empty */ }
+  const isl = $('sync-isl'), anim = $('sync-anim');
+  isl.src = syncMap.isl.file;
+  anim.src = syncMap.animation.file;
+  sync = new SyncPlayer({ isl, animation: anim, map: syncMap, onUpdate: syncUI });
+  sync.setRate(speed());
+  $('sync-play').addEventListener('click', () => sync.toggle());
+  $('sync-restart').addEventListener('click', () => sync.restart());
+  $('sync-seek').addEventListener('input', (e) => sync.seek(sync.range[0] + Number(e.target.value)));
+  for (const el of [isl, anim]) el.addEventListener('click', () => sync.toggle());
+  $('process-next').addEventListener('click', () => { stop(); index = 1; beat = 1; render(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('chapter-video-whole').addEventListener('click', () => { stop(); index = 0; beat = 1; render(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  // Stage buttons: each jumps both videos to the start of that part.
+  const stages = STAGE_ORDER.filter((st) => sync.stageRanges[st]);
+  $('sync-stages').replaceChildren(...stages.map((st, i) => {
+    const info = syncMap.stages[st] || { label: st };
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.stage = st;
+    b.innerHTML = '<i></i><span></span> <small lang="kn"></small>';
+    b.querySelector('i').textContent = i + 1;
+    b.querySelector('span').textContent = info.label;
+    b.querySelector('small').textContent = info.label_kn || '';
+    b.addEventListener('click', () => { sync.seek(sync.stageRanges[st][0]); sync.play(); });
+    li.append(b);
+    return li;
+  }));
+  sync.apply(true);
 }
-async function setupFilm() {
-  try { filmSigns = (await (await fetch('media/film_signs.json', { cache: 'no-store' })).json()).events; } catch { filmSigns = []; }
-  if (!Object.keys(signVideos).length) {
-    try { signVideos = (await (await fetch('sign_videos/index.json', { cache: 'no-store' })).json()).signs; } catch { signVideos = {}; }
+
+function syncUI({ t, range, playing, stage, waiting }) {
+  const len = range[1] - range[0];
+  const seek = $('sync-seek');
+  seek.max = len.toFixed(2);
+  if (document.activeElement !== seek) seek.value = (t - range[0]).toFixed(2);
+  $('sync-time').textContent = `${fmt(t - range[0])} / ${fmt(len)}`;
+  $('sync-play').textContent = playing ? '❚❚ Pause' : (t >= range[1] - 0.05 && t > range[0] ? '↻ Play again' : '▶ Play both');
+  const word = sync.map.word;
+  const info = word ? { en: `ISL sign: ${word.en}`, kn: word.kn } : (syncMap.stages[stage] || {});
+  $('sync-caption').textContent = info.en || '';
+  $('sync-caption-kn').textContent = info.kn || '';
+  for (const cap of [$('sync-caption'), $('sync-caption-kn')]) cap.classList.toggle('off', !$('captions').checked);
+  // While one video waits for the other, point the student to the side that is still moving.
+  const holdIsl = playing && waiting.isl && !waiting.animation;
+  const holdAnim = playing && waiting.animation && !waiting.isl;
+  $('sync-isl-side').classList.toggle('waiting', holdIsl);
+  $('sync-anim-side').classList.toggle('watch', holdIsl);
+  $('sync-anim-side').classList.toggle('waiting', holdAnim);
+  $('sync-isl-side').classList.toggle('watch', holdAnim);
+  if (playing) syncSeen.add(stage);
+  for (const b of $('sync-stages').querySelectorAll('button')) {
+    if (b.dataset.stage === stage) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    b.classList.toggle('done', syncSeen.has(b.dataset.stage) && b.dataset.stage !== stage);
   }
-  const film = $('film-video');
-  for (const ev of ['timeupdate', 'play', 'pause', 'seeked', 'ratechange']) film.addEventListener(ev, syncFilmSign);
-  $('film-signs-on').addEventListener('change', (e) => {
-    $('view-film').classList.toggle('no-signs', !e.target.checked);
-    if (!e.target.checked) $('film-sign').pause(); else { filmCurrent = undefined; syncFilmSign(); }
-  });
-  if (signVideos.water) $('film-sign').src = signVideos.water.file;
+  const lit = t <= range[0] + 0.01 && !playing && range[0] === 0 ? 'intro' : stage;
+  lightStage($('process-map'), lit);
+  lightStage(document.querySelector('.equation'), lit);
+  if (!word && range[0] === 0 && playing && t >= sync.duration - 0.05 && lesson) { done.add('process'); store.set('done', [...done]); }
+}
+
+// Show the process page, or put this chapter's part of the video under the chapter.
+// A chapter whose word sign really appears in the complete video (media/sign_reference.json) plays
+// that sign with the matching stretch of the animation; the other chapters play their signed
+// sentence from the complete video (their word boundaries are not marked yet: interpreter).
+function useIsl(file, poster) {
+  const isl = $('sync-isl');
+  if (!isl.getAttribute('src') || isl.getAttribute('src') !== file) {
+    isl.poster = poster || '';
+    isl.src = file;
+  }
+}
+function wordFor(chapterId) {
+  return Object.values(signRef.words || {}).find((w) => w.chapter === chapterId && signVideos[w.sign]) || null;
+}
+function renderProcess(s) {
+  const isProcess = s.kind === 'process' && view === 'lesson';
+  document.body.classList.toggle('process-mode', isProcess);
+  $('process-view').hidden = !isProcess;
+  const stages = (syncMap?.chapters || {})[s.id];
+  const word = view === 'lesson' && !isProcess ? wordFor(s.id) : null;
+  const showPart = view === 'lesson' && !isProcess && sync && (word || stages);
+  $('chapter-video').hidden = !showPart;
+  if (!sync || syncChapter === s.id) return;
+  syncChapter = s.id;
+  sync.pause();
+  if (isProcess) {
+    $('process-host').append($('sync-block'));
+    useIsl(syncMap.isl.file, 'media/process_isl_poster.jpg');
+    if (sync.map !== syncMap) sync.load(syncMap);
+    sync.setRange(0, sync.duration);
+  } else if (word) {
+    $('chapter-host').append($('sync-block'));
+    useIsl(word.take);
+    sync.load({ word, parts: [{ stage: (stages || [])[0] || s.id, isl: word.play, animation: word.animation }] });
+    sync.setRange(0, sync.duration);
+    $('chapter-video-title').textContent = 'The ISL sign and the picture';
+    $('chapter-video-title-kn').textContent = '· ಐಎಸ್‌ಎಲ್ ಸಂಜ್ಞೆ ಮತ್ತು ಚಿತ್ರ';
+    $('chapter-video-where').textContent = `${word.en} · ${word.kn} — the same sign as at ${fmt(word.complete_video[0])} in the complete video`;
+  } else if (showPart) {
+    $('chapter-host').append($('sync-block'));
+    useIsl(syncMap.isl.file, 'media/process_isl_poster.jpg');
+    if (sync.map !== syncMap) sync.load(syncMap);
+    const r = stages.map((st) => sync.stageRanges[st]).filter(Boolean);
+    sync.setRange(Math.min(...r.map((x) => x[0])), Math.max(...r.map((x) => x[1])));
+    const n = STAGE_ORDER.filter((st) => sync.stageRanges[st]).indexOf(stages[0]) + 1;
+    const info = syncMap.stages[stages[0]] || {};
+    $('chapter-video-title').textContent = 'This part in the full video';
+    $('chapter-video-title-kn').textContent = '· ಪೂರ್ಣ ವೀಡಿಯೊದಲ್ಲಿ ಈ ಭಾಗ';
+    $('chapter-video-where').textContent = `Part ${n} of the complete process: ${info.label || ''} · ${info.label_kn || ''} — a signed sentence`;
+  }
 }
 
 // One vocabulary sign, on request.
@@ -599,6 +707,16 @@ async function playOne(id, times = 1) {
 const readingMs = (text) => Math.max(4000, (text.split(/\s+/).length / 3.5) * 1000) / speed();
 
 async function playSection(s, token, fromBeat) {
+  if (s.kind === 'process') {
+    render();
+    if (!sync) return true;
+    sync.setRange(0, sync.duration);
+    const ended = await sync.playToEnd();
+    if (!ended || token !== run) return false;
+    done.add(s.id);
+    store.set('done', [...done]);
+    return true;
+  }
   if (fromBeat === 1) {
     // 1. The idea's sign, as one word.
     if (s.concept?.sign && canPlay(s.concept.sign)) {
@@ -666,6 +784,7 @@ function setPlaying(on) {
 
 function stop() {
   run++;
+  sync?.pause();
   setPlaying(false);
   stopNarration();
   setGloss('');
@@ -694,6 +813,7 @@ $('lesson-prev').addEventListener('click', () => step(-1));
 $('lesson-next').addEventListener('click', () => step(1));
 $('replay').addEventListener('click', () => lastSign && playOne(lastSign));
 $('captions').addEventListener('change', () => {
+  for (const cap of [$('sync-caption'), $('sync-caption-kn')]) cap.classList.toggle('off', !$('captions').checked);
   $('lesson-caption').classList.toggle('off', !$('captions').checked);
   $('lesson-caption-kn').classList.toggle('off', !$('captions').checked);
 });
@@ -701,25 +821,73 @@ $('narration').addEventListener('change', stopNarration);
 $('closeup').addEventListener('change', frameView);
 $('bigplay').addEventListener('click', () => playFrom(index, 1));
 
-// Speed: Slow / Medium / Normal (remembered).
+// Speed (remembered): one setting for the signing everywhere. The synced pair always changes
+// together (SyncPlayer.setRate); the dictionary sign video follows it too. Only the browser's
+// playbackRate changes: the video files are never altered.
+const SPEEDS = [[0.5, 'Very slow'], [0.75, 'Slow'], [1, 'Normal'], [1.25, 'Slightly fast'], [1.5, 'Fast'], [2, 'Very fast']];
 function setSpeed(v) {
+  v = Number(v);
+  if (!SPEEDS.some(([s]) => s === v)) v = 1;
+  if (sync && !sync.setRate(v)) v = sync.rate;          // browser refused: keep what works
+  try { $('sign-video').playbackRate = v; } catch { /* unsupported: stays as it was */ }
   $('speed').value = String(v);
-  for (const b of $('speed-seg').children) b.setAttribute('aria-pressed', String(Number(b.dataset.s) === Number(v)));
-  store.set('speed', Number(v));
+  for (const m of document.querySelectorAll('.speed-menu')) {
+    m.querySelector('.speed-btn').textContent = `${v}×`;
+    m.querySelector('.speed-btn').setAttribute('aria-label', `Signing speed ${v}×`);
+    for (const o of m.querySelectorAll('[role=option]')) o.setAttribute('aria-selected', String(Number(o.dataset.s) === v));
+  }
+  store.set('speed', v);
 }
-$('speed-seg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setSpeed(b.dataset.s); });
+function speedMenu(host) {
+  const box = document.createElement('div');
+  box.className = 'speed-menu';
+  const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'speed-btn', textContent: '1×' });
+  btn.setAttribute('aria-haspopup', 'listbox');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.title = 'Signing speed';
+  const list = document.createElement('ul');
+  list.setAttribute('role', 'listbox');
+  list.hidden = true;
+  for (const [v, label] of SPEEDS) {
+    const li = document.createElement('li');
+    li.setAttribute('role', 'option');
+    li.tabIndex = 0;
+    li.dataset.s = v;
+    li.innerHTML = `<b>${v}×</b> <span>${label}</span>`;
+    list.append(li);
+  }
+  const close = () => { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = list.hidden;
+    for (const m of document.querySelectorAll('.speed-menu ul')) m.hidden = true;
+    list.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) list.querySelector('[aria-selected=true]')?.focus();
+  });
+  list.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) { setSpeed(o.dataset.s); close(); btn.focus(); } });
+  list.addEventListener('keydown', (e) => {
+    const o = e.target.closest('[role=option]');
+    if (e.key === 'Escape') { close(); btn.focus(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && o) { e.preventDefault(); setSpeed(o.dataset.s); close(); btn.focus(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); (e.key === 'ArrowDown' ? o?.nextElementSibling : o?.previousElementSibling)?.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (!box.contains(e.target)) close(); });
+  box.append(btn, list);
+  host.append(box);
+}
+for (const host of document.querySelectorAll('[data-speed-menu]')) speedMenu(host);
 
 // ---------- tabs: Lesson / Signs / Quiz ----------
 function setView(v) {
-  if (!['lesson', 'signs', 'quiz', 'film'].includes(v)) v = 'lesson';
+  if (!['lesson', 'signs', 'quiz'].includes(v)) v = 'lesson';
   if (v !== view) stop();
   view = v;
   document.body.dataset.view = v;
+  if (v !== 'lesson') { document.body.classList.remove('process-mode'); $('process-view').hidden = true; $('chapter-video').hidden = true; }
   $('picture-frame').hidden = v !== 'lesson';
   $('view-signs').hidden = v !== 'signs';
   $('view-quiz').hidden = v !== 'quiz';
-  $('view-film').hidden = v !== 'film';
-  if (v !== 'film') { $('film-video').pause(); $('film-sign').pause(); }
   for (const a of document.querySelectorAll('.tabs a')) {
     if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
@@ -811,8 +979,8 @@ async function main() {
   if (VIDEO_MODE) {
     document.body.classList.add('video-mode');
     try { signVideos = (await (await fetch('sign_videos/index.json', { cache: 'no-store' })).json()).signs; } catch { signVideos = {}; }
-    $('draft-note').title = 'These signing videos were made with an AI video tool to copy real ISLRTC Indian Sign Language ' +
-      'recordings, one word at a time. An ISL interpreter has not yet checked them.';
+    $('draft-note').title = 'These signing videos follow real ISLRTC Indian Sign Language recordings, one word at a time. ' +
+      'Draft: an ISL interpreter has not yet checked them.';
     showIdleVideo();
   } else {
     resize();
@@ -828,7 +996,10 @@ async function main() {
     $('lesson-caption').textContent = 'Lesson data not found: run tools/check_registry.py';
     return;
   }
-  await setupFilm();
+  if (!Object.keys(signVideos).length) {           // chapters with a word sign use the sign videos
+    try { signVideos = (await (await fetch('sign_videos/index.json', { cache: 'no-store' })).json()).signs; } catch { signVideos = {}; }
+  }
+  await setupProcess();
   $('lesson-title').textContent = lesson.title;
   $('lesson-note').textContent = lesson.language_rule;
   const used = lesson.sections.flatMap((s) => [s.isl?.sign, s.concept?.sign, ...(s.key_terms || []), ...(s.terms || []).map((x) => x.sign)])
@@ -838,7 +1009,8 @@ async function main() {
   await loadNarrations();
   for (const id of store.get('done', [])) done.add(id);
   setSpeed(store.get('speed', 1));
-  index = Math.min(Math.max(0, Number(store.get('chapter', 0)) || 0), lesson.sections.length - 1);
+  // Teachers' feedback (18 Dec 2026): the lesson always opens on the complete process.
+  index = 0;
   beat = 1;
   setView(location.hash.slice(1) || 'lesson');
   render();

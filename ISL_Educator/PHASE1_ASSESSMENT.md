@@ -23,7 +23,7 @@ Before renders: `renders/phase1_before/` (EEVEE, temporary camera and lights; fr
 - The bone names (`mixamorig:*`) and the 52 shape-key names stay exactly as they are: the 17 baked signs, the
   sign pipeline, the website and the live glove demo all depend on them. New controls go **on top** of them.
 - The original `.blend`/`.glb` are never overwritten; every phase is saved as a new file in `blender_project/`.
-- CLAUDE.md rule 5: "a woman with fair skin". The reference shows a fair South Asian woman, so these agree.
+- Project rule 5: "a woman with fair skin". The reference shows a fair South Asian woman, so these agree.
 
 ## Limitations, said plainly before anything irreversible
 

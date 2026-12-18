@@ -54,7 +54,7 @@ ISL STEM Bridge has two parts:
 | Survey: *Help Us Make Learning Easier!* | [student link](https://forms.gle/hmMi6feNsLS4ub5b9) | 8 questions, anonymous, no sign-in |
 | Survey: *🌈 Let's Learn Together!* | [student link](https://forms.gle/9EfYhCFCC1Kbv15q7) | 6 questions, child-friendly theme, custom header |
 | Apps Script that built each form | `../research/ISL_STEM_Bridge_Survey.gs`, `../research/Lets_Learn_Together_Survey.gs` | Safe to re-run: never makes a duplicate form |
-| School-visit script | [doc](https://claude.ai/artifact/QNVzT8W6xp2ZKjPbvMPKJa), `../research/School_Visit_Script.pdf` | 70-minute session, activities, teacher questions, observation sheet |
+| School-visit script | `../research/School_Visit_Script.pdf` | 70-minute session, activities, teacher questions, observation sheet |
 | Form header image | `../research/header/lets_learn_header.png` | 1600 × 400, original illustration |
 
 Both forms collect no names, emails or IDs, and every question is optional. Each spreadsheet has a

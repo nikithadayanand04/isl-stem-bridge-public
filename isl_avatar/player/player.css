@@ -245,14 +245,22 @@ body[data-view="quiz"] .controls-bar, body[data-view="quiz"] .lesson { display: 
   .video-mode #sign-frame { height: auto; }
 }
 
-/* Film tab: Abhigna's photosynthesis film, a second way to learn (the lesson is unchanged). */
-body[data-view="film"] #section-nav, body[data-view="film"] .stage-row, body[data-view="film"] .controls-bar, body[data-view="film"] .lesson { display: none; }
-.film-sheet { max-height: none; }
-.film-sheet video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; }
-.film-credit { margin: 8px 0 0; font-size: 13px; color: var(--quiet); }
-.film-row { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 12px; align-items: start; margin-bottom: 8px; }
-.film-signer video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: rgb(238, 232, 216); border-radius: 12px; }
-.film-word { margin: 6px 0 0; min-height: 1.4em; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-.film-sheet.no-signs .film-row { grid-template-columns: 1fr; }
-.film-sheet.no-signs .film-signer { display: none; }
-@media (max-width: 860px) { .film-row { grid-template-columns: 1fr; } }
+
+/* Signing speed (18 Dec 2026): one compact button showing the speed; a small list of six speeds. */
+.speed-menu { position: relative; display: inline-block; }
+.speed-btn { font: inherit; font-weight: 700; min-width: 64px; min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--panel, #fff); color: var(--accent); cursor: pointer; }
+.speed-btn::after { content: ' ▾'; font-size: 12px; }
+.speed-btn[aria-expanded="true"] { border-color: var(--accent); }
+.speed-menu ul { position: absolute; z-index: 30; bottom: calc(100% + 6px); right: 0; margin: 0; padding: 6px; list-style: none;
+  min-width: 190px; background: var(--panel, #fff); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .14); }
+.speed-menu ul[hidden] { display: none; }
+.speed-menu li { display: flex; align-items: baseline; gap: 10px; padding: 8px 12px; border-radius: 10px; cursor: pointer; color: var(--ink); }
+.speed-menu li b { min-width: 46px; }
+.speed-menu li span { color: var(--quiet); font-size: 14px; }
+.speed-menu li:hover, .speed-menu li:focus { background: var(--soft); outline: none; }
+.speed-menu li[aria-selected="true"] { background: var(--accent); color: #fff; }
+.speed-menu li[aria-selected="true"] span { color: #d7efe9; }
+.w-same { display: block; margin-top: 4px; font-size: 12.5px; color: var(--accent); font-weight: 600; }
+.wall-speed { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-weight: 600; color: var(--quiet); }
+.down .speed-menu ul { bottom: auto; top: calc(100% + 6px); left: 0; right: auto; }

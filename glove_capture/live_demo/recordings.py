@@ -5,7 +5,7 @@ Layout (git-ignored: recordings of people stay on this laptop):
     sessions/<topic>/<take>/meta.json      who signed, when, frame rate, gloves, quality check     (never changed)
     sessions/reviews.json                  interpreter review status per take (the only file that changes)
 
-Rules (CLAUDE.md): only a qualified ISL interpreter's (or Deaf ISL expert's) recording of a whole explanation goes
+Project rules: only a qualified ISL interpreter's (or Deaf ISL expert's) recording of a whole explanation goes
 on the avatar for students, one take, never stitched together from separate signs; every take is Draft until an
 interpreter approves it; a take that fails the quality check is re-recorded, never patched. The quality check is
 the project's own (isl_avatar/tools/motion_qc.py): its limits are imported, not copied.

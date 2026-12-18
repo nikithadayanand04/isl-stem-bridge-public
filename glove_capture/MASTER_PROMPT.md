@@ -1,7 +1,7 @@
 # MASTER PROMPT: ISL STEM Bridge, Phase 3: sensor gloves + camera motion capture
 
-Paste everything below the line into a new Claude Code session opened in `~/Desktop/ISL-STEM-Bridge`
-(the project's `CLAUDE.md` gives the same rules automatically).
+Use everything below the line as the working brief, from `~/Desktop/ISL-STEM-Bridge`
+(the project rules apply).
 
 ---
 

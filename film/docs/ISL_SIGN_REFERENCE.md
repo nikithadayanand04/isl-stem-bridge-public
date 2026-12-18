@@ -3,7 +3,7 @@
 Status of every science term the film brief asks for, checked against `isl_avatar/registry/signs.csv`
 and the NLA tracks in `isl_avatar/avatar/avatar_v3.blend` on 11 Dec 2026.
 
-Project rules (see `CLAUDE.md`) apply to the film too:
+The project rules apply to the film too:
 
 - Only real ISLRTC recordings, or a qualified interpreter's recordings, go on the avatar.
 - Dictionary signs are never chained into made-up ISL sentences.

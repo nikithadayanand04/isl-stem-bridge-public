@@ -43,3 +43,9 @@ film/output/avatar_signs/alpha/
 film/scenes/
 film/output/*.zip
 film/output/avatar_signs_videos_WhatsApp/
+
+# Local assistant notes (kept on this laptop only)
+CLAUDE.md
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json

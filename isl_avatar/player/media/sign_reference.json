@@ -1,0 +1,260 @@
+{
+ "about": "One source of truth for ISL signs (18 Dec 2026). The complete-process video (media/process_isl.mp4, a silent copy of isl_full.mp4) was measured clip by clip against every single-word sign video: body and hand tracking (MediaPipe Holistic) compared with dynamic time warping, then frame-by-frame pixel comparison. Only words whose isolated sign really appears in the complete video are listed under 'words'. Each of those takes appears in the complete video as an exact copy of the word video (mean pixel difference 0.3 of 255), but the complete video cuts it after the hands are already up; so lessons and the dictionary play the complete take, trimmed only of still frames, and the complete video's own time range is kept here. All signs are Draft until an ISL interpreter checks them.",
+ "complete_video": "media/process_isl.mp4",
+ "words": {
+  "sun": {
+   "en": "Sun",
+   "kn": "ಸೂರ್ಯ",
+   "sign": "sun",
+   "glossary": "sun",
+   "chapter": "sun",
+   "complete_video": [
+    12.04,
+    13.79
+   ],
+   "take": "sign_videos/sun.mp4",
+   "take_same_frames": [
+    1.96,
+    3.71
+   ],
+   "play": [
+    0.17,
+    3.75
+   ],
+   "animation": [
+    13.3,
+    18.6
+   ],
+   "evidence": "DTW cost 0.076 (clip 12.10-13.86) vs 0.16-0.43 for every other word; 70 of 96 take frames found identical in the complete video; 43 of 47 clip frames pixel-identical to sun.mp4 (mean difference 0.30/255). The complete video starts after the hand rise (sun.mp4 0.17-1.96 s).",
+   "status": "Matched (Draft)"
+  },
+  "soil": {
+   "en": "Soil",
+   "kn": "ಮಣ್ಣು",
+   "sign": "soil",
+   "glossary": "soil",
+   "chapter": "soil",
+   "complete_video": [
+    19.85,
+    22.53
+   ],
+   "take": "sign_videos/soil.mp4",
+   "take_same_frames": [
+    1.21,
+    3.88
+   ],
+   "play": [
+    0.38,
+    3.96
+   ],
+   "animation": [
+    20.2,
+    25.0
+   ],
+   "evidence": "DTW cost 0.013 (clip 19.93-22.61) vs 0.13-0.58 for every other word; 66 of 96 take frames found identical; 65 of 72 clip frames pixel-identical to soil.mp4 (mean difference 0.32/255). The complete video starts after the hands are raised (soil.mp4 0.38-1.21 s).",
+   "status": "Matched (Draft)"
+  },
+  "carbon_dioxide": {
+   "en": "Carbon dioxide",
+   "kn": "ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್",
+   "sign": "carbon_dioxide_sign_2",
+   "glossary": "carbon_dioxide",
+   "chapter": "carbon_dioxide",
+   "complete_video": [
+    39.66,
+    42.55
+   ],
+   "take": "sign_videos/carbon_dioxide_sign_2.mp4",
+   "take_same_frames": [
+    0.5,
+    3.38
+   ],
+   "play": [
+    0.08,
+    3.96
+   ],
+   "animation": [
+    48.5,
+    52.9
+   ],
+   "evidence": "DTW cost 0.052 (clip 39.74-42.64) vs 0.14-0.39 for every other word; 78 of 96 take frames found identical; 70 of 77 clip frames pixel-identical to carbon_dioxide_sign_2.mp4 (mean difference 0.37/255). The complete video starts just after the C hand shape forms (take 0.08-0.50 s).",
+   "status": "Matched (Draft)"
+  }
+ },
+ "not_in_complete_video": {
+  "leaf": {
+   "en": "Leaf",
+   "sign": "leaf",
+   "take": "sign_videos/leaf.mp4",
+   "status": "Not found as an isolated sign in the complete video: dictionary keeps Divya's copy of the ISLRTC sign; needs interpreter check",
+   "evidence": "Best whole-clip DTW cost 0.164 (clip 34.09-39.74), no clear match (matched words: 0.013-0.076); 0 frames pixel-identical anywhere in the complete video (median closest-frame difference 9.4/255)."
+  },
+  "water": {
+   "en": "Water",
+   "sign": "water",
+   "take": "sign_videos/water.mp4",
+   "status": "Not found as an isolated sign in the complete video: dictionary keeps Divya's copy of the ISLRTC sign; needs interpreter check",
+   "evidence": "Best whole-clip DTW cost 0.328 (clip 12.10-13.86), no clear match (matched words: 0.013-0.076); 0 frames pixel-identical anywhere in the complete video (median closest-frame difference 7.8/255)."
+  },
+  "chlorophyll": {
+   "en": "Chlorophyll",
+   "sign": "chlorophyll",
+   "take": "sign_videos/chlorophyll.mp4",
+   "status": "Not found as an isolated sign in the complete video: dictionary keeps Divya's copy of the ISLRTC sign; needs interpreter check",
+   "evidence": "Best whole-clip DTW cost 0.13 (clip 28.65-34.09), no clear match (matched words: 0.013-0.076); 0 frames pixel-identical anywhere in the complete video (median closest-frame difference 7.2/255)."
+  },
+  "oxygen_sign_2": {
+   "en": "Oxygen",
+   "sign": "oxygen_sign_2",
+   "take": "sign_videos/oxygen_sign_2.mp4",
+   "status": "Not found as an isolated sign in the complete video: dictionary keeps Divya's copy of the ISLRTC sign; needs interpreter check",
+   "evidence": "Best whole-clip DTW cost 0.104 (clip 34.09-39.74), no clear match (matched words: 0.013-0.076); 0 frames pixel-identical anywhere in the complete video (median closest-frame difference 6.2/255)."
+  },
+  "food": {
+   "en": "Food",
+   "sign": "food",
+   "take": "sign_videos/food.mp4",
+   "status": "Not found as an isolated sign in the complete video: dictionary keeps Divya's copy of the ISLRTC sign; needs interpreter check",
+   "evidence": "Best whole-clip DTW cost 0.156 (clip 12.10-13.86), no clear match (matched words: 0.013-0.076); 0 frames pixel-identical anywhere in the complete video (median closest-frame difference 32.6/255)."
+  },
+  "sugar": {
+   "en": "Sugar (glucose)",
+   "sign": "sugar",
+   "take": "sign_videos/sugar.mp4",
+   "status": "Not found as an isolated sign in the complete video: dictionary keeps Divya's copy of the ISLRTC sign; needs interpreter check",
+   "evidence": "Best whole-clip DTW cost 0.308 (clip 12.10-13.86), no clear match (matched words: 0.013-0.076); 0 frames pixel-identical anywhere in the complete video (median closest-frame difference 7.1/255)."
+  },
+  "energy": {
+   "en": "Energy",
+   "sign": "energy",
+   "take": "sign_videos/energy.mp4",
+   "status": "Not found as an isolated sign in the complete video: dictionary keeps Divya's copy of the ISLRTC sign; needs interpreter check",
+   "evidence": "Best whole-clip DTW cost 0.112 (clip 28.65-34.09), no clear match (matched words: 0.013-0.076); 0 frames pixel-identical anywhere in the complete video (median closest-frame difference 9.0/255)."
+  },
+  "make": {
+   "en": "Make",
+   "sign": "make",
+   "take": "sign_videos/make.mp4",
+   "status": "Not found as an isolated sign in the complete video: dictionary keeps Divya's copy of the ISLRTC sign; needs interpreter check",
+   "evidence": "Best whole-clip DTW cost 0.094 (clip 6.04-12.10), no clear match (matched words: 0.013-0.076); 0 frames pixel-identical anywhere in the complete video (median closest-frame difference 7.0/255)."
+  },
+  "breathe": {
+   "en": "Breathe",
+   "sign": "breathe",
+   "take": "sign_videos/breathe.mp4",
+   "status": "Not found as an isolated sign in the complete video: dictionary keeps Divya's copy of the ISLRTC sign; needs interpreter check",
+   "evidence": "Best whole-clip DTW cost 0.115 (clip 60.39-66.43), no clear match (matched words: 0.013-0.076); 0 frames pixel-identical anywhere in the complete video (median closest-frame difference 9.4/255)."
+  },
+  "grow_plants": {
+   "en": "Grow",
+   "sign": "grow_plants",
+   "take": "sign_videos/grow_plants.mp4",
+   "status": "Not found as an isolated sign in the complete video: dictionary keeps Divya's copy of the ISLRTC sign; needs interpreter check",
+   "evidence": "Best whole-clip DTW cost 0.124 (clip 28.65-34.09), no clear match (matched words: 0.013-0.076); 0 frames pixel-identical anywhere in the complete video (median closest-frame difference 16.2/255)."
+  },
+  "photosynthesis": {
+   "en": "Photosynthesis",
+   "sign": "photosynthesis",
+   "take": "sign_videos/photosynthesis.mp4",
+   "status": "Not found as an isolated sign in the complete video: dictionary keeps Divya's copy of the ISLRTC sign; needs interpreter check",
+   "evidence": "Best whole-clip DTW cost 0.269 (clip 54.35-60.39), no clear match (matched words: 0.013-0.076); 0 frames pixel-identical anywhere in the complete video (median closest-frame difference 29.9/255)."
+  }
+ },
+ "sentence_clips": [
+  {
+   "range": [
+    0.0,
+    6.04
+   ],
+   "voice": "Have you wondered how plants make their own food? They use a special process called photosynthesis."
+  },
+  {
+   "range": [
+    6.04,
+    12.1
+   ],
+   "voice": "This little plant needs food to grow. But unlike us, it makes its own food."
+  },
+  {
+   "range": [
+    13.86,
+    19.93
+   ],
+   "voice": "First, leaves capture sunlight. This light provides the energy plants need to make food."
+  },
+  {
+   "range": [
+    22.61,
+    28.65
+   ],
+   "voice": "Roots absorb water from the soil. The water travels up the stem to the leaves."
+  },
+  {
+   "range": [
+    28.65,
+    34.09
+   ],
+   "voice": null,
+   "shown_with": "leaf (animation 'The leaf - the food factory')"
+  },
+  {
+   "range": [
+    34.09,
+    39.74
+   ],
+   "voice": null,
+   "shown_with": "chlorophyll (animation 'Chlorophyll - the green pigment')"
+  },
+  {
+   "range": [
+    42.64,
+    54.35
+   ],
+   "voice": "Carbon dioxide enters the leaf through tiny openings called stomata. Using sunlight, water and carbon dioxide, the plant makes its own food. This is photosynthesis."
+  },
+  {
+   "range": [
+    54.35,
+    60.39
+   ],
+   "voice": null,
+   "shown_with": "making food (diagram sunlight + water + carbon dioxide -> glucose + oxygen)"
+  },
+  {
+   "range": [
+    60.39,
+    66.43
+   ],
+   "voice": null,
+   "shown_with": "oxygen (animation 'Oxygen is released into the air')"
+  },
+  {
+   "range": [
+    66.43,
+    72.47
+   ],
+   "voice": "The plant uses glucose for energy and growth, helping it develop roots, stems, leaves and flowers."
+  },
+  {
+   "range": [
+    72.47,
+    78.18
+   ],
+   "voice": null,
+   "shown_with": "light (with / without sunlight)"
+  },
+  {
+   "range": [
+    78.18,
+    84.15
+   ],
+   "voice": "That is how plants make their own food. Photosynthesis helps sustain life. Thank you."
+  }
+ ],
+ "sentence_note": "These clips are continuous signed sentences (several signs in a row, no pause between them). Word boundaries inside them were NOT guessed: an ISL interpreter must mark them. Component chapters without a matched word sign play their sentence clip, labelled as a sentence.",
+ "measure": {
+  "tracking": "MediaPipe Holistic 0.10.14 (pose + both hands), every frame",
+  "dtw": "whole clip vs word video, features: elbows/wrists/fingers relative to shoulders + hand shape; lower = closer",
+  "pixels": "48x27 grey frames, a frame counts as identical when the mean difference is below 2/255"
+ }
+}

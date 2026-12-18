@@ -1,0 +1,295 @@
+{
+ "about": "Complete-process page: the ISL signing video (left) and the animation (right) play on one shared clock, part by part. Each part starts in both videos at the same moment. Inside a part each video plays at normal speed (never stretched or sped up); the one that finishes its part first waits on its last frame until the other finishes, then both start the next part together. Measured 18 Dec 2026 from the supplied files: ISL clip cuts by ffmpeg scene detection (15 clips, about 6 s each); animation scene changes from frame differences and its on-screen titles; the temporary English voice on the ISL video (transcribed only to check alignment) matched to the animation's titles. The web copies have no sound track.",
+ "isl": {
+  "file": "media/process_isl.mp4",
+  "source": "isl_full.mp4",
+  "seconds": 84.18,
+  "fps": 24
+ },
+ "animation": {
+  "file": "media/process_animation.mp4",
+  "source": "animated.mp4",
+  "seconds": 91.3,
+  "fps": 30
+ },
+ "parts": [
+  {
+   "stage": "intro",
+   "isl": [
+    0.0,
+    6.04
+   ],
+   "animation": [
+    0.0,
+    7.5
+   ],
+   "check": "voice 'Have you wondered how plants make their own food?' 0.0 s / title 'How do plants make their own food?' 2-6 s"
+  },
+  {
+   "stage": "plant",
+   "isl": [
+    6.04,
+    12.1
+   ],
+   "animation": [
+    7.5,
+    13.3
+   ],
+   "animation_hold": 12.9,
+   "check": "voice 'This little plant needs food to grow' 6.1 s / title 'Meet our plant' 8-12 s; ISL ends at 12.10: the next ISL clip (12.10-13.86) is the SUN word sign (measured 18 Dec 2026, see media/sign_reference.json)"
+  },
+  {
+   "stage": "sun",
+   "isl": [
+    12.1,
+    19.93
+   ],
+   "animation": [
+    13.3,
+    20.2
+   ],
+   "check": "ISL sun word sign 12.10-13.86 (same frames as sign_videos/sun.mp4), then voice 'First, leaves capture sunlight' 13.9 s, sun picture in ISL 15-16 s / title 'Sunlight - the energy source' 14-19 s"
+  },
+  {
+   "stage": "soil",
+   "isl": [
+    19.93,
+    22.61
+   ],
+   "animation": [
+    20.2,
+    25.0
+   ],
+   "check": "ISL clip 5 = the SOIL word sign (same frames as sign_videos/soil.mp4) / title 'Plants absorb water from the soil' 20-25 s"
+  },
+  {
+   "stage": "water",
+   "isl": [
+    22.61,
+    28.65
+   ],
+   "animation": [
+    25.0,
+    33.6
+   ],
+   "check": "voice 'Roots absorb water from the soil' 22.4 s, 'travels up the stem' 25.4 s / roots 25-27 s, title 'Water absorbed by roots' (stem) 28-33 s"
+  },
+  {
+   "stage": "leaf",
+   "isl": [
+    28.65,
+    34.09
+   ],
+   "animation": [
+    33.6,
+    40.5
+   ],
+   "check": "ISL clip 7 (no voice) / title 'The leaf - the food factory' 35-38 s"
+  },
+  {
+   "stage": "chlorophyll",
+   "isl": [
+    34.09,
+    39.74
+   ],
+   "animation": [
+    40.5,
+    48.5
+   ],
+   "check": "ISL clip 8 (no voice) / title 'Chlorophyll - the green pigment' 41-45 s"
+  },
+  {
+   "stage": "co2",
+   "isl": [
+    39.74,
+    54.35
+   ],
+   "animation": [
+    48.5,
+    63.1
+   ],
+   "then": {
+    "at": 8.3,
+    "stage": "food"
+   },
+   "check": "ISL 39.74-42.64 = the CARBON DIOXIDE word sign (same frames as sign_videos/carbon_dioxide_sign_2.mp4); voice 'Carbon dioxide enters the leaf through tiny openings called stomata' 42.8 s / title 'Carbon dioxide enters the leaf' 49-52 s; voice 'Using sunlight, water and carbon dioxide the plant makes its own food' 48.5 s / title 'Photosynthesis' 53-58 s"
+  },
+  {
+   "stage": "food",
+   "isl": [
+    54.35,
+    60.39
+   ],
+   "animation": [
+    63.1,
+    69.9
+   ],
+   "check": "ISL clip 11 / diagram 'Sunlight + water + carbon dioxide -> glucose + oxygen' 60-69 s"
+  },
+  {
+   "stage": "oxygen",
+   "isl": [
+    60.39,
+    66.43
+   ],
+   "animation": [
+    69.9,
+    75.8
+   ],
+   "animation_hold": 75.5,
+   "check": "ISL clip 12 / title 'Oxygen is released into the air' 71-75 s"
+  },
+  {
+   "stage": "growth",
+   "isl": [
+    66.43,
+    72.47
+   ],
+   "animation": [
+    75.8,
+    83.2
+   ],
+   "check": "voice 'The plant uses glucose for energy and growth' 65.9 s / title 'The plant uses glucose for energy and growth' 77-82 s"
+  },
+  {
+   "stage": "light",
+   "isl": [
+    72.47,
+    78.18
+   ],
+   "animation": [
+    83.2,
+    88.1
+   ],
+   "animation_hold": 87.7,
+   "check": "sun-rays picture in ISL 74 s / 'With sunlight / without sunlight' 83-87 s"
+  },
+  {
+   "stage": "end",
+   "isl": [
+    78.18,
+    84.15
+   ],
+   "animation": [
+    88.1,
+    91.25
+   ],
+   "check": "voice 'That is how plants make their own food ... Thank you' 78.1-84 s / 'Thank you!' 88-91 s"
+  }
+ ],
+ "stages": {
+  "intro": {
+   "en": "How do plants make their own food? They use a special process called photosynthesis.",
+   "kn": "ಸಸ್ಯಗಳು ತಮ್ಮ ಆಹಾರವನ್ನು ಹೇಗೆ ತಯಾರಿಸುತ್ತವೆ? ಅದಕ್ಕೆ ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ ಎನ್ನುತ್ತಾರೆ.",
+   "label": "Start",
+   "label_kn": "ಆರಂಭ"
+  },
+  "plant": {
+   "en": "This little plant needs food to grow. Unlike us, it makes its own food.",
+   "kn": "ಈ ಸಸ್ಯಕ್ಕೆ ಬೆಳೆಯಲು ಆಹಾರ ಬೇಕು. ನಮ್ಮಂತಲ್ಲದೆ, ಅದು ತನ್ನ ಆಹಾರವನ್ನು ತಾನೇ ತಯಾರಿಸುತ್ತದೆ.",
+   "label": "Plant",
+   "label_kn": "ಸಸ್ಯ"
+  },
+  "sun": {
+   "en": "Leaves capture sunlight. Light gives the energy to make food.",
+   "kn": "ಎಲೆಗಳು ಸೂರ್ಯನ ಬೆಳಕನ್ನು ಹಿಡಿಯುತ್ತವೆ. ಬೆಳಕು ಆಹಾರ ಮಾಡಲು ಶಕ್ತಿ ಕೊಡುತ್ತದೆ.",
+   "label": "Sunlight",
+   "label_kn": "ಬೆಳಕು"
+  },
+  "water": {
+   "en": "Roots absorb water from the soil. The water travels up the stem to the leaves.",
+   "kn": "ಬೇರುಗಳು ಮಣ್ಣಿನಿಂದ ನೀರನ್ನು ಹೀರುತ್ತವೆ. ನೀರು ಕಾಂಡದ ಮೂಲಕ ಎಲೆಗಳಿಗೆ ಹೋಗುತ್ತದೆ.",
+   "label": "Water",
+   "label_kn": "ನೀರು"
+  },
+  "leaf": {
+   "en": "The leaf is the plant's food factory. Food is made inside the leaves.",
+   "kn": "ಎಲೆ ಸಸ್ಯದ ಆಹಾರದ ಕಾರ್ಖಾನೆ. ಆಹಾರ ಎಲೆಗಳ ಒಳಗೆ ತಯಾರಾಗುತ್ತದೆ.",
+   "label": "Leaf",
+   "label_kn": "ಎಲೆ"
+  },
+  "chlorophyll": {
+   "en": "Chlorophyll, the green pigment in the chloroplasts, catches the light energy.",
+   "kn": "ಹರಿತ್ತಿಲುಗಳಲ್ಲಿರುವ ಹಸಿರು ಬಣ್ಣ ಪತ್ರಹರಿತ್ತು ಬೆಳಕಿನ ಶಕ್ತಿಯನ್ನು ಹಿಡಿಯುತ್ತದೆ.",
+   "label": "Chlorophyll",
+   "label_kn": "ಪತ್ರಹರಿತ್ತು"
+  },
+  "co2": {
+   "en": "Carbon dioxide from the air enters the leaf through tiny openings called stomata.",
+   "kn": "ಗಾಳಿಯ ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ ಎಲೆಯ ಸಣ್ಣ ರಂಧ್ರಗಳ (ಪತ್ರರಂಧ್ರಗಳು) ಮೂಲಕ ಒಳಗೆ ಬರುತ್ತದೆ.",
+   "label": "Carbon dioxide",
+   "label_kn": "ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್"
+  },
+  "food": {
+   "en": "Using sunlight, water and carbon dioxide, the leaf makes glucose (food) and oxygen. This is photosynthesis.",
+   "kn": "ಬೆಳಕು, ನೀರು ಮತ್ತು ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ ಬಳಸಿ ಎಲೆ ಗ್ಲೂಕೋಸ್ (ಆಹಾರ) ಮತ್ತು ಆಮ್ಲಜನಕ ತಯಾರಿಸುತ್ತದೆ. ಇದೇ ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ.",
+   "label": "Glucose",
+   "label_kn": "ಗ್ಲೂಕೋಸ್"
+  },
+  "oxygen": {
+   "en": "Oxygen is released into the air. People and animals breathe this oxygen.",
+   "kn": "ಆಮ್ಲಜನಕ ಗಾಳಿಗೆ ಬಿಡುಗಡೆಯಾಗುತ್ತದೆ. ಜನರು ಮತ್ತು ಪ್ರಾಣಿಗಳು ಈ ಆಮ್ಲಜನಕವನ್ನು ಉಸಿರಾಡುತ್ತಾರೆ.",
+   "label": "Oxygen",
+   "label_kn": "ಆಮ್ಲಜನಕ"
+  },
+  "growth": {
+   "en": "The plant uses glucose for energy and to grow roots, stems, leaves and flowers.",
+   "kn": "ಸಸ್ಯ ಗ್ಲೂಕೋಸ್ ಅನ್ನು ಶಕ್ತಿಗೆ ಮತ್ತು ಬೇರು, ಕಾಂಡ, ಎಲೆ, ಹೂವು ಬೆಳೆಸಲು ಬಳಸುತ್ತದೆ.",
+   "label": "Growing",
+   "label_kn": "ಬೆಳವಣಿಗೆ"
+  },
+  "light": {
+   "en": "With sunlight the plant makes food and grows. Without light: no food.",
+   "kn": "ಬೆಳಕಿದ್ದರೆ ಸಸ್ಯ ಆಹಾರ ಮಾಡಿ ಬೆಳೆಯುತ್ತದೆ. ಬೆಳಕಿಲ್ಲದಿದ್ದರೆ ಆಹಾರವಿಲ್ಲ.",
+   "label": "Light test",
+   "label_kn": "ಬೆಳಕಿನ ಪ್ರಯೋಗ"
+  },
+  "end": {
+   "en": "That is how plants make their own food. Photosynthesis helps life on Earth.",
+   "kn": "ಹೀಗೆ ಸಸ್ಯಗಳು ತಮ್ಮ ಆಹಾರವನ್ನು ತಯಾರಿಸುತ್ತವೆ. ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ ಭೂಮಿಯ ಜೀವಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+   "label": "Summary",
+   "label_kn": "ಸಾರಾಂಶ"
+  },
+  "soil": {
+   "en": "Plants take water from the soil.",
+   "kn": "ಸಸ್ಯಗಳು ಮಣ್ಣಿನಿಂದ ನೀರನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ.",
+   "label": "Soil",
+   "label_kn": "ಮಣ್ಣು"
+  }
+ },
+ "chapters": {
+  "plant": [
+   "plant"
+  ],
+  "sun": [
+   "sun"
+  ],
+  "soil": [
+   "soil"
+  ],
+  "water": [
+   "water"
+  ],
+  "leaf": [
+   "leaf"
+  ],
+  "chlorophyll": [
+   "chlorophyll"
+  ],
+  "carbon_dioxide": [
+   "co2"
+  ],
+  "making_food": [
+   "food"
+  ],
+  "oxygen": [
+   "oxygen"
+  ],
+  "growing": [
+   "growth"
+  ],
+  "dark_test": [
+   "light"
+  ]
+ }
+}

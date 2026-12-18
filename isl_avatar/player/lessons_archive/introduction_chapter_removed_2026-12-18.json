@@ -1,0 +1,121 @@
+{
+  "removed": "2026-12-18",
+  "why": "Teacher feedback: the complete-process section already explains what photosynthesis is, so this chapter is not shown as its own tab.",
+  "section": {
+    "id": "introduction",
+    "kind": "chapter",
+    "heading": "What is photosynthesis?",
+    "kn_heading": "ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ ಎಂದರೇನು?",
+    "scene": "intro",
+    "concept": {
+      "term": "Photosynthesis",
+      "kn": "ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ",
+      "sign": "photosynthesis"
+    },
+    "emphasis": [
+      "photosynthesis",
+      "food",
+      "light",
+      "water",
+      "carbon dioxide"
+    ],
+    "key_terms": [
+      "photosynthesis",
+      "food",
+      "make"
+    ],
+    "isl": {
+      "status": "available",
+      "sign": "photosynthesis",
+      "type": "recorded_explanation",
+      "author": "ISLRTC dictionary signer (Indian Sign Language Research and Training Centre)",
+      "note": "ISLRTC's own short explanation of photosynthesis. It is not a word-for-word translation of these captions."
+    },
+    "beats": [
+      {
+        "text": "All living things need food to live and grow.",
+        "kn": "ಎಲ್ಲಾ ಜೀವಿಗಳಿಗೂ ಬದುಕಲು ಮತ್ತು ಬೆಳೆಯಲು ಆಹಾರ ಬೇಕು.",
+        "words": [
+          "food",
+          "living_things",
+          "grow"
+        ]
+      },
+      {
+        "text": "People, animals, birds, fish and plants are all living things. They all need food.",
+        "kn": "ಮನುಷ್ಯರು, ಪ್ರಾಣಿಗಳು, ಪಕ್ಷಿಗಳು, ಮೀನುಗಳು ಮತ್ತು ಸಸ್ಯಗಳು ಎಲ್ಲವೂ ಜೀವಿಗಳು. ಎಲ್ಲಕ್ಕೂ ಆಹಾರ ಬೇಕು.",
+        "gallery": {
+          "title": "Living things need food",
+          "kn_title": "ಜೀವಿಗಳಿಗೆ ಆಹಾರ ಬೇಕು",
+          "cards": [
+            {
+              "icon": "person_breath",
+              "en": "Person",
+              "kn": "ಮನುಷ್ಯ"
+            },
+            {
+              "icon": "cow",
+              "en": "Cow",
+              "kn": "ಹಸು"
+            },
+            {
+              "icon": "bird",
+              "en": "Bird",
+              "kn": "ಪಕ್ಷಿ"
+            },
+            {
+              "icon": "fish",
+              "en": "Fish",
+              "kn": "ಮೀನು"
+            },
+            {
+              "icon": "tree",
+              "en": "Plant",
+              "kn": "ಸಸ್ಯ"
+            }
+          ]
+        },
+        "words": [
+          "living_things",
+          "food"
+        ]
+      },
+      {
+        "text": "People and animals find food and eat it. A plant cannot walk to find food.",
+        "kn": "ಮನುಷ್ಯರು ಮತ್ತು ಪ್ರಾಣಿಗಳು ಆಹಾರವನ್ನು ಹುಡುಕಿ ತಿನ್ನುತ್ತವೆ. ಸಸ್ಯವು ಆಹಾರ ಹುಡುಕಿಕೊಂಡು ನಡೆಯಲಾರದು.",
+        "words": [
+          "food",
+          "plant"
+        ]
+      },
+      {
+        "text": "So a plant makes its own food, in its leaves.",
+        "kn": "ಆದ್ದರಿಂದ ಸಸ್ಯವು ತನ್ನ ಆಹಾರವನ್ನು ತಾನೇ, ತನ್ನ ಎಲೆಗಳಲ್ಲಿ ತಯಾರಿಸುತ್ತದೆ.",
+        "words": [
+          "make",
+          "food",
+          "leaf"
+        ]
+      },
+      {
+        "text": "This is called photosynthesis. Photo means light. Synthesis means putting things together.",
+        "kn": "ಇದನ್ನು ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ ಎನ್ನುತ್ತಾರೆ. ದ್ಯುತಿ ಎಂದರೆ ಬೆಳಕು. ಸಂಶ್ಲೇಷಣೆ ಎಂದರೆ ವಸ್ತುಗಳನ್ನು ಒಟ್ಟುಗೂಡಿಸುವುದು.",
+        "words": [
+          "photosynthesis",
+          "light"
+        ]
+      },
+      {
+        "text": "The plant puts together sunlight, water and carbon dioxide to make food. Let us meet each one.",
+        "kn": "ಸಸ್ಯವು ಸೂರ್ಯನ ಬೆಳಕು, ನೀರು ಮತ್ತು ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ ಅನ್ನು ಒಟ್ಟುಗೂಡಿಸಿ ಆಹಾರ ತಯಾರಿಸುತ್ತದೆ. ಬನ್ನಿ, ಒಂದೊಂದನ್ನೂ ಪರಿಚಯ ಮಾಡಿಕೊಳ್ಳೋಣ.",
+        "words": [
+          "water",
+          "sun",
+          "carbon_dioxide",
+          "food",
+          "make"
+        ]
+      }
+    ]
+  }
+}

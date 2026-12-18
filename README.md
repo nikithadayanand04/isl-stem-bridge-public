@@ -17,7 +17,6 @@ interpreter approves it.
 
 | Folder or file | Contents |
 | --- | --- |
-| `CLAUDE.md` | Project context and rules (read automatically by Claude Code) |
 | `research/` | Google Forms surveys (Apps Script), school-visit script, form header |
 | `glove_capture/` | Phase 3: flex-sensor gloves + camera capture (wiring, test sketch, plan) |
 | `isl_avatar/README.md` | Full Phase II documentation; start here |

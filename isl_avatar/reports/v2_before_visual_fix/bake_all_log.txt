@@ -136,4 +136,4 @@ Sampled 42 frames of "oxygen_sign_2" -> reports/v2/oxygen_sign_2/avatar_samples.
 geometric_check: pass
 Report: reports/v2/oxygen_sign_2/report.md
 Exported avatar/avatar.glb
-0 of 18 signs VERIFIED. Wrote /Users/nikitha/Library/Application Support/Claude/scratch-workspaces/fdc57521-e9d7-4f16-8932-f1badff93556/35071685-08ed-4396-bf0b-065a5a1452ad/scratch-2026-11-03-da5d09/isl_avatar/player/registry.json
+0 of 18 signs VERIFIED. Wrote <scratch>/35071685-08ed-4396-bf0b-065a5a1452ad/scratch-2026-11-03-da5d09/isl_avatar/player/registry.json

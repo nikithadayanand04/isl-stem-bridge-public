@@ -7,9 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-  <link rel="stylesheet" href="player.css?v=26">
+  <link rel="stylesheet" href="player.css?v=29">
   <link rel="stylesheet" href="scenes.css?v=7">
   <link rel="stylesheet" href="theme.css?v=2">
+  <link rel="stylesheet" href="process.css?v=3">
   <script type="importmap">
     {
       "imports": {
@@ -34,7 +35,6 @@
         <a href="#lesson" data-v="lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Zm4 2.2V16c1.3 1.3 3 2 5 2s3.7-.7 5-2v-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Learn</a>
         <a href="#signs" data-v="signs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.4 1.4 0 0 1 2.8 0V11m0 0V4.4a1.4 1.4 0 0 1 2.8 0V11m0-.4V5.6a1.4 1.4 0 0 1 2.8 0v7m0-2a1.4 1.4 0 0 1 2.8 0V15c0 4-3 7-7 7-2.8 0-4.3-1.3-5.8-3.6L4.3 15a1.5 1.5 0 0 1 2.4-1.7L8 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ISL Dictionary</a>
         <a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Practice</a>
-        <a href="#film" data-v="film"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>Film</a>
       </nav>
     </div>
   </header>
@@ -54,21 +54,125 @@
   </section>
 
   <main class="lesson-page">
-    <section id="view-film" class="sheet film-sheet" hidden>
-      <h2>Photosynthesis film · ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ ಚಲನಚಿತ್ರ</h2>
-      <p class="lead">Another way to learn: watch the whole story in pictures (2½ minutes). The words are on screen; no sound is needed.</p>
-      <div class="film-row">
-        <video id="film-video" controls playsinline preload="metadata" poster="media/photosynthesis_film_poster.jpg" src="media/photosynthesis_film.mp4">
-          <track kind="captions" srclang="en" label="English" src="media/photosynthesis_film.vtt">
-        </video>
-        <div class="film-signer">
-          <video id="film-sign" muted playsinline preload="auto" aria-label="ISL sign for this part of the film"></video>
-          <p id="film-word" class="film-word"></p>
-        </div>
+
+    <!-- Chapter 1: the complete process in one view (teachers' feedback, 18 Dec 2026). -->
+    <section id="process-view" class="process-view" hidden aria-labelledby="process-title">
+      <div class="process-head">
+        <h2 id="process-title">Understanding Photosynthesis <span lang="kn">· ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳೋಣ</span></h2>
+        <p class="lead">A green plant makes its own food. It uses <b>sunlight</b>, <b>water</b> and <b>carbon dioxide</b>.
+          The food is <b>glucose</b>. The plant also gives out <b>oxygen</b>. Watch the signs and the picture together.</p>
       </div>
-      <label class="opt switch"><input id="film-signs-on" type="checkbox" checked> Show the ISL signs with the film</label>
-      <p class="film-credit">Video shots made with Google Flow by Abhigna H, edited by the team. Signs: Divya Sree N's signing videos, each copying one ISLRTC sign, shown while its picture is on screen. Draft: not yet checked by an ISL interpreter.</p>
+      <div id="process-host" class="sync-host"></div>
+
+      <div class="process-map-card">
+        <h3>The whole process in one picture <span lang="kn">· ಒಂದೇ ಚಿತ್ರದಲ್ಲಿ ಸಂಪೂರ್ಣ ಪ್ರಕ್ರಿಯೆ</span></h3>
+        <svg id="process-map" class="process-map" viewBox="0 0 960 540" role="img"
+             aria-label="Sunlight falls on the leaf. Roots take water from the soil; it goes up the stem to the leaf. Carbon dioxide from the air enters the leaf. Chlorophyll in the leaf catches the light energy. The leaf makes glucose (food) and gives out oxygen. The plant uses glucose to grow.">
+          <defs>
+            <linearGradient id="pm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f4ff"/><stop offset="1" stop-color="#f4fbf6"/></linearGradient>
+            <marker id="pm-arrow-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e0a100"/></marker>
+            <marker id="pm-arrow-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1e88e5"/></marker>
+            <marker id="pm-arrow-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6b7a80"/></marker>
+            <marker id="pm-arrow-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#00a3a3"/></marker>
+            <marker id="pm-arrow-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e67e22"/></marker>
+          </defs>
+          <rect width="960" height="392" fill="url(#pm-sky)"/>
+          <g data-g="roots"><rect y="392" width="960" height="148" fill="#8d6748"/>
+            <path d="M0 392h960" stroke="#6d4c33" stroke-width="4"/>
+            <text class="pm-l" x="24" y="524" fill="#fff">Soil · ಮಣ್ಣು</text>
+            <path d="M470 392c0 30-6 50-30 80M470 400c6 34 30 56 70 72M470 410c-20 14-50 20-84 18M440 472c-12 12-30 20-48 22M540 472c16 6 34 18 44 32M470 420c4 40 0 70-6 100" fill="none" stroke="#e8d7b9" stroke-width="5" stroke-linecap="round"/>
+            <text class="pm-l" x="600" y="462" fill="#fff">Roots · ಬೇರು</text></g>
+          <g data-g="water">
+            <g fill="#4fb3ff"><path d="M372 470c-6 9-9 14-9 18a9 9 0 0 0 18 0c0-4-3-9-9-18Z"/><path d="M540 500c-6 9-9 14-9 18a9 9 0 0 0 18 0c0-4-3-9-9-18Z"/><path d="M420 506c-5 7-7 11-7 14a7 7 0 0 0 14 0c0-3-2-7-7-14Z"/><path d="M600 494c-5 7-7 11-7 14a7 7 0 0 0 14 0c0-3-2-7-7-14Z"/></g>
+            <path class="pm-flow" d="M486 478V250q0-22 40-46l26-14" fill="none" stroke="#1e88e5" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 12" marker-end="url(#pm-arrow-b)"/>
+            <text class="pm-l" x="212" y="458" fill="#fff">Water (H₂O) · ನೀರು</text>
+            <text class="pm-s" x="212" y="480" fill="#e7f3ff">taken in by the roots</text>
+            <text class="pm-s" x="458" y="380" fill="#1565c0" text-anchor="end">water goes up the stem</text></g>
+          <g data-g="plant">
+            <path d="M470 394V222" stroke="#5d8a2f" stroke-width="13" stroke-linecap="round"/>
+            <path d="M470 290c-36-52-104-62-150-46 30 46 96 62 150 46Z" fill="#66bb6a" stroke="#2e7d32" stroke-width="3"/>
+            <text class="pm-l" x="458" y="356" fill="#2e5e1e" text-anchor="end">Stem · ಕಾಂಡ</text></g>
+          <g data-g="leaf">
+            <path d="M470 232c50-102 170-137 265-112-35 95-145 148-265 112Z" fill="#43a047" stroke="#1b5e20" stroke-width="3"/>
+            <path d="M470 232c80-30 170-80 265-112" fill="none" stroke="#c5e1a5" stroke-width="3"/>
+            <text class="pm-l" x="512" y="284" fill="#1b5e20">Leaf · ಎಲೆ</text></g>
+          <g data-g="chlorophyll">
+            <g fill="#1b5e20" stroke="#a5d6a7" stroke-width="2"><ellipse cx="560" cy="196" rx="13" ry="8"/><ellipse cx="604" cy="176" rx="13" ry="8"/><ellipse cx="648" cy="156" rx="12" ry="7"/><ellipse cx="610" cy="210" rx="12" ry="7"/><ellipse cx="560" cy="226" rx="11" ry="7"/></g>
+            <path d="M520 70 600 168" stroke="#1b5e20" stroke-width="2" stroke-dasharray="4 4"/>
+            <text class="pm-l" x="400" y="40" fill="#1b5e20">Chlorophyll · ಪತ್ರಹರಿತ್ತು</text>
+            <text class="pm-s" x="400" y="62" fill="#2e7d32">green pigment: catches light energy</text></g>
+          <g data-g="sun">
+            <g stroke="#f6b100" stroke-width="5" stroke-linecap="round"><path d="M110 24v-14M110 180v14M30 102H16M190 102h14M54 46l-10-10M166 158l10 10M166 46l10-10M54 158l-10 10"/></g>
+            <circle cx="110" cy="102" r="50" fill="#ffc93c" stroke="#f6a800" stroke-width="4"/>
+            <path class="pm-flow" d="M172 132C300 150 420 170 548 182" fill="none" stroke="#e0a100" stroke-width="7" stroke-dasharray="16 12" marker-end="url(#pm-arrow-y)"/>
+            <text class="pm-l" x="30" y="232" fill="#8a5a00">Sunlight · ಬೆಳಕು</text>
+            <text class="pm-s" x="30" y="254" fill="#8a5a00">light energy for the leaf</text></g>
+          <g data-g="co2">
+            <g fill="#b0bec5" stroke="#78909c" stroke-width="2"><circle cx="896" cy="92" r="11"/><circle cx="922" cy="114" r="8"/><circle cx="876" cy="118" r="9"/></g>
+            <path class="pm-flow" d="M866 104C820 110 770 122 724 134" fill="none" stroke="#6b7a80" stroke-width="7" stroke-dasharray="14 12" marker-end="url(#pm-arrow-g)"/>
+            <text class="pm-l" x="945" y="34" fill="#455a64" text-anchor="end">Carbon dioxide (CO₂)</text>
+            <text class="pm-s" x="945" y="56" fill="#455a64" text-anchor="end">from the air, in through stomata</text></g>
+          <g data-g="oxygen">
+            <path class="pm-flow" d="M706 184C760 196 816 202 866 204" fill="none" stroke="#00a3a3" stroke-width="7" stroke-dasharray="14 12" marker-end="url(#pm-arrow-c)"/>
+            <g fill="#b2ebf2" stroke="#00a3a3" stroke-width="2"><circle cx="896" cy="204" r="10"/><circle cx="922" cy="226" r="7"/></g>
+            <text class="pm-l" x="945" y="262" fill="#00796b" text-anchor="end">Oxygen (O₂) out</text>
+            <text class="pm-s" x="945" y="284" fill="#00796b" text-anchor="end">into the air · ಆಮ್ಲಜನಕ</text></g>
+          <g data-g="food">
+            <rect x="560" y="300" width="300" height="62" rx="16" fill="#fff4d6" stroke="#e67e22" stroke-width="3"/>
+            <text class="pm-l" x="584" y="328" fill="#a04f00">Glucose = food · ಗ್ಲೂಕೋಸ್</text>
+            <text class="pm-s" x="584" y="350" fill="#a04f00">made in the leaf by photosynthesis</text>
+            <path class="pm-flow" d="M684 200C700 236 712 262 720 296" fill="none" stroke="#e67e22" stroke-width="6" stroke-dasharray="12 10" marker-end="url(#pm-arrow-o)"/></g>
+          <g data-g="growth">
+            <path class="pm-flow" d="M560 340C530 344 508 352 496 362" fill="none" stroke="#e67e22" stroke-width="5" stroke-dasharray="10 8" marker-end="url(#pm-arrow-o)"/>
+            <text class="pm-s" x="560" y="384" fill="#a04f00">→ energy to grow: roots, stem, leaves, flowers</text></g>
+          <g class="pm-steps" font-weight="700">
+            <g data-g="sun"><circle cx="186" cy="60" r="15"/><text x="186" y="66">1</text></g>
+            <g data-g="water"><circle cx="186" cy="452" r="15"/><text x="186" y="458">2</text></g>
+            <g data-g="co2"><circle cx="694" cy="28" r="15"/><text x="694" y="34">3</text></g>
+            <g data-g="chlorophyll"><circle cx="380" cy="34" r="15"/><text x="380" y="40">4</text></g>
+            <g data-g="food"><circle cx="560" cy="300" r="15"/><text x="560" y="306">5</text></g>
+            <g data-g="oxygen"><circle cx="762" cy="256" r="15"/><text x="762" y="262">6</text></g>
+          </g>
+        </svg>
+        <div class="equation" aria-label="Word equation">
+          <span data-g="sun" class="eq sun">☀ Sunlight</span><b>+</b>
+          <span data-g="water" class="eq water">Water</span><b>+</b>
+          <span data-g="co2" class="eq co2">Carbon dioxide</span>
+          <span class="eq-arrow" data-g="chlorophyll">chlorophyll in the leaf<br>━━━━━━▶</span>
+          <span data-g="food" class="eq food">Glucose (food)</span><b>+</b>
+          <span data-g="oxygen" class="eq oxygen">Oxygen</span>
+        </div>
+        <p class="equation-kn" lang="kn">ಬೆಳಕು + ನೀರು + ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ → (ಎಲೆಯ ಪತ್ರಹರಿತ್ತು) → ಗ್ಲೂಕೋಸ್ + ಆಮ್ಲಜನಕ</p>
+      </div>
+      <button id="process-next" type="button" class="process-next">Now learn each part, one by one ▶</button>
     </section>
+
+    <!-- The ISL video and the animation, side by side on one clock (process.js). Moved between the
+         complete-process page and the component chapters; there is only ever one of it. -->
+    <div id="sync-block" class="sync-block">
+      <div class="sync-pair">
+        <figure class="sync-side" id="sync-isl-side">
+          <div class="sync-label">ISL signing · ಸಂಜ್ಞೆ <span class="draft-badge" title="Not yet checked by an ISL interpreter.">Draft</span></div>
+          <video id="sync-isl" muted playsinline preload="auto" poster="media/process_isl_poster.jpg" aria-label="ISL signing explanation of photosynthesis"></video>
+          <div class="sync-wait">Watch the picture → <span lang="kn">ಚಿತ್ರ ನೋಡಿ</span></div>
+        </figure>
+        <figure class="sync-side" id="sync-anim-side">
+          <div class="sync-label">Animation · ಚಿತ್ರ</div>
+          <video id="sync-anim" muted playsinline preload="auto" poster="media/process_animation_poster.jpg" aria-label="Animation of photosynthesis"></video>
+          <div class="sync-wait">← Watch the signs <span lang="kn">ಸಂಜ್ಞೆ ನೋಡಿ</span></div>
+        </figure>
+      </div>
+      <div class="sync-bar">
+        <button id="sync-play" type="button" class="play">▶ Play both</button>
+        <button id="sync-restart" type="button" class="secondary" aria-label="Start again">↻</button>
+        <input id="sync-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position in the video">
+        <span id="sync-time" class="sync-time">0:00 / 0:00</span>
+        <span data-speed-menu></span>
+      </div>
+      <p id="sync-caption" class="sync-caption" aria-live="polite"></p>
+      <p id="sync-caption-kn" class="sync-caption-kn" lang="kn"></p>
+      <ol id="sync-stages" class="sync-stages" aria-label="Parts of the process"></ol>
+    </div>
 
     <div class="stage-row">
       <div class="stage frame" id="sign-frame">
@@ -99,6 +203,7 @@
       <section id="view-signs" class="sheet" hidden>
         <h2>Sign wall · ಸಂಜ್ಞೆಗಳ ಗೋಡೆ</h2>
         <p class="lead">Tap a word. The avatar shows the ISLRTC sign two times. Copy it with your own hands.</p>
+        <p class="wall-speed">Signing speed <span data-speed-menu class="down"></span></p>
         <div id="sign-wall" class="key-terms-list all"></div>
       </section>
 
@@ -122,15 +227,14 @@
       </div>
       <div class="options">
         <span class="opt">Speed</span>
-        <div class="seg" id="speed-seg" role="group" aria-label="Signing speed">
-          <button type="button" data-s="0.5" aria-pressed="false">0.5×</button>
-          <button type="button" data-s="0.75" aria-pressed="false">0.75×</button>
-          <button type="button" data-s="1" aria-pressed="true">1×</button>
-        </div>
+        <span data-speed-menu></span>
         <select id="speed" hidden aria-hidden="true">
           <option value="0.5">0.5×</option>
           <option value="0.75">0.75×</option>
           <option value="1" selected>1×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
         </select>
         <label class="opt switch"><input id="captions" type="checkbox" checked> Captions</label>
         <label class="opt switch"><input id="closeup" type="checkbox"> Hands close-up</label>
@@ -158,6 +262,15 @@
       </div>
     </section>
 
+    <section id="chapter-video" class="chapter-video" hidden>
+      <div class="chapter-video-head">
+        <h3><b id="chapter-video-title">This part in the full video</b> <span id="chapter-video-title-kn" lang="kn">· ಪೂರ್ಣ ವೀಡಿಯೊದಲ್ಲಿ ಈ ಭಾಗ</span></h3>
+        <p id="chapter-video-where" class="chapter-video-where"></p>
+        <button id="chapter-video-whole" type="button" class="secondary">See the whole process</button>
+      </div>
+      <div id="chapter-host" class="sync-host"></div>
+    </section>
+
     <div class="team-notes">
       <p id="lesson-note" class="lesson-note"></p>
       <p id="narration-note" class="lesson-note" hidden></p>
@@ -169,6 +282,6 @@
     </figure>
   </main>
 
-  <script type="module" src="player.js?v=28"></script>
+  <script type="module" src="player.js?v=37"></script>
 </body>
 </html>

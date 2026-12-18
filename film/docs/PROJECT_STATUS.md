@@ -81,7 +81,6 @@ students never have to watch two moving things at once.
 | **Abhigna** | Google Flow | 12 more picture shots (shots 2–13), 8 s each: plant, sun, soil, water, leaf, chlorophyll, carbon dioxide, making food, oxygen, growing, light/dark experiment, recap | `SEND_TO_ABHIGNA.pdf` + start image `anchor_A_garden.jpg` |
 | **Divya** | Gemini Omni | 13 sign clips, one word each, each copying a real ISLRTC video onto the avatar: photosynthesis, sun, energy, soil, water, leaf, carbon dioxide, make, food, sugar, oxygen, breathe, grow | `SEND_TO_DIVYA.pdf` + `avatar_reference.jpg` + 13 ISLRTC videos (sent privately) |
 | **Nikitha** | | Send the packs, collect and check the clips, find an interpreter, decide who joins the film | |
-| **Claude (assistant)** | | Wrote the prompts and briefs; can check the test clips against the ISLRTC videos and join the final film with a script | |
 
 ### 2.3 How the problems are fixed
 

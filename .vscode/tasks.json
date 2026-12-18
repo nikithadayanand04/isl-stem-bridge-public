@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run lesson website",
+      "type": "shell",
+      "command": "${workspaceFolder}/isl_avatar/.venv/bin/python",
+      "args": ["tools/serve.py"],
+      "options": { "cwd": "${workspaceFolder}/isl_avatar" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}

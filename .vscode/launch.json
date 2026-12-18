@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run lesson website",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/isl_avatar/tools/serve.py",
+      "python": "${workspaceFolder}/isl_avatar/.venv/bin/python",
+      "cwd": "${workspaceFolder}/isl_avatar",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "serverReadyAction": {
+        "pattern": "at (http://localhost:[0-9]+/player/)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}
